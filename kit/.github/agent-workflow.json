@@ -1,0 +1,10 @@
+{
+  "kit": {
+    "source": "https://github.com/AzaelCC/agent-workflow",
+    "version": "{{KIT_VERSION}}",
+    "modules": ["core"]
+  },
+  "maintainer": "{{MAINTAINER}}",
+  "hotspots": [],
+  "flags": {}
+}

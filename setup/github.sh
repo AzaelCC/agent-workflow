@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Sets up the GitHub side of the agent workflow for the repository the current directory belongs
+# to: labels, squash-only merges, branch deletion after merge, and a ruleset on the default branch
+# (changes only through a PR whose required checks pass, no force-push, no deletion).
+#
+#   setup/github.sh --check "<CI job name>" [--check "<another>"] [--area "name:description"]... [--apply]
+#
+# Without --apply it prints what it would do and changes nothing. Run it from inside the target
+# repository's checkout, signed in with `gh` as an admin of that repository. Needs bash and gh only. Safe to run again:
+# labels and the ruleset are updated in place.
+set -euo pipefail
+
+apply=false
+checks=()
+areas=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --apply) apply=true ;;
+    --check) checks+=("$2"); shift ;;
+    --area) areas+=("$2"); shift ;;
+    *) echo "unknown argument: $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
+echo "Repository: $repo"
+[ "$apply" = true ] || echo "Dry run: nothing changes. Add --apply to make these changes."
+if [ ${#checks[@]} -eq 0 ]; then
+  echo "No --check given: the ruleset will not require CI to pass. Name the CI job(s) every PR runs." >&2
+fi
+
+do_or_say() { if [ "$apply" = true ]; then "$@"; else printf '  would run:'; printf ' %q' "$@"; echo; fi; }
+
+echo "== Labels"
+label() { # name color description
+  if gh label list --limit 200 --json name -q '.[].name' | grep -qxF "$1"; then
+    do_or_say gh label edit "$1" --color "$2" --description "$3"
+  else
+    do_or_say gh label create "$1" --color "$2" --description "$3"
+  fi
+}
+label feature 5319e7 "A slice of the product: parent of task sub-issues, linked to a PRD and design"
+label task 1d76db "One PR's worth of work"
+label bug d73a4a "Something does not work as it should"
+label spike fbca04 "Time-boxed investigation; output is a doc, not production code"
+label agent-ready 0e8a16 "Brief is complete; anyone or any agent can start without questions"
+label decision fbca04 "Needs a decision from the maintainer before work can continue"
+label area:docs c5def5 "Roadmap, PRDs, designs, ADRs, workflow"
+for area in "${areas[@]+"${areas[@]}"}"; do
+  label "area:${area%%:*}" c5def5 "${area#*:}"
+done
+
+echo "== Merge settings: squash only, PR title as the commit subject, delete branches after merge"
+do_or_say gh api -X PATCH "repos/$repo" \
+  -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
+  -F delete_branch_on_merge=true -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+
+echo "== Ruleset \"main\" on the default branch"
+json_string() { local v=${1//\\/\\\\}; v=${v//\"/\\\"}; printf '"%s"' "$v"; }
+status_checks=""
+for check in "${checks[@]+"${checks[@]}"}"; do
+  status_checks+="${status_checks:+,}{\"context\":$(json_string "$check")}"
+done
+required=""
+if [ -n "$status_checks" ]; then
+  required=',{"type":"required_status_checks","parameters":{"strict_required_status_checks_policy":false,"do_not_enforce_on_create":false,"required_status_checks":['"$status_checks"']}}'
+fi
+ruleset='{"name":"main","target":"branch","enforcement":"active","bypass_actors":[],"conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},"rules":[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"pull_request","parameters":{"allowed_merge_methods":["squash"],"dismiss_stale_reviews_on_push":false,"require_code_owner_review":false,"require_last_push_approval":false,"required_approving_review_count":0,"required_review_thread_resolution":false}}'"$required"']}'
+existing=$(gh api "repos/$repo/rulesets" -q '.[] | select(.name == "main") | .id')
+file=$(mktemp)
+trap 'rm -f "$file"' EXIT
+echo "$ruleset" > "$file"
+if [ -n "$existing" ]; then
+  do_or_say gh api -X PUT "repos/$repo/rulesets/$existing" --input "$file"
+else
+  do_or_say gh api -X POST "repos/$repo/rulesets" --input "$file"
+fi
+[ "$apply" = true ] || echo "  ruleset: $ruleset"
+
+cat <<'STEPS'
+
+Not done by this script (GitHub offers no API for some of it); do these by hand:
+  1. The CLAUDE_CODE_OAUTH_TOKEN secret, for the review: run `claude setup-token`, then
+     `gh secret set CLAUDE_CODE_OAUTH_TOKEN`. Install the Claude GitHub app on the repository
+     (https://github.com/apps/claude).
+  2. The project board: see setup/BOARD.md in the agent-workflow kit.
+  3. Milestones, one per phase of docs/ROADMAP.md, titled exactly as the phase's heading:
+     `gh api repos/{owner}/{repo}/milestones -f title="Phase 1: <name>"`.
+STEPS

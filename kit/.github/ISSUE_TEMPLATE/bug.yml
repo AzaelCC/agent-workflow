@@ -1,0 +1,29 @@
+name: Bug
+description: Something does not work as it should.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      # PORT: Name the versions that matter for this project (its own version, platform and OS, runtime, the services it talks to).
+      description: {{PROJECT}} version, platform and OS version, and anything else the bug depends on.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove tokens, passwords and anything else you do not want to share.
+      render: text

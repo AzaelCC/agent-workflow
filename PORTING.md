@@ -1,0 +1,190 @@
+# Porting the workflow into a repository
+
+You are a coding agent working in a target repository, and its maintainer has asked you to adopt
+this kit, or to update to a newer version of it. This file is your runbook. Read it all before you
+change anything.
+
+The kit needs nothing from the target's stack: only GitHub, git and the GitHub CLI (`gh`), whose
+built-in jq runs the planning queries. Do not add a runtime, a package or a script to the target
+for it.
+
+The kit is the files under [`kit/`](kit/), at the paths they take in the target.
+[`manifest.json`](manifest.json) says, for each one, its **class** (how it is installed and
+updated), its **module**, and what each placeholder means. Read the manifest first.
+
+## Ground rules
+
+- **One branch, one pull request** in the target, named `agent-workflow` for an install and
+  `agent-workflow-<version>` for an update. Nothing goes on `main` directly.
+- **Do not invent what only the maintainer knows**: the roadmap's phases, the look of the product,
+  rules the code does not already show. Propose; the maintainer decides.
+- **Never overwrite what exists.** When a kit file's path is already taken, merge the two, and
+  say in the PR what you kept from each side.
+- **GitHub changes wait for a yes.** Labels, the ruleset, merge settings, secrets, the board and
+  milestones change the repository for everyone. List them, ask once, apply what the maintainer
+  approves.
+- **Ask in one batch.** Gather every question into one message with your proposed answer to each,
+  so the maintainer can reply "yes" or correct a few.
+
+## Install
+
+### 1. Get the kit
+
+Clone it at the latest release tag into a scratch folder outside the target, not inside it:
+
+```shell
+version=$(curl -fsSL https://raw.githubusercontent.com/AzaelCC/agent-workflow/main/VERSION)
+git clone --depth 1 --branch "v$version" https://github.com/AzaelCC/agent-workflow <scratch>/agent-workflow
+```
+
+Read `VERSION`, `manifest.json` and this file from that copy.
+
+### 2. Survey the target
+
+Find out, from the code and its history, before asking anything:
+
+| What | Where to look |
+|---|---|
+| Name, purpose, stack | README, the manifests (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, …) |
+| The one check command CI runs | `.github/workflows/`, the manifest's scripts, `Makefile` |
+| The names of the CI jobs every PR runs | `name:` of each job in `.github/workflows/` (for the ruleset) |
+| Layout | The top-level folders and packages |
+| Rules already written down | `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.cursor/rules`, lint configs, docs |
+| Existing workflow pieces | `docs/`, ADRs under any name, `.github/ISSUE_TEMPLATE/`, PR template, `.claude/` |
+| Hotspot candidates | Files most commits touch (below) |
+| Whether it has screens | A UI framework, components, styles |
+| What a cloud agent cannot do | Tasks that need a device, an SDK, a running service or credentials |
+| The tracker today | `gh label list`, `gh api repos/{owner}/{repo}/milestones`, `gh issue list` |
+
+Hotspot candidates:
+
+```shell
+git log --since=6.months --name-only --format= | sort | uniq -c | sort -rn | head -20
+```
+
+### 3. Ask the maintainer
+
+One message, a proposed answer for each:
+
+1. The project's name, and the maintainer's GitHub login.
+2. Modules: `core` always; `ui` if the project has screens.
+3. The check command, and the CI jobs the ruleset should require.
+4. Hotspot files.
+5. Flags for `.github/agent-workflow.json`: what a task can need that a cloud agent lacks, each
+   with the words that show it (`"device": "\\b(simulator|emulator|on a device)\\b"`).
+6. Sensitive paths: besides `.github/`, what runs with the repository's secrets when changed on a
+   branch (package manifests, build files, scripts).
+7. The roadmap: the phase the project is in now, its goal and exit criteria, and what came before
+   (one Done phase is enough).
+8. Area labels (`area:*`), from the layout.
+9. Every conflict found in the survey: an existing `CLAUDE.md` or `AGENTS.md`, ADRs in another
+   folder or format, issue templates, a branching model the kit's rules contradict. For each,
+   propose merge, move or replace.
+
+### 4. Install the files
+
+For each file in `manifest.json` whose module was chosen, copy it from `kit/` to the same path in
+the target, then:
+
+1. **Modules.** Without `ui`, delete every line that ends in `<!-- ui -->` and everything from
+   `<!-- ui:begin -->` to `<!-- ui:end -->`. With `ui`, delete only the markers, keeping the text
+   (a line ending in `<!-- ui -->` loses just that comment). Then re-read each place you cut: a
+   list, a table or a sentence must still read well.
+2. **Placeholders.** Replace each `{{…}}` with its value, as `manifest.json` defines it.
+3. **PORT notes.** Each `<!-- PORT: … -->` (or `# PORT:` in YAML) says what to write in its place.
+   Write it from what the survey found, in the style of the text around it: short sentences,
+   concrete, no marketing. Then delete the note. Where the note says to delete a section when
+   nothing applies, do so.
+4. **By class:**
+   - `kit`: install as is. Do not adapt it; a needed change goes to the kit (see
+     [Improving the kit](#improving-the-kit)).
+   - `adapted`: install, then merge any existing file at that path into it, keeping the project's
+     content and the kit's structure.
+   - `project`: install as a starting point and fill it in. Follow the file's `note` in the
+     manifest.
+5. **`.github/agent-workflow.json`.** Set `kit.version` to the kit's `VERSION`, `kit.modules`,
+   `maintainer`, `hotspots` (file names as the briefs write them) and `flags`.
+6. **ADR 0001** takes the next free number if the project already has ADRs; add its line to
+   `docs/adr/README.md`. If the project's ADRs live elsewhere, either move them into `docs/adr/`
+   (renumbering their links) or ask the maintainer.
+
+### 5. Verify
+
+From the target's root:
+
+```shell
+<scratch>/agent-workflow/tools/check-kit.sh --target .   # no placeholder, PORT note or marker left
+gh api graphql -F query=@.claude/skills/plan/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
+  --jq "$(cat .claude/skills/progress/progress.jq)"      # the progress report runs
+<the check command>
+```
+
+Then read every installed Markdown file once as it renders: tables unbroken after the cuts, links
+resolve, no sentence that names a module that is not installed.
+
+### 6. Open the pull request
+
+Commit with a message saying which kit version was installed and why. Open the PR with a body
+listing: the kit version and modules; each conflict and how it was resolved; every PORT note's
+answer that the maintainer should check (rules, roadmap, architecture); and the GitHub changes
+still to apply (next step).
+
+The Claude review cannot run on this PR: it adds `.github/workflows/claude-review.yml`, and the
+review action only runs when that file matches the default branch. Say so in the PR. The first PR
+after this one merges is the first one reviewed.
+
+### 7. Set up GitHub
+
+Once the maintainer approves, from the target's root (a dry run first, which changes nothing; then
+the same command with `--apply`):
+
+```shell
+<scratch>/agent-workflow/setup/github.sh --check "<CI job>" --area "<name>:<description>"
+<scratch>/agent-workflow/setup/github.sh --check "<CI job>" --area "<name>:<description>" --apply
+```
+
+It creates the labels, sets squash-only merges that delete the branch, and adds the ruleset on the
+default branch. Then, with the maintainer:
+
+- the `CLAUDE_CODE_OAUTH_TOKEN` secret and the Claude GitHub app, as the script prints;
+- the project board, following [`setup/BOARD.md`](setup/BOARD.md), and its URL in
+  `docs/WORKFLOW.md`;
+- one milestone per roadmap phase, titled exactly as the phase's heading.
+
+A ruleset that requires a check before CI has ever run it blocks every merge. Apply the ruleset
+after the port's PR has run CI once, or merge the port's PR first.
+
+### 8. Hand over
+
+Tell the maintainer what is next: merge the port, then start a planning session with `/plan` in
+Claude Code, which reads the tracker and proposes the first tasks. Existing open issues get type
+and area labels and a milestone in that session's triage.
+
+## Update
+
+The target records the installed version in `.github/agent-workflow.json` (`kit.version`).
+
+1. Clone the kit with its history and tags (no `--depth`). Read `CHANGELOG.md` from the installed
+   version up to the latest: it says what changed and anything to do by hand.
+2. List what changed: `git diff v<installed> v<latest> --stat -- kit/ manifest.json`.
+3. For each changed file, by its class in the **new** manifest:
+   - `kit`: replace the target's copy with the new one, and fill its placeholders with the values
+     the target already uses.
+   - `adapted`: take the kit's diff for that file
+     (`git diff v<installed> v<latest> -- kit/<path>`) and apply each hunk to the target's copy by
+     meaning, not by line number: the target's copy has its own text where the PORT notes were.
+     Drop hunks inside `ui` text if `ui` is not installed. A new PORT note or placeholder is filled
+     as on install.
+   - `project`: leave it, unless the changelog says otherwise.
+4. A file new to the manifest is installed as on install. A file removed from it: the changelog
+   says whether to delete it.
+5. Set `kit.version` to the new version, verify as on install, and open one PR titled
+   `Update agent-workflow to v<latest>`. Its body lists, per file, what was applied and what was
+   not and why. If the update changes `claude-review.yml`, the review cannot run on it either.
+
+## Improving the kit
+
+A port that finds a gap (a rule that is wrong for every project, a script bug, a missing case)
+fixes it in the target only when the fix is project-specific. A generic fix goes to the kit as an
+issue or a PR on [AzaelCC/agent-workflow](https://github.com/AzaelCC/agent-workflow), so every
+project gets it on its next update.

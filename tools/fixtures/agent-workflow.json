@@ -1,0 +1,11 @@
+{
+ "maintainer": "maintainer",
+ "hotspots": [
+  "package.json",
+  "NOTICE",
+  "ARCHITECTURE.md"
+ ],
+ "flags": {
+  "device": "\\b(device|simulator)\\b"
+ }
+}

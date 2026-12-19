@@ -1,0 +1,168 @@
+{
+  "classes": {
+    "kit": "Generic: installed with only placeholders filled. On update, replace it with the new kit version and fill the placeholders again. A project that changed one should send the change to the kit instead.",
+    "adapted": "Kit text with project-specific parts (PORT notes, ui markers). On update, apply the kit's diff between the two versions to the project's copy, keeping the project's own text.",
+    "project": "A starting point the project owns after install. Never touched by an update, except the kit block of .github/agent-workflow.json."
+  },
+  "modules": {
+    "core": "The process: planning, briefs, building, review, tracking. Every port installs it.",
+    "ui": "For projects with screens: mockup rounds, DESIGN.md, screenshot checks. Lines ending in <!-- ui --> and blocks between <!-- ui:begin --> and <!-- ui:end --> belong to it."
+  },
+  "placeholders": {
+    "{{PROJECT}}": "The project's name, as people write it.",
+    "{{OWNER}}": "The GitHub owner of the repository.",
+    "{{REPO}}": "The repository's name.",
+    "{{MAINTAINER}}": "The GitHub login of the maintainer, who answers decisions and merges.",
+    "{{CHECK_COMMAND}}": "The one command that type-checks, lints and tests, as CI runs it on every PR (for example `npm test`, `make check`, `cargo test`).",
+    "{{HOTSPOTS}}": "The files most tasks touch, as inline code, comma-separated (for example `package.json`, `docs/ARCHITECTURE.md`). The same names go in hotspots in .github/agent-workflow.json.",
+    "{{SENSITIVE_PATHS}}": "Besides .github/, the paths whose change runs code with the repository's secrets when pushed to a branch: package manifests, build files, scripts. As inline code, comma-separated.",
+    "{{BOARD_URL}}": "The project board's URL (setup/BOARD.md).",
+    "{{EXAMPLE_BRIEF}}": "A link to a model task brief: the kit's examples/task-brief.md at the installed version, until the project has a good brief of its own.",
+    "{{KIT_VERSION}}": "The kit version installed, from VERSION.",
+    "{{DATE}}": "The install date, YYYY-MM-DD."
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": "CLAUDE.md",
+      "class": "adapted",
+      "module": "core",
+      "note": "If the project has a CLAUDE.md with content, move that content into AGENTS.md and leave CLAUDE.md as the import line."
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": "docs/WORKFLOW.md",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": "docs/REVIEW.md",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "class": "project",
+      "module": "core"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "class": "project",
+      "module": "core",
+      "note": "If the project already describes its architecture somewhere, move it here rather than writing a second description."
+    },
+    {
+      "path": "docs/DESIGN.md",
+      "class": "project",
+      "module": "ui"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "class": "project",
+      "module": "core"
+    },
+    {
+      "path": "docs/adr/TEMPLATE.md",
+      "class": "kit",
+      "module": "core"
+    },
+    {
+      "path": "docs/adr/0001-plan-in-the-repo-track-on-github.md",
+      "class": "project",
+      "module": "core",
+      "note": "Takes the next free ADR number if the project already has ADRs."
+    },
+    {
+      "path": "docs/prd/TEMPLATE.md",
+      "class": "kit",
+      "module": "core"
+    },
+    {
+      "path": "docs/design/TEMPLATE.md",
+      "class": "kit",
+      "module": "core"
+    },
+    {
+      "path": ".claude/settings.json",
+      "class": "adapted",
+      "module": "core",
+      "note": "Merge the deny rules into an existing file; never drop the project's own settings."
+    },
+    {
+      "path": ".claude/skills/plan/SKILL.md",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": ".claude/skills/progress/SKILL.md",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": ".claude/skills/plan/tracker.graphql",
+      "class": "kit",
+      "module": "core"
+    },
+    {
+      "path": ".claude/skills/plan/plan.jq",
+      "class": "kit",
+      "module": "core"
+    },
+    {
+      "path": ".claude/skills/progress/progress.jq",
+      "class": "kit",
+      "module": "core"
+    },
+    {
+      "path": ".github/agent-workflow.json",
+      "class": "project",
+      "module": "core",
+      "note": "Its kit block (source, version, modules) is rewritten on every update."
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.yml",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature.yml",
+      "class": "kit",
+      "module": "core"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/spike.yml",
+      "class": "kit",
+      "module": "core"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/task.yml",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "class": "adapted",
+      "module": "core"
+    },
+    {
+      "path": ".github/workflows/claude-review.yml",
+      "class": "kit",
+      "module": "core",
+      "note": "The review does not run on the PR that adds or changes this file; the first PR after the port merges is the first one reviewed."
+    }
+  ],
+  "requires": "GitHub, git and the GitHub CLI (gh), which runs the planning queries and formats them with its built-in jq. Nothing about the project's own stack."
+}

@@ -1,0 +1,76 @@
+name: Task
+description: For maintainers and agents; to report a problem, use the Bug form. A piece of work sized for one pull request, written so anyone (or any agent) can pick it up cold.
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the brief so it can be done without asking questions. Add it as a sub-issue of its feature and set its "blocked by" links. When it meets the definition of ready in docs/WORKFLOW.md, add the `agent-ready` label.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should exist or work when this is done, and why it matters.
+    validations:
+      required: true
+  - type: input
+    id: design
+    attributes:
+      label: Design
+      description: The design section this task implements, for example `docs/design/0001-name.md §4`. Write "none" for a small change that needs no design.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Only what the design does not already say. Ordering goes in GitHub's "blocked by" links, not here.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: In scope
+      description: Modules, files and behaviours this task covers.
+    validations:
+      required: true
+  - type: input
+    id: shared-files
+    attributes:
+      label: Shared files
+      description: Hotspot files this task edits ({{HOTSPOTS}}), and how. Write "none" if it touches none.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Nearby work that belongs to other issues.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist. Each item should be checkable by reading the code or running something.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How to verify
+      description: The commands that prove it is done (run from the repo root unless stated).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: assessment
+    attributes:
+      label: Assessment
+      description: The first line rates the task on the scales in .claude/skills/plan/SKILL.md. Below it, what drives each rating, the risk, and what review should look at. Optional when filing; the planner fills it in before `agent-ready`.
+      value: |
+        Size S/M/L · complexity low/medium/high · ambiguity low/medium/high · verification strong/partial/weak
+
+        - Drivers: 
+        - Risk: 
+        - Review focus: 

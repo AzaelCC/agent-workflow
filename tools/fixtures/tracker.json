@@ -1,0 +1,649 @@
+{
+ "data": {
+  "repository": {
+   "name": "demo",
+   "milestones": {
+    "nodes": [
+     {
+      "number": 1,
+      "title": "Phase 1: First release",
+      "open": {
+       "totalCount": 15
+      },
+      "closed": {
+       "totalCount": 5
+      }
+     }
+    ]
+   },
+   "issues": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "number": 1,
+      "title": "Issue 1",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\ndocs/design/0001-client.md §5.2–5.4 and docs/design/0002-storage.md\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\n`docs/ARCHITECTURE.md` (a line)\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "agent-ready"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 2,
+      "title": "Issue 2",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\n`docs/ARCHITECTURE.md`, `NOTICE`\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\nRun it on a device.\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "agent-ready"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 3,
+      "title": "Issue 3",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "agent-ready"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": [
+        {
+         "number": 1,
+         "state": "OPEN"
+        },
+        {
+         "number": 50,
+         "state": "CLOSED"
+        }
+       ]
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 4,
+      "title": "Issue 4",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "agent-ready"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": [
+        {
+         "number": 3,
+         "state": "OPEN"
+        }
+       ]
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 5,
+      "title": "Issue 5",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize M · complexity high · ambiguity medium · verification weak\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "agent-ready"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": [
+        {
+         "number": 2,
+         "state": "OPEN"
+        }
+       ]
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 6,
+      "title": "Issue 6",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S/M/L · complexity low/medium/high\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "agent-ready"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 7,
+      "title": "Issue 7",
+      "body": "### Goal\n\n_No response_\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n_No response_\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "agent-ready"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 8,
+      "title": "Issue 8",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\ndocs/design/0001-client.md §3\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": null,
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 9,
+      "title": "Issue 9",
+      "body": "### Links\n\n- **PRD:** [0001](../blob/main/docs/prd/0001-first-release.md)\n- **Design:** `docs/design/0003-store.md`\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "feature"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": null,
+      "subIssuesSummary": {
+       "total": 2,
+       "completed": 2
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 10,
+      "title": "Issue 10",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "decision"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": [
+        {
+         "createdAt": "2026-12-18T00:00:00Z",
+         "author": {
+          "login": "maintainer"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "number": 11,
+      "title": "Issue 11",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "decision"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": [
+        {
+         "createdAt": "2026-12-10T00:00:00Z",
+         "author": {
+          "login": "someone"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "number": 12,
+      "title": "Issue 12",
+      "body": "A question.",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "spike"
+        }
+       ]
+      },
+      "milestone": null,
+      "parent": null,
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 13,
+      "title": "Issue 13",
+      "body": "Untyped.",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": []
+      },
+      "milestone": null,
+      "parent": null,
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 14,
+      "title": "Issue 14",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "task"
+        },
+        {
+         "name": "agent-ready"
+        },
+        {
+         "name": "area:core"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 2: Later"
+      },
+      "parent": {
+       "number": 9,
+       "milestone": {
+        "title": "Phase 1: First release"
+       }
+      },
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     },
+     {
+      "number": 15,
+      "title": "Issue 15",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\ndocs/design/0001-client.md §6\n\n### Context\n\nReported in the bug form.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "lastEditedAt": null,
+      "labels": {
+       "nodes": [
+        {
+         "name": "bug"
+        },
+        {
+         "name": "area:core"
+        },
+        {
+         "name": "agent-ready"
+        }
+       ]
+      },
+      "milestone": {
+       "number": 1,
+       "title": "Phase 1: First release"
+      },
+      "parent": null,
+      "subIssuesSummary": {
+       "total": 0,
+       "completed": 0
+      },
+      "blockedBy": {
+       "nodes": []
+      },
+      "comments": {
+       "nodes": []
+      }
+     }
+    ]
+   },
+   "pullRequests": {
+    "nodes": [
+     {
+      "number": 20,
+      "title": "Add sign-in",
+      "isDraft": true,
+      "updatedAt": "2026-12-01T00:00:00Z",
+      "closingIssuesReferences": {
+       "nodes": [
+        {
+         "number": 6
+        }
+       ]
+      }
+     },
+     {
+      "number": 21,
+      "title": "Tidy the README",
+      "isDraft": false,
+      "updatedAt": "2026-12-19T00:00:00Z",
+      "closingIssuesReferences": {
+       "nodes": []
+      }
+     }
+    ]
+   }
+  }
+ }
+}

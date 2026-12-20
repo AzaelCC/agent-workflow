@@ -41,7 +41,9 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 - **The GitHub setup** (`setup/`): labels, merge settings and the ruleset (`github.sh`), and the
   board for ports with the `board` module (`BOARD.md`).
 - **This repository's own port**: the root `AGENTS.md`, `docs/`, `.claude/` and `.github/` are an
-  install of the kit, updated from it after each release (AGENTS.md, top).
+  install of the kit, updated from it by the rule in AGENTS.md (Releasing, step 4).
+- **Releases**: `VERSION` and `CHANGELOG.md`. Merging a change to `VERSION` on `main` tags it
+  `v<version>` (`.github/workflows/tag-release.yml`), the tag a port installs.
 
 ## Principles
 
@@ -55,9 +57,12 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 
 - `tools/test.sh` runs the report filters on a fixed tracker (`tools/fixtures/`) and compares the
   output with the expected reports.
-- `tools/check-kit.sh` checks the kit: the manifest matches `kit/`, `ui` markers are balanced,
-  every placeholder is defined, and nothing names the project the kit came from. With
+- `tools/check-kit.sh` checks the kit: the manifest matches `kit/`, the markers of each optional
+  module (`ui`, `board`) are balanced and leave no doubled or missing blank line when cut, every
+  placeholder is defined, and nothing names the project the kit came from. With
   `--target .` it checks this repository's port: every file present and nothing left to fill.
 - CI runs both, and `bash -n` on the scripts, on every PR.
 - The install and update flows themselves have no automated test; this repository's own port and
-  each release's update of it are their test.
+  its updates are their test. It is updated at least every third release, and sooner when a
+  release changes what is used here day to day (AGENTS.md, Releasing), so the update flow runs
+  often, across one to three versions at a time, as a port's update would.

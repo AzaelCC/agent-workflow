@@ -35,7 +35,7 @@ to a newer version is routine.
 
 | Feature | PRD | Design | Issue |
 |---|---|---|---|
-| Run the kit on its own repository | n/a | n/a | (to be filed) |
+| Run the kit on its own repository | n/a | n/a | [#9](https://github.com/AzaelCC/agent-workflow/pull/9) (a PR; no issue was filed) |
 
 ## Later
 

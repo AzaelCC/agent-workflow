@@ -139,7 +139,8 @@ AGENT_WORKFLOW="$(cat .github/agent-workflow.json)" \
 
 The two reports read the query, the filters and the config from the working copy, so they test
 the files this PR installs. The skills' own start blocks read them from `origin/main` instead,
-which is right for daily use but here would test what the default branch had before.
+which is right for daily use but here would fail on an install, where the default branch has no
+skills yet, and on an update would test the version the default branch still has.
 
 Then read every installed Markdown file once as it renders: tables unbroken after the cuts, links
 resolve, no sentence that names a module that is not installed.

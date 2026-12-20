@@ -7,6 +7,19 @@ maintainer.
 
 ## Unreleased
 
+### Fixed
+
+- **Private repositories** (#2). `CONTRIBUTING.md` and `.github/ISSUE_TEMPLATE/config.yml` assumed
+  a public repository. They now carry PORT notes for who the guide is for, where to report a
+  vulnerability, and the commit-email paragraph. A public port deletes the new notes and keeps its
+  text; a private port fills them in as on install. Every port drops "See SECURITY.md." from the
+  contact link's `about` unless it has a `SECURITY.md`.
+- **Repositories without rulesets** (#1), such as a private repository on GitHub Free.
+  `setup/github.sh` no longer stops at the ruleset step there: it says the plan has no rulesets,
+  skips the step and finishes. `AGENTS.md` (Git) and `docs/WORKFLOW.md` (Running agents in
+  parallel) have a PORT note after the passages that say what GitHub enforces. A port with the
+  ruleset deletes the notes; a port without one replaces the passages as the notes say.
+
 ## 0.2.0 (2026-12-19)
 
 ### Changed

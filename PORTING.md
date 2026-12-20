@@ -55,6 +55,8 @@ Find out, from the code and its history, before asking anything:
 | Whether it has screens | A UI framework, components, styles |
 | What a cloud agent cannot do | Tasks that need a device, an SDK, a running service or credentials |
 | The tracker today | `gh label list`, `gh api repos/{owner}/{repo}/milestones`, `gh issue list` |
+| Visibility | `gh repo view --json visibility`: `CONTRIBUTING.md` and the issue config say different things for a private repository |
+| Whether it can have rulesets | `gh api repos/{owner}/{repo}/rulesets` answers a list, or HTTP 403 ("Upgrade to GitHub Pro…") on a plan without them, such as a private repository on GitHub Free |
 
 Hotspot candidates:
 
@@ -68,7 +70,10 @@ One message, a proposed answer for each:
 
 1. The project's name, and the maintainer's GitHub login.
 2. Modules: `core` always; `ui` if the project has screens.
-3. The check command, and the CI jobs the ruleset should require.
+3. The check command, and the CI jobs the ruleset should require. If the repository cannot have
+   rulesets: whether to upgrade the plan (or make the repository public), or go without, in which
+   case GitHub enforces nothing and the PORT notes after the enforcement passages say what to
+   write.
 4. Hotspot files.
 5. Flags for `.github/agent-workflow.json`: what a task can need that a cloud agent lacks, each
    with the words that show it (`"device": "\\b(simulator|emulator|on a device)\\b"`).
@@ -144,15 +149,16 @@ the same command with `--apply`):
 ```
 
 It creates the labels, sets squash-only merges that delete the branch, and adds the ruleset on the
-default branch. Then, with the maintainer:
+default branch. On a plan without rulesets it says so, skips that step and finishes the rest.
+Then, with the maintainer:
 
 - the `CLAUDE_CODE_OAUTH_TOKEN` secret and the Claude GitHub app, as the script prints;
 - the project board, following [`setup/BOARD.md`](setup/BOARD.md), and its URL in
   `docs/WORKFLOW.md`;
 - one milestone per roadmap phase, titled exactly as the phase's heading.
 
-A ruleset that requires a check before CI has ever run it blocks every merge. Apply the ruleset
-after the port's PR has run CI once, or merge the port's PR first.
+With rulesets: a ruleset that requires a check before CI has ever run it blocks every merge.
+Apply the ruleset after the port's PR has run CI once, or merge the port's PR first.
 
 ### 8. Hand over
 

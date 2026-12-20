@@ -2,9 +2,15 @@
 
 Bug reports and pull requests from outside the project are welcome. A small, focused change is
 easier to take than a large one.
+<!-- PORT: Keep the paragraph above for a public repository. For a private one (PORTING.md §2,
+Visibility), nobody outside can see it: say instead that this guide is for the repository's
+collaborators. Then delete this note. -->
 
 To report a security vulnerability, do not open an issue: use
 [GitHub's private reporting](https://github.com/{{OWNER}}/{{REPO}}/security/advisories/new).
+<!-- PORT: Keep the paragraph above for a public repository. GitHub's private reporting exists
+only on public repositories: for a private one, say how to reach the maintainer privately, or
+delete the paragraph. Then delete this note. -->
 
 ## Report a bug
 
@@ -35,6 +41,8 @@ for anything you want to raise. A typo or a broken link in the docs is a bug too
 Commits carry the name and email address from your Git config, and the repository is public. If
 you would rather not publish your own address, use the `noreply` address GitHub gives you
 (Settings, then Emails).
+<!-- PORT: Keep the paragraph above for a public repository; delete it for a private one. Then
+delete this note. -->
 
 ## What happens to a pull request
 

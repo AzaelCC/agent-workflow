@@ -13,7 +13,7 @@ maintainer.
   a merged change goes live, how a brief says a task needs it live or must wait after a deploy,
   and how an agent checks. Deployment stays each project's own business; the kit adds no gate or
   tooling for it. The Git section's PORT note now also asks for resources every working copy
-  shares (a build host, an image tag), to be used one agent at a time. A port fills in the new
+  shares (a build host, an image tag, a test account), to be used one agent at a time. A port fills in the new
   section, or deletes it if the project is not deployed, and reviews its Git note.
 
 ### Fixed

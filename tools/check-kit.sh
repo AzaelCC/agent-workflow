@@ -58,18 +58,25 @@ while IFS= read -r file; do
 done < <(find kit -type f)
 
 # ui markers in Markdown: installing without ui (blocks cut) or with it (markers deleted) leaves no
-# two blank lines in a row. A block between paragraphs starts right after the paragraph above,
-# with its own blank line inside: `<!-- ui:begin -->`, a blank line, the text, `<!-- ui:end -->`.
+# two blank lines in a row, and joins no two paragraphs where lines were removed. A block between
+# paragraphs starts right after the paragraph above, with its own blank line inside:
+# `<!-- ui:begin -->`, a blank line, the text, `<!-- ui:end -->`, then the blank line below.
+# Lists, headings, tables, comments and fences may meet without a blank line, so only two plain
+# text lines count as a join.
 while IFS= read -r file; do
   for mode in without with; do
     while read -r bad; do problem "$file: $bad"; done < <(awk -v mode="$mode" '
-      /<!-- ui:begin -->/ { inside = 1; next }
-      /<!-- ui:end -->/ { inside = 0; next }
+      function text(line) {
+        return line !~ /^[[:space:]]*$/ && line !~ /^[[:space:]]*([-*+][[:space:]]|[0-9]+\.[[:space:]]|#|\||<!--|```)/
+      }
+      /<!-- ui:begin -->/ { inside = 1; removed = 1; next }
+      /<!-- ui:end -->/ { inside = 0; removed = 1; next }
       inside && mode == "without" { next }
-      /<!-- ui -->[[:space:]]*$/ && mode == "without" { next }
+      /<!-- ui -->[[:space:]]*$/ && mode == "without" { removed = 1; next }
       { blank = ($0 ~ /^[[:space:]]*$/)
         if (blank && previous) print "line " NR ": two blank lines in a row once installed " mode " ui"
-        previous = blank }' "$file")
+        if (removed && text($0) && text(last)) print "line " NR ": joins the paragraph above once installed " mode " ui"
+        previous = blank; last = $0; removed = 0 }' "$file")
   done
 done < <(find kit -name '*.md' -type f)
 

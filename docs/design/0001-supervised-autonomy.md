@@ -94,13 +94,17 @@ ownership. Recheck the individual issue and all relevant pages before dispatch.
 
 - An issue must be open, in scope, `agent-ready`, unblocked and free of a hold, pending decision,
   active claim or existing PR. Skip it when state is uncertain.
-- Claim before launch. In a port with dispatch enabled, every starter, including a manual one,
-  must create exactly `refs/heads/<issue-number>-work` from current `main` on the target remote
-  using a create-only operation. Only the successful creator may assign the worker. Record the
-  owner and attempt on the issue. A lost response or orphaned claim requires reconciliation.
-  The port update changes Picking up work and Git in [the agent instructions](../../kit/AGENTS.md)
-  to require this fixed slug. Reconcile existing branches before enabling dispatch. Ports with
-  dispatch disabled keep their choice of slug.
+- Claim before launch. When dispatch is enabled, replace the first push in Picking up work
+  and Git in [the agent instructions](../../kit/AGENTS.md) for **all** starters, including
+  manual ones. Use [Create a reference](https://docs.github.com/en/rest/git/refs#create-a-reference)
+  via `gh api -X POST repos/{owner}/{repo}/git/refs` with `ref=refs/heads/<issue-number>-work`
+  and `sha` set to the freshly fetched `origin/main` commit. Only a `201 Created` response
+  for that ref and SHA grants ownership. A normal push can succeed on an existing ref.
+  Never use it to claim or as a fallback. Stop and reconcile on any error or lost response.
+- The winner records the owner and attempt on the issue. Fetch the claimed branch and check
+  it out in the worker's isolated copy. Recheck eligibility and the branch tip before writing.
+  Reconcile existing branches before enabling dispatch. Ports with dispatch disabled keep
+  their choice of slug and first push.
 - The worker pushes to that branch and opens the draft PR with `Closes #N` at the first commit.
   Keep the claim visible until the PR takes over tracking. A child starts only after the
   prerequisite lands and the blocker clears. Keep squash merges and the ban on force pushes.
@@ -150,9 +154,13 @@ The [current review](../../kit/.github/workflows/claude-review.yml) posts commen
 job alone says nothing about the verdict. The reviewer emits a JSON verdict through the trusted
 integration. Its fields are `repository`, `pr_number`, `head_sha`, `base_sha`, `brief_revision`,
 `evidence_refs`, `risk`, `verification`, `open_blocking` and `open_should_fix`. The last two
-are counts and must both be zero. The integration authenticates the source independently of
-the payload. Missing, skipped, stale, failed or ambiguous review denies delegation. Changes to
-the code, base, brief or evidence invalidate the affected assessment.
+are counts and must both be zero. Use `low`, `medium`, `high` or `unknown` for `risk` and
+`strong`, `partial` or `weak` for `verification`. The gate determines protected status separately
+from the trusted policy and actual diff. Only `low` and `medium` can qualify for delegation.
+
+The integration authenticates the source independently of the payload. Missing, skipped,
+stale, failed or ambiguous review denies delegation. Changes to the code, base, brief or
+evidence invalidate the affected assessment.
 
 Extend [setup](../../setup/github.sh) to check whether the port can enforce this policy.
 A trusted integration checks the authenticated requester's role, active grant, current policy,
@@ -213,6 +221,7 @@ evidence before posting it. If the necessary proof cannot be shared safely, esca
 | Shared GitHub account | A worker edits the run summary to add an issue and raise the API budget. The next wake and a restart both retain the original bounds. Revocation stops the run. |
 | Adapter tests | Each harness coordinates and works. A mixed run respects shared allowances. Unavailable tools and unmeasurable hard caps fail safely. |
 | Policy fixtures | Cover every cell in §5, a successful review job with a blocker, missing proof, changed head or base, disputed findings and a protected file disguised as docs. |
+| Claim on GitHub in a disposable port | Race manual and dispatched starts at the same SHA. Exactly one receives 201 and proceeds. Repeat against an existing branch. Neither starter proceeds, even when a plain push would succeed. |
 | Disposable GitHub port | Attempt direct merges as each actor. Prove unauthorized writes fail, required checks cannot be bypassed and a stopped run cannot merge. |
 | Pilot in a port | Run §1 end to end. Compare observed decisions with maintainer judgments before allowing delegation. Reconstruct the run without local sessions. |
 

@@ -77,16 +77,26 @@ if [ -n "$status_checks" ]; then
   required=',{"type":"required_status_checks","parameters":{"strict_required_status_checks_policy":false,"do_not_enforce_on_create":false,"required_status_checks":['"$status_checks"']}}'
 fi
 ruleset='{"name":"main","target":"branch","enforcement":"active","bypass_actors":[],"conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},"rules":[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"pull_request","parameters":{"allowed_merge_methods":["squash"],"dismiss_stale_reviews_on_push":false,"require_code_owner_review":false,"require_last_push_approval":false,"required_approving_review_count":0,"required_review_thread_resolution":false}}'"$required"']}'
-existing=$(gh api "repos/$repo/rulesets" -q '.[] | select(.name == "main") | .id')
 file=$(mktemp)
-trap 'rm -f "$file"' EXIT
-echo "$ruleset" > "$file"
-if [ -n "$existing" ]; then
-  do_or_say gh api -X PUT "repos/$repo/rulesets/$existing" --input "$file"
+err=$(mktemp)
+trap 'rm -f "$file" "$err"' EXIT
+if existing=$(gh api "repos/$repo/rulesets" -q '.[] | select(.name == "main") | .id' 2> "$err"); then
+  echo "$ruleset" > "$file"
+  if [ -n "$existing" ]; then
+    do_or_say gh api -X PUT "repos/$repo/rulesets/$existing" --input "$file"
+  else
+    do_or_say gh api -X POST "repos/$repo/rulesets" --input "$file"
+  fi
+  [ "$apply" = true ] || echo "  ruleset: $ruleset"
+elif grep -q 'HTTP 403' "$err" && grep -qi 'upgrade to GitHub Pro' "$err"; then
+  # A private repository on GitHub Free: no rulesets, and no classic branch protection either.
+  echo "  skipped: this repository's plan has no rulesets (GitHub: $(head -n 1 "$err" | sed 's/^gh: //'))."
+  echo "  GitHub enforces nothing on the default branch here: the written rules in AGENTS.md and"
+  echo "  .claude/settings.json are the only guard. See the PORT notes after the enforcement passages."
 else
-  do_or_say gh api -X POST "repos/$repo/rulesets" --input "$file"
+  cat "$err" >&2
+  exit 1
 fi
-[ "$apply" = true ] || echo "  ruleset: $ruleset"
 
 cat <<'STEPS'
 

@@ -262,10 +262,10 @@ lands, so a release is one PR:
 4. Then decide whether this repository's own port is updated to the new version, in a PR of its own
    ([PORTING.md](PORTING.md#update)). Not every release needs one. Update it when any of these
    holds, counted from the version in `.github/agent-workflow.json`:
-   - the release changes a file used here day to day: the kit's `AGENTS.md`, a skill or
-     `settings.json` under `.claude/`, or a workflow or template under `.github/`. This prints
-     them:
-     `git diff --stat v<installed> v<version> -- kit/AGENTS.md kit/.claude kit/.github`;
+   - the release changes a file used here day to day: the kit's `AGENTS.md`, `docs/REVIEW.md`
+     (which the PR review reads), a skill or `settings.json` under `.claude/`, or a workflow or
+     template under `.github/`. This prints them:
+     `git diff --stat v<installed> v<version> -- kit/AGENTS.md kit/docs/REVIEW.md kit/.claude kit/.github`;
    - it is a new major version;
    - the port is now 3 releases behind:
      `git tag --list 'v*' --sort=version:refname | awk -v v=v<installed> 'f; $0 == v {f = 1}' | wc -l`

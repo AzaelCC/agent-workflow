@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
     url: https://github.com/AzaelCC/agent-workflow/security/advisories/new
-    about: Report it privately through GitHub, never in a public issue. See SECURITY.md.
+    about: Report it privately through GitHub, never in a public issue.

@@ -33,9 +33,9 @@ Two things follow from this:
 
 | Who | Role | Never |
 |---|---|---|
-| Maintainer | Sets direction, approves specs, reviews and merges PRs | Moves board cards by hand |
+| Maintainer | Sets direction, approves specs, reviews and merges PRs | Tracks status by hand |
 | Claude, planning | Drafts PRDs, designs and ADRs; slices work into issues; reviews agent PRs | Merges |
-| Coding agents | Build one task each, with tests, and open a PR | Merge; leave the task's scope; edit the board |
+| Coding agents | Build one task each, with tests, and open a PR | Merge; leave the task's scope; track status by hand |
 | Outside contributors | File bugs with the bug form; open PRs from a fork ([`CONTRIBUTING.md`](../CONTRIBUTING.md)) | Merge; start the Claude review |
 | CI | Builds, tests and lints every push and PR | (Nothing red is merged) |
 
@@ -149,7 +149,7 @@ The agent's loop:
 2. Read `AGENTS.md`, the design section the task names, and the ADRs that section links.
 3. Branch `<issue>-<slug>` from a fresh `origin/main`, in a working copy of its own (a git
    worktree for a local agent; see the Git section of `AGENTS.md`). Push, and **open a draft PR
-   with `Closes #<issue>`** straight away. The board moves the card to In Progress.
+   with `Closes #<issue>`** straight away.
 4. Build with tests; run the verify command.
 5. When the specs do not cover something:
    - a question only the maintainer can answer: ask in the session if someone is there and
@@ -181,7 +181,7 @@ with its findings.
 - nothing outside the task's scope.
 
 The maintainer squash-merges: one commit per issue on `main`, titled with the PR title. GitHub
-deletes the branch, the issue closes and the card moves to Done.
+deletes the branch and the issue closes.
 
 **A PR from outside** (a fork) takes a different path:
 
@@ -244,25 +244,12 @@ When the exit criteria in `ROADMAP.md` are met, the maintainer confirms, the mil
   `main`). Closing those gaps would take a hook that parses each push; the ruleset makes it
   unnecessary, because GitHub rejects a push to `main` that skips a PR.
 
-## The board
-
-The [project board](https://github.com/users/AzaelCC/projects) is moved by automation only:
-
-| Event | Status |
-|---|---|
-| Issue added to the repo | Todo (auto-added to the project) |
-| A pull request is linked to it | In Progress |
-| Issue closed or PR merged | Done |
-
-Views: **Now** (the current milestone as a board) and **Roadmap** (a table grouped by milestone,
-where each feature issue shows its sub-issue progress).
-
 ## Where to look
 
 | You want to know | Look at |
 |---|---|
-| Where are we overall? | The Roadmap view, or the milestone's progress |
-| What is being worked on? | The Now view |
+| Where are we overall? | `/progress`, or the milestone's progress |
+| What is being worked on? | Open PRs: a draft is a task in progress |
 | What needs the maintainer? | PRs ready for review, issues labelled `decision` |
 | What got done? | The milestone's closed issues |
 | Why is X built like this? | Its design doc, then the ADRs it links |

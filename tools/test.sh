@@ -23,6 +23,6 @@ check() { # name filter
 }
 update=false
 [ "${1-}" = --update ] && update=true
-check plan "$skills/plan/plan.jq"
+check plan "$skills/planner/plan.jq"
 check progress "$skills/progress/progress.jq"
 exit $status

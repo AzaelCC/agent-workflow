@@ -152,8 +152,8 @@ Claude creates the feature issue and its task sub-issues. A task:
   same time never both restructure the same file;
 - records its **assessment**: its size and how hard it is to get right (complexity), how much is
   left to decide (ambiguity) and how well tests prove it (verification), with what drives each,
-  the risk, and what review should look at. The scales are in the plan skill
-  (`.claude/skills/plan/SKILL.md`).
+  the risk, and what review should look at. The scales are in the planner skill
+  (`.claude/skills/planner/SKILL.md`).
 
 The assessment is made while slicing, because what it finds changes the slicing and the brief: an
 L that splits along design sections becomes two tasks; ambiguity above low is settled in the brief
@@ -311,7 +311,7 @@ where each feature issue shows its sub-issue progress).
 | Why is X built like this? | Its design doc, then the ADRs it links |
 
 In Claude Code, `/progress` prints the same picture: the current phase and its progress, work in
-flight, what is waiting on the maintainer, and what can start next. `/plan` starts a planning
+flight, what is waiting on the maintainer, and what can start next. `/planner` starts a planning
 session (the "Claude, planning" role): it adds the dependency waves and critical path, finds
 what needs fixing on the tracker, and slices accepted designs into assessed tasks. It changes
 GitHub only in one batch the maintainer confirms.

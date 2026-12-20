@@ -97,7 +97,7 @@
       "note": "Merge the deny rules into an existing file; never drop the project's own settings."
     },
     {
-      "path": ".claude/skills/plan/SKILL.md",
+      "path": ".claude/skills/planner/SKILL.md",
       "class": "adapted",
       "module": "core"
     },
@@ -107,12 +107,12 @@
       "module": "core"
     },
     {
-      "path": ".claude/skills/plan/tracker.graphql",
+      "path": ".claude/skills/planner/tracker.graphql",
       "class": "kit",
       "module": "core"
     },
     {
-      "path": ".claude/skills/plan/plan.jq",
+      "path": ".claude/skills/planner/plan.jq",
       "class": "kit",
       "module": "core"
     },

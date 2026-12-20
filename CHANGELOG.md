@@ -7,6 +7,21 @@ maintainer.
 
 ## Unreleased
 
+## 0.2.0 (2026-12-19)
+
+### Changed
+
+- **Breaking: the `plan` skill is now `planner`** (`.claude/skills/planner/`, invoked as
+  `/planner`). Claude Code's built-in `/plan` enters plan mode, so the two shared a name and one
+  of them was hard to reach. A port must:
+  - move `.claude/skills/plan/` to `.claude/skills/planner/` with `git mv`, keeping its own text in
+    `SKILL.md` (adapted), then apply this version's diff to it: `name: planner` and the paths
+    inside it;
+  - replace `.claude/skills/plan/` with `.claude/skills/planner/` everywhere else it appears
+    (`progress/SKILL.md`, `.github/ISSUE_TEMPLATE/task.yml`, `docs/WORKFLOW.md`, and any of the
+    project's own docs), and `/plan` with `/planner` where it means the skill;
+  - delete the empty `.claude/skills/plan/` directory.
+
 ## 0.1.0 (2026-12-18)
 
 First release, extracted from the project where the workflow was developed.

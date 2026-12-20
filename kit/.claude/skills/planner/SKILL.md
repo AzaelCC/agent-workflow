@@ -1,5 +1,5 @@
 ---
-name: plan
+name: planner
 description: Act as {{PROJECT}}'s planner, the "Claude, planning" role in docs/WORKFLOW.md. Decide what to hand to agents next and in what order, estimate the scope and difficulty of issues, keep the tracker in order (labels, milestones, sub-issues, blocked-by links, briefs gone stale), start and draft the designs an accepted PRD needs, and slice an accepted design into a feature and its task issues. Use for "plan", "triage", "groom", "what can agents do next", "how big is #N", "draft the design for …", "slice design NNNN", or to start a planning session. For a quick status only, /progress is enough.
 ---
 
@@ -32,10 +32,10 @@ runs the query and formats the answer with its built-in jq.
 
 ```shell
 git fetch origin -q
-q=.claude/skills/plan/tracker.graphql
+q=.claude/skills/planner/tracker.graphql
 gh api graphql -F query=@$q -F owner='{owner}' -F repo='{repo}' --jq "$(cat .claude/skills/progress/progress.jq)"
 AGENT_WORKFLOW="$(cat .github/agent-workflow.json)" \
-  gh api graphql -F query=@$q -F owner='{owner}' -F repo='{repo}' --jq "$(cat .claude/skills/plan/plan.jq)"
+  gh api graphql -F query=@$q -F owner='{owner}' -F repo='{repo}' --jq "$(cat .claude/skills/planner/plan.jq)"
 ```
 
 The second command, **the plan report**, prints what can start now, the dependency waves, the

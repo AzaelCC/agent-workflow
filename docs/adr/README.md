@@ -7,7 +7,7 @@ that supersedes the old one. Start from [TEMPLATE.md](TEMPLATE.md). Add a line h
 |---|---|---|
 | [0001](0001-plan-in-the-repo-track-on-github.md) | Plans and decisions in the repo, live status on GitHub | Accepted |
 | [0002](0002-the-board-is-an-optional-module.md) | The project board is an optional module, off by default | Proposed |
-| [0003](0003-share-skills-across-harnesses.md) | Share skills across harnesses | Proposed |
-| [0004](0004-coordinate-bounded-runs.md) | Coordinate bounded runs with a skill | Proposed |
-| [0005](0005-delegate-merges-by-risk-and-evidence.md) | Delegate merges by risk and evidence | Proposed |
-| [0006](0006-record-execution-on-github.md) | Record execution on issues and pull requests | Proposed |
+| [0003](0003-share-skills-across-harnesses.md) | Share skills across harnesses | Accepted |
+| [0004](0004-coordinate-bounded-runs.md) | Coordinate bounded runs with a skill | Accepted |
+| [0005](0005-delegate-merges-by-risk-and-evidence.md) | Delegate merges by risk and evidence | Accepted |
+| [0006](0006-record-execution-on-github.md) | Record execution on issues and pull requests | Accepted |

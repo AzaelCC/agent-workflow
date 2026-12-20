@@ -1,6 +1,6 @@
 # ADR 0006: Record execution on issues and pull requests
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-20
 
 ## Context

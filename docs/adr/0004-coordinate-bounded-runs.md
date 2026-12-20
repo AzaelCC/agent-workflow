@@ -1,6 +1,6 @@
 # ADR 0004: Coordinate bounded runs with a skill
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-20
 
 ## Context

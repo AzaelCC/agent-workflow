@@ -1,6 +1,6 @@
 # ADR 0003: Share skills across harnesses
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-20
 
 ## Context

@@ -56,6 +56,15 @@ do_or_say gh api -X PATCH "repos/$repo" \
   -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
   -F delete_branch_on_merge=true -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
 
+echo "== Milestone \"Maintenance\": work outside the roadmap's phases, never closed"
+milestones=$(gh api "repos/$repo/milestones?state=all" --paginate -q '.[].title')
+if grep -qxF Maintenance <<< "$milestones"; then
+  echo "  exists"
+else
+  do_or_say gh api "repos/$repo/milestones" -f title=Maintenance \
+    -f description="Work that belongs to no roadmap phase: tooling, CI, kit upkeep. Never closed."
+fi
+
 echo "== Ruleset \"main\" on the default branch"
 json_string() { local v=${1//\\/\\\\}; v=${v//\"/\\\"}; printf '"%s"' "$v"; }
 status_checks=""
@@ -85,6 +94,7 @@ Not done by this script (GitHub offers no API for some of it); do these by hand:
      `gh secret set CLAUDE_CODE_OAUTH_TOKEN`. Install the Claude GitHub app on the repository
      (https://github.com/apps/claude).
   2. The project board: see setup/BOARD.md in the agent-workflow kit.
-  3. Milestones, one per phase of docs/ROADMAP.md, titled exactly as the phase's heading:
+  3. Milestones, one per phase of docs/ROADMAP.md, titled exactly as the phase's heading
+     (Maintenance, for work outside the phases, was created above):
      `gh api repos/{owner}/{repo}/milestones -f title="Phase 1: <name>"`.
 STEPS

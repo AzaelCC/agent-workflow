@@ -149,7 +149,8 @@ default branch. Then, with the maintainer:
 - the `CLAUDE_CODE_OAUTH_TOKEN` secret and the Claude GitHub app, as the script prints;
 - the project board, following [`setup/BOARD.md`](setup/BOARD.md), and its URL in
   `docs/WORKFLOW.md`;
-- one milestone per roadmap phase, titled exactly as the phase's heading.
+- one milestone per roadmap phase, titled exactly as the phase's heading. The script has already
+  created **Maintenance**, the standing milestone for work outside the phases.
 
 A ruleset that requires a check before CI has ever run it blocks every merge. Apply the ruleset
 after the port's PR has run CI once, or merge the port's PR first.

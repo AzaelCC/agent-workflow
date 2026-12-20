@@ -7,6 +7,26 @@ maintainer.
 
 ## Unreleased
 
+### Added
+
+- **A standing "Maintenance" milestone** (#7) for tooling, CI and upkeep that no roadmap phase
+  needs. `setup/github.sh` creates it; the progress report never takes it for the current phase
+  and shows its open count on a line of its own; triage accepts it. A port runs
+  `setup/github.sh` again, or creates the milestone by hand, titled exactly `Maintenance`.
+- **Reasons for blocked-by links** (#6). The task form's Context and the spike form ask for a line
+  `#N: why` for each blocked-by link, the planner writes it when slicing, and the plan report
+  flags an open blocker whose number the brief does not mention. A port's existing briefs may show
+  these findings until their reasons are added.
+
+### Fixed
+
+- **The start commands read `origin/main`** (#5). The planner and progress skills read the query,
+  the filters and `.github/agent-workflow.json` with `git show origin/main:…` after fetching,
+  instead of from the working tree, and the planner skill has an "On Windows" note for Git Bash.
+  Both skills are adapted: apply the hunks to the port's copies.
+- **Spikes in the plan report** (#14). A spike's `flags` now come from its Question, How to find
+  out and Output, and its line no longer shows "0 criteria, 0 in scope".
+
 ## 0.2.0 (2026-12-19)
 
 ### Changed

@@ -24,7 +24,9 @@ Open issues and PRs from GitHub.
 #1 → #3 → #4
 
 ## Triage
+- #4: blocked by #3, reason not stated
 - #5: `agent-ready` with medium ambiguity
+- #5: blocked by #2, reason not stated
 - #7: `agent-ready` but the brief has no Goal, Acceptance criteria
 - #8: implements docs/design/0001-client.md but is not a sub-issue of a feature
 - #9: every sub-issue is closed: if its design is Accepted, slice it; if Implemented, close the feature
@@ -71,7 +73,7 @@ Open issues and PRs from GitHub.
 - #11 Issue 11 [not ready]
   Size S · complexity low · ambiguity low · verification strong · design 0001 §4 · 2 criteria, 1 in scope
 - #12 Issue 12 [not ready]
-  not assessed · 0 criteria, 0 in scope
+  not assessed · device
 - #13 Issue 13 [not ready]
   not assessed · 0 criteria, 0 in scope
 - #14 Issue 14 [ready]

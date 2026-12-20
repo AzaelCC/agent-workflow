@@ -1,0 +1,66 @@
+name: Claude PR review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+# One review at a time per PR; a new push cancels the stale one.
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Skip drafts (agents open draft PRs first) and PRs from forks (no access to secrets).
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+      # Lets the action read CI status and job logs for the PR.
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      # claude-code-action only runs when this file is byte-for-byte identical to the copy on
+      # the default branch; otherwise it exits 0 with a "Skipping action" warning and the job
+      # passes, which reads as "reviewed, no findings". Fail here instead, saying why.
+      - name: Fail when this PR changes this workflow file
+        run: |
+          base="${{ github.event.repository.default_branch }}"
+          git fetch --depth=1 origin "$base"
+          if git diff --quiet FETCH_HEAD -- .github/workflows/claude-review.yml; then
+            exit 0
+          fi
+          echo "::error::Claude review skipped: this PR changes .github/workflows/claude-review.yml, and anthropics/claude-code-action only runs when that file is identical to ${base}. Merge this PR to update the workflow; the first PR after it that leaves the file alone is reviewed with the new one."
+          exit 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          track_progress: true
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request. Read AGENTS.md, then follow docs/REVIEW.md: it says
+            what to read first, what to look for, how to label each finding (blocking,
+            should-fix, nit), how to write findings, and how to treat earlier reviews.
+
+            Read the linked issue with `gh issue view`, earlier inline comments with
+            `gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments`,
+            and the summary comments with `gh pr view --comments`.
+
+            Post blocking and should-fix findings as inline comments with the inline comment
+            tool, then one summary comment with `gh pr comment`.
+          claude_args: |
+            --model claude-opus-5-5
+            --effort medium
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh issue view:*),Bash(gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments:*),Read,Grep,Glob"

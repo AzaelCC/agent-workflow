@@ -2,7 +2,8 @@
 # can start now, the dependency waves, the critical path, the triage findings GitHub alone shows,
 # and the briefs to check against main with git. Runs inside gh (--jq), so it needs nothing else.
 # The project's settings come in through the environment, as the skill runs it:
-#   AGENT_WORKFLOW="$(cat .github/agent-workflow.json)" gh api graphql ... --jq "$(cat plan.jq)"
+#   AGENT_WORKFLOW="$(git show origin/main:.github/agent-workflow.json)" \
+#     gh api graphql ... --jq "$(git show origin/main:.claude/skills/planner/plan.jq)"
 # Part of the agent-workflow kit (https://github.com/AzaelCC/agent-workflow).
 
 # ---- Settings: hotspots, flags ({name: pattern}) and the maintainer; empty without the file.
@@ -70,13 +71,17 @@ def linked_docs:
 
 # ---- Signals an assessment starts from; the planner reads the brief and the design, these are hints.
 def shared: (field("Shared files")) as $text | [config.hotspots // [] | .[] | select(. as $h | $text | contains($h))];
+# A spike's form has Question, How to find out, Time box and Output instead of a task's sections.
 def flags:
-  ([field("Goal"), field("In scope"), field("Acceptance criteria"), field("How to verify")] | join("\n")) as $work
+  (if type == "spike" then [field("Question"), field("How to find out"), field("Output")]
+   else [field("Goal"), field("In scope"), field("Acceptance criteria"), field("How to verify")] end
+   | join("\n")) as $work
   | [config.flags // {} | to_entries[] | select(.value as $p | $work | test($p; "i")) | .key];
 def describe:
   ([assessment.line // "not assessed"]
    + (citations | if length > 0 then [map("design \(.path | capture("/(?<n>\\d{4})-").n // .path)\(.sections | map(" §" + .) | join(""))") | join("; ")] else [] end)
-   + ["\(field("Acceptance criteria") | [scan("(?m)^\\s*- \\[[ xX]\\]")] | length) criteria, \(field("In scope") | [scan("(?m)^\\s*[-*] ")] | length) in scope"]
+   + (if type == "spike" then []
+      else ["\(field("Acceptance criteria") | [scan("(?m)^\\s*- \\[[ xX]\\]")] | length) criteria, \(field("In scope") | [scan("(?m)^\\s*[-*] ")] | length) in scope"] end)
    + (shared | if length > 0 then ["shared: " + join(", ")] else [] end)
    + (flags | if length > 0 then [join(", ")] else [] end))
   | join(" · ");
@@ -139,7 +144,10 @@ def describe:
                   elif $a.ambiguity != "low" then "`agent-ready` with \($a.ambiguity) ambiguity"
                   else empty end end)
            else empty end)
-        else empty end)
+        else empty end),
+       # Each open blocker is explained in the brief: its number appears there (#3 is not #30).
+       (.blockers[] as $b
+        | if (.body // "") | test("#\($b)([^0-9]|$)") then empty else "blocked by #\($b), reason not stated" end)
      | {n: $i.number, problem: .} ]
    + [ $prs[]
        | (if (.closingIssuesReferences.nodes | length) == 0 then {n: .number, problem: "PR \"\(.title)\" closes no issue"} else empty end),

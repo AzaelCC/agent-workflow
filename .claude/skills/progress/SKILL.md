@@ -4,12 +4,18 @@ description: Show where agent-workflow stands on its roadmap - current phase and
 ---
 
 1. From the repo root, run the query and format it with `gh`'s built-in jq (nothing else needed).
-   It reads milestones, feature issues, sub-issue progress, open PRs and blocked-by links:
+   It reads milestones, feature issues, sub-issue progress, open PRs and blocked-by links. Both
+   files come from `origin/main`, fetched first, so a checkout that is behind cannot skew it:
 
    ```shell
-   gh api graphql -F query=@.claude/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
-     --jq "$(cat .claude/skills/progress/progress.jq)"
+   git fetch origin -q
+   export MSYS_NO_PATHCONV=1   # Git Bash on Windows; see the planner skill
+   git show origin/main:.claude/skills/planner/tracker.graphql \
+     | gh api graphql -F query=@- -F owner='{owner}' -F repo='{repo}' \
+         --jq "$(git show origin/main:.claude/skills/progress/progress.jq)"
    ```
+
+   On Windows, see "On Windows" in `.claude/skills/planner/SKILL.md`.
 2. Read `docs/ROADMAP.md` for the current phase's exit criteria.
 3. Reply with its output, then at most three lines of your own:
    - which exit criteria of the current phase are still unmet;

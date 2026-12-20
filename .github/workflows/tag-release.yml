@@ -1,0 +1,35 @@
+name: Tag release
+
+# Tags v<VERSION> on the commit that changed VERSION on main, so merging a `Release <version>` PR
+# is the whole release (AGENTS.md, Releasing). This repository's own workflow: not part of the kit.
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    name: Tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tag the commit that changed VERSION
+        run: |
+          version=$(tr -d ' \r\n' < VERSION)
+          if ! [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::VERSION is not <major>.<minor>.<patch>: '$version'"
+            exit 1
+          fi
+          tag="v$version"
+          # Never move or overwrite a tag: if it exists, leave it.
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
+            echo "$tag already exists; nothing to do."
+            exit 0
+          fi
+          # GITHUB_SHA is this push's commit, not whatever main is by the time the job runs.
+          git tag "$tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$tag"
+          echo "Tagged $GITHUB_SHA as $tag."

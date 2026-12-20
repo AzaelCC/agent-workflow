@@ -192,7 +192,8 @@ job `Check`, on `ubuntu-latest`) runs the first command on every PR and every pu
 - `tools/`: `check-kit.sh`, `test.sh` and their `fixtures/`.
 - `CHANGELOG.md`, `VERSION`: releases, tagged `v<version>`.
 - `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/`, `.claude/`, `.github/`: this repository's
-  own port of the kit.
+  own port of the kit, plus `.github/workflows/tag-release.yml`, which tags releases and is not
+  part of the kit.
 
 ## Rules
 
@@ -234,26 +235,44 @@ job `Check`, on `ubuntu-latest`) runs the first command on every PR and every pu
 ## Releasing
 
 A port installs the tag that `VERSION` on `main` names ([PORTING.md](PORTING.md#1-get-the-kit)),
-so from the moment a new `VERSION` merges until its tag is pushed, every install fails. A release
-keeps that window to minutes:
+so from the moment a new `VERSION` merges until its tag is pushed, every install fails. The
+`Tag release` workflow (`.github/workflows/tag-release.yml`) pushes that tag as soon as the merge
+lands, so a release is one PR:
 
 1. Check that every change under `kit/` or to `manifest.json` since the last tag has its line under
    "Unreleased": `git log --oneline v<last>..origin/main -- kit/ manifest.json`.
 2. Open one PR titled `Release <version>` that only sets `VERSION` and turns `## Unreleased` in
    `CHANGELOG.md` into `## <version> (<date>)`, with a new empty `## Unreleased` above it. The
    version follows the rule at the top of `CHANGELOG.md`.
-3. Right after merging it, the maintainer tags the merge commit, pushes the tag and checks it is
-   there. The first command must print the `Release <version>` commit; if another PR merged after
-   it, tag that commit's hash instead of `origin/main`:
+3. Once the maintainer merges it, the workflow tags the commit that changed `VERSION`. Check that
+   the tag is there:
 
    ```shell
-   git fetch origin && git log -1 --oneline origin/main
-   git tag v<version> origin/main && git push origin v<version>
    git ls-remote --tags origin v<version>
    ```
 
-4. Then this repository's own port is updated to the new version in a PR of its own
-   ([PORTING.md](PORTING.md#update)).
+   If it is still missing a few minutes after the merge, read the failed `Tag release` run in the
+   Actions tab, then tag by hand the commit that changed `VERSION`, not whatever `main` is now:
+
+   ```shell
+   git fetch origin && git log -1 --oneline origin/main -- VERSION   # the Release <version> commit
+   git tag v<version> "$(git log -1 --format=%H origin/main -- VERSION)" && git push origin v<version>
+   ```
+
+4. Then decide whether this repository's own port is updated to the new version, in a PR of its own
+   ([PORTING.md](PORTING.md#update)). Not every release needs one. Update it when any of these
+   holds, counted from the version in `.github/agent-workflow.json`:
+   - the release changes a file used here day to day: the kit's `AGENTS.md`, a skill or
+     `settings.json` under `.claude/`, or a workflow or template under `.github/`. This prints
+     them:
+     `git diff --stat v<installed> v<version> -- kit/AGENTS.md kit/.claude kit/.github`;
+   - it is a new major version;
+   - the port is now 3 releases behind:
+     `git tag --list 'v*' --sort=version:refname | awk -v v=v<installed> 'f; $0 == v {f = 1}' | wc -l`
+     prints 3 or more.
+
+   Otherwise the port waits. A later update covers every release since its version, as any port's
+   update does.
 
 ## Reference material
 

@@ -99,6 +99,11 @@ GitHub enforces three rules, all on `main`: it changes only through a pull reque
 green, it cannot be force-pushed, and it cannot be deleted. It enforces nothing else (not other
 branches, not who merges), so the rest of this section and the **Never** list below stay rules you
 keep yourself.
+<!-- PORT: Keep the paragraph above when setup/github.sh applied the ruleset. If the repository
+cannot have rulesets (PORTING.md §2), replace it with: "GitHub enforces nothing on this
+repository: its plan has no rulesets. The rest of this section and the **Never** list below are
+rules you keep yourself, and `.claude/settings.json` stops Claude Code agents from pushing to
+`main`, force-pushing and merging. Always push with the branch named." Then delete this note. -->
 
 **Start** from a fresh `main`, in a working copy nobody else is using:
 

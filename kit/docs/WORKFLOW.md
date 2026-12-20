@@ -222,7 +222,8 @@ with its findings.
 - nothing outside the task's scope.
 
 The maintainer squash-merges: one commit per issue on `main`, titled with the PR title. GitHub
-deletes the branch, the issue closes and the card moves to Done.
+deletes the branch and the issue closes.
+On the board, the card moves to Done. <!-- board -->
 
 **A PR from outside** (a fork) takes a different path:
 

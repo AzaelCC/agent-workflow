@@ -97,8 +97,9 @@ One message, a proposed answer for each:
 For each file in `manifest.json` whose module was chosen, copy it from `kit/` to the same path in
 the target, then:
 
-1. **Modules.** For each optional module (`ui`, `board`), here `ui`: without it, delete every line
-   that ends in `<!-- ui -->` and everything from `<!-- ui:begin -->` to `<!-- ui:end -->`. With it,
+1. **Modules.** Do this for each optional module, `ui` and `board`. Without the module, delete
+   every line that ends in its marker and everything between its block markers: for `ui`, lines
+   ending in `<!-- ui -->` and everything from `<!-- ui:begin -->` to `<!-- ui:end -->`. With it,
    delete only the markers, keeping the text (a line ending in `<!-- ui -->` loses just that
    comment). Then re-read each place you cut: a
    list, a table or a sentence must still read well, with one blank line between paragraphs. The

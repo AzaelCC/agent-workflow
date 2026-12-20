@@ -69,21 +69,23 @@ done
 # `<!-- ui:begin -->`, a blank line, the text, `<!-- ui:end -->`, then the blank line below.
 # Lists, headings, tables, comments and fences may meet without a blank line, so only two plain
 # text lines count as a join.
-# Each module is checked on its own, with the other modules' markers deleted and their text kept.
-for m in $optional; do
+# Each module is checked on its own, with the other modules' markers deleted and their text kept;
+# then the default install, without any optional module (m = "$names", all cut at once).
+for m in $optional "$names"; do
 while IFS= read -r file; do
   for mode in without with; do
+    [ "$m" = "$names" ] && [ $mode = with ] && continue
     while read -r bad; do problem "$file: $bad"; done < <(awk -v mode="$mode" -v m="$m" -v names="$names" '
       function text(line) {
         return line !~ /^[[:space:]]*$/ && line !~ /^[[:space:]]*([-*+][[:space:]]|[0-9]+\.[[:space:]]|#|\||<!--|```)/
       }
-      $0 ~ "<!-- " m ":begin -->" { inside = 1; removed = 1; next }
-      $0 ~ "<!-- " m ":end -->" { inside = 0; removed = 1; next }
+      $0 ~ "<!-- (" m "):begin -->" { inside = 1; removed = 1; next }
+      $0 ~ "<!-- (" m "):end -->" { inside = 0; removed = 1; next }
       # Another module, installed: its block markers go, its text stays.
       $0 ~ "^[[:space:]]*<!-- (" names "):(begin|end) -->[[:space:]]*$" { removed = 1; next }
       inside && mode == "without" { next }
       # A line ending in its marker sits inside its own paragraph or list: removing it joins nothing.
-      $0 ~ "<!-- " m " -->[[:space:]]*$" && mode == "without" { next }
+      $0 ~ "<!-- (" m ") -->[[:space:]]*$" && mode == "without" { next }
       { blank = ($0 ~ /^[[:space:]]*$/)
         if (blank && previous) print "line " NR ": two blank lines in a row once installed " mode " " m
         if (removed && text($0) && text(last)) print "line " NR ": joins the paragraph above once installed " mode " " m

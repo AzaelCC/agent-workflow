@@ -15,7 +15,7 @@ maintainer.
   `<!-- board:end -->`, like `ui`. A port that keeps its board adds `"board"` to `kit.modules` in
   `.github/agent-workflow.json` and keeps the marked text; a port that drops it removes that text
   and may delete the project. Either way it takes the reworded core lines in `AGENTS.md`
-  (Tracking), `docs/WORKFLOW.md` (Who does what, The agent's loop, Where to look), ADR 0001's
+  (Tracking), `docs/WORKFLOW.md` (Who does what, The agent's loop, Review and merge, Where to look), ADR 0001's
   Decision and the planner and progress skills.
 
 ## 0.3.0 (2026-12-19)

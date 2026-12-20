@@ -80,7 +80,7 @@ if existing=$(gh api "repos/$repo/rulesets" -q '.[] | select(.name == "main") | 
   [ "$apply" = true ] || echo "  ruleset: $ruleset"
 elif grep -q 'HTTP 403' "$err" && grep -qi 'upgrade to GitHub Pro' "$err"; then
   # A private repository on GitHub Free: no rulesets, and no classic branch protection either.
-  echo "  skipped: this repository's plan has no rulesets (GitHub: $(head -n 1 "$err"))."
+  echo "  skipped: this repository's plan has no rulesets (GitHub: $(head -n 1 "$err" | sed 's/^gh: //'))."
   echo "  GitHub enforces nothing on the default branch here: the written rules in AGENTS.md and"
   echo "  .claude/settings.json are the only guard. See the PORT notes after the enforcement passages."
 else

@@ -291,9 +291,10 @@ cannot have rulesets (PORTING.md §2), replace the first with: "GitHub enforces 
 repository: its plan has no rulesets. `AGENTS.md` states the rules (one working copy and one
 branch per agent, never another task's branch, never push to `main`, only the maintainer merges),
 and `.claude/settings.json` denies Claude Code agents pushes to `main`, force pushes and merging
-PRs. Other agents rely on the written rules alone." End the second after "parses each push", with:
-"Without a ruleset nothing closes them, so agents always push with the branch named." Then delete
-this note. -->
+PRs. Other agents rely on the written rules alone." In the second, replace everything from
+"Closing those gaps" to the end with: "Closing those gaps would take a hook that parses each push.
+Without a ruleset nothing closes them, so the written rules carry the weight: agents always push
+with the branch named, and never force-push in any form." Then delete this note. -->
 
 ## The board
 

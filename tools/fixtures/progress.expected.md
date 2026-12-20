@@ -5,6 +5,8 @@
 ## Features
 - #9 Issue 9: 2/2 tasks
 
+**Maintenance:** 2 open issues outside the phases
+
 ## In progress (draft PRs)
 - #20 Add sign-in
 
@@ -17,5 +19,4 @@
 - #1 Issue 1
 - #2 Issue 2
 - #7 Issue 7
-- #14 Issue 14
 - #15 Issue 15

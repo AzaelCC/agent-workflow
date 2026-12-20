@@ -9,22 +9,22 @@ Open issues and PRs from GitHub.
   Size S · complexity low · ambiguity low · verification strong · design 0001 §4 · 2 criteria, 1 in scope · shared: NOTICE, ARCHITECTURE.md · device
 - #7 Issue 7
   Size S · complexity low · ambiguity low · verification strong · design 0001 §4 · 0 criteria, 1 in scope
-- #14 Issue 14
-  Size S · complexity low · ambiguity low · verification strong · design 0001 §4 · 2 criteria, 1 in scope
 - #15 Issue 15
   Size S · complexity low · ambiguity low · verification strong · design 0001 §6 · 2 criteria, 1 in scope
 - Note: #1 and #2 both edit ARCHITECTURE.md
 
 ## Waves (each wave can run in parallel once the one before it has merged)
-1. #1 (ready), #2 (ready), #6 (draft PR #20), #7 (ready), #8 (not ready), #10 (not ready), #11 (not ready), #12 (not ready), #13 (not ready), #14 (ready), #15 (ready)
-2. #3 (blocked), #5 (blocked)
+1. #1 (ready), #2 (ready), #6 (draft PR #20), #7 (ready), #8 (not ready), #10 (not ready), #11 (not ready), #12 (not ready), #13 (not ready), #15 (ready)
+2. #3 (blocked), #5 (blocked), #14 (blocked)
 3. #4 (blocked)
 
 ## Critical path (3 items)
 #1 → #3 → #4
 
 ## Triage
+- #4: blocked by #3, reason not stated
 - #5: `agent-ready` with medium ambiguity
+- #5: blocked by #2, reason not stated
 - #7: `agent-ready` but the brief has no Goal, Acceptance criteria
 - #8: implements docs/design/0001-client.md but is not a sub-issue of a feature
 - #9: every sub-issue is closed: if its design is Accepted, slice it; if Implemented, close the feature
@@ -34,6 +34,7 @@ Open issues and PRs from GitHub.
 - #12: no milestone
 - #13: no type label (feature, task, bug or spike)
 - #14: milestone "Phase 2: Later" differs from its feature #9 ("Phase 1: First release")
+- #14: blocked by #15, reason not stated
 - #20: draft PR idle for 19 days
 - #21: PR "Tidy the README" closes no issue
 
@@ -71,10 +72,10 @@ Open issues and PRs from GitHub.
 - #11 Issue 11 [not ready]
   Size S · complexity low · ambiguity low · verification strong · design 0001 §4 · 2 criteria, 1 in scope
 - #12 Issue 12 [not ready]
-  not assessed · 0 criteria, 0 in scope
+  not assessed · device
 - #13 Issue 13 [not ready]
   not assessed · 0 criteria, 0 in scope
-- #14 Issue 14 [ready]
+- #14 Issue 14 [blocked]
   Size S · complexity low · ambiguity low · verification strong · design 0001 §4 · 2 criteria, 1 in scope
 - #15 Issue 15 [ready]
   Size S · complexity low · ambiguity low · verification strong · design 0001 §6 · 2 criteria, 1 in scope

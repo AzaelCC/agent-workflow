@@ -6,6 +6,16 @@
     "nodes": [
      {
       "number": 1,
+      "title": "Maintenance",
+      "open": {
+       "totalCount": 2
+      },
+      "closed": {
+       "totalCount": 1
+      }
+     },
+     {
+      "number": 2,
       "title": "Phase 1: First release",
       "open": {
        "totalCount": 15
@@ -42,7 +52,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -83,7 +93,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -106,7 +116,7 @@
      {
       "number": 3,
       "title": "Issue 3",
-      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\nBlocked by #1: it uses the client #1 adds.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
       "createdAt": "2026-12-01T00:00:00Z",
       "updatedAt": "2026-12-01T00:00:00Z",
       "lastEditedAt": null,
@@ -124,7 +134,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -174,7 +184,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -202,7 +212,7 @@
      {
       "number": 5,
       "title": "Issue 5",
-      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize M · complexity high · ambiguity medium · verification weak\n",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\nRelated: #20, the sign-in PR.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize M · complexity high · ambiguity medium · verification weak\n",
       "createdAt": "2026-12-01T00:00:00Z",
       "updatedAt": "2026-12-01T00:00:00Z",
       "lastEditedAt": null,
@@ -220,7 +230,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -266,7 +276,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -307,7 +317,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -345,7 +355,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": null,
@@ -378,7 +388,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": null,
@@ -414,7 +424,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -462,7 +472,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": {
@@ -492,7 +502,7 @@
      {
       "number": 12,
       "title": "Issue 12",
-      "body": "A question.",
+      "body": "### Question\n\nCan sign-in run on the simulator?\n\n### How to find out\n\nBuild it and try it on a simulator.\n\n### Time box\n\nOne day.\n\n### Output\n\nAn ADR.\n",
       "createdAt": "2026-12-01T00:00:00Z",
       "updatedAt": "2026-12-01T00:00:00Z",
       "lastEditedAt": null,
@@ -542,7 +552,7 @@
      {
       "number": 14,
       "title": "Issue 14",
-      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\nRelated: #1.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
       "createdAt": "2026-12-01T00:00:00Z",
       "updatedAt": "2026-12-01T00:00:00Z",
       "lastEditedAt": null,
@@ -560,7 +570,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 3,
        "title": "Phase 2: Later"
       },
       "parent": {
@@ -574,7 +584,12 @@
        "completed": 0
       },
       "blockedBy": {
-       "nodes": []
+       "nodes": [
+        {
+         "number": 15,
+         "state": "OPEN"
+        }
+       ]
       },
       "comments": {
        "nodes": []
@@ -601,7 +616,7 @@
        ]
       },
       "milestone": {
-       "number": 1,
+       "number": 2,
        "title": "Phase 1: First release"
       },
       "parent": null,

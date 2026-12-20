@@ -28,15 +28,23 @@ true; agents build; the maintainer decides and merges.
 ## Start of every session
 
 From the repo root (any checkout; this only reads). It needs only git and the GitHub CLI: `gh`
-runs the query and formats the answer with its built-in jq.
+runs the query and formats the answer with its built-in jq. Every file comes from `origin/main`,
+fetched first, so a checkout that is behind cannot run an old query, filter or config.
 
 ```shell
 git fetch origin -q
+export MSYS_NO_PATHCONV=1   # Git Bash on Windows; see below
+show() { git show "origin/main:$1"; }
 q=.claude/skills/planner/tracker.graphql
-gh api graphql -F query=@$q -F owner='{owner}' -F repo='{repo}' --jq "$(cat .claude/skills/progress/progress.jq)"
-AGENT_WORKFLOW="$(cat .github/agent-workflow.json)" \
-  gh api graphql -F query=@$q -F owner='{owner}' -F repo='{repo}' --jq "$(cat .claude/skills/planner/plan.jq)"
+show $q | gh api graphql -F query=@- -F owner='{owner}' -F repo='{repo}' \
+  --jq "$(show .claude/skills/progress/progress.jq)"
+show $q | AGENT_WORKFLOW="$(show .github/agent-workflow.json)" \
+  gh api graphql -F query=@- -F owner='{owner}' -F repo='{repo}' --jq "$(show .claude/skills/planner/plan.jq)"
 ```
+
+**On Windows**, run these in Git Bash. `MSYS_NO_PATHCONV=1` stops it from rewriting
+`origin/main:<path>` into a Windows path, which makes `git show` fail. If `gh` is not found, add
+its folder for the session: `export PATH="$PATH:/c/Program Files/GitHub CLI"`.
 
 The second command, **the plan report**, prints what can start now, the dependency waves, the
 critical path, the triage findings GitHub alone shows, and per-task signals (the assessment line
@@ -139,7 +147,8 @@ Act on each finding of the plan report and of Check against main, plus anything 
 
 | Finding | What to propose |
 |---|---|
-| No type, `area:*` or milestone | The labels and milestone the content and its feature point to |
+| No type, `area:*` or milestone | The labels and milestone the content and its feature point to: the phase's, or Maintenance for tooling, CI and upkeep that no phase needs |
+| Blocked by #N, reason not stated | Propose the line for its brief (`#N: why`), or removing the link if nothing explains it |
 | Implements a design but is not a sub-issue | Add it to its feature |
 | `agent-ready` but a brief section is empty, or a link is not on `main` | Fix the brief (edit the body), or remove `agent-ready` until it is fixed |
 | `agent-ready` but no assessment line | Assess it and propose writing the Assessment section into the brief |
@@ -239,7 +248,9 @@ Draft, stop and say so.
 4. Once the maintainer approves the table, write each brief in the sections of
    `.github/ISSUE_TEMPLATE/task.yml` (Goal, Design, Context, In scope, Shared files, Out of scope,
    Acceptance criteria, How to verify, Assessment), with {{EXAMPLE_BRIEF}} as the model. Add
-   only what the design leaves open. Every link points at `main`.
+   only what the design leaves open. Every link points at `main`. Each blocked-by link gets a
+   line in Context saying why, `#N: why` (`#12: both edit the same table.`); the plan report flags
+   a link its brief does not explain.
    A task that builds a screen cites the mockup it must match, and its acceptance criteria include the screenshots next to it. <!-- ui -->
 5. Create everything, then run the plan report again and check the new waves match the table.
    The maintainer skims new slices and can veto any of them.

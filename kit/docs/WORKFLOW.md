@@ -78,7 +78,7 @@ When each is needed:
 
 | Object | Meaning |
 |---|---|
-| Milestone | One phase of `ROADMAP.md`. Its progress bar is the phase's progress |
+| Milestone | One phase of `ROADMAP.md`. Its progress bar is the phase's progress. One more, **Maintenance**, is never closed: it holds tooling, CI and upkeep that no phase needs, so they don't count in a phase's progress |
 | Feature issue (`feature`) | One slice of a PRD, demonstrable to the maintainer. Links its PRD and design; its tasks are sub-issues |
 | Task issue (`task`) | One PR. Links the design section it implements |
 | Bug (`bug`) | Filed with the bug form; becomes a normal task once reproducible |

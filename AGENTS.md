@@ -243,10 +243,12 @@ keeps that window to minutes:
    `CHANGELOG.md` into `## <version> (<date>)`, with a new empty `## Unreleased` above it. The
    version follows the rule at the top of `CHANGELOG.md`.
 3. Right after merging it, the maintainer tags the merge commit, pushes the tag and checks it is
-   there:
+   there. The first command must print the `Release <version>` commit; if another PR merged after
+   it, tag that commit's hash instead of `origin/main`:
 
    ```shell
-   git fetch origin && git tag v<version> origin/main && git push origin v<version>
+   git fetch origin && git log -1 --oneline origin/main
+   git tag v<version> origin/main && git push origin v<version>
    git ls-remote --tags origin v<version>
    ```
 

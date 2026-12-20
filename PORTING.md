@@ -15,7 +15,8 @@ updated), its **module**, and what each placeholder means. Read the manifest fir
 ## Ground rules
 
 - **One branch, one pull request** in the target, named `agent-workflow` for an install and
-  `agent-workflow-<version>` for an update. Nothing goes on `main` directly.
+  `agent-workflow-<version>` for an update. Nothing goes on `main` directly. An update's PR opens
+  as a draft as soon as the update starts ([Update](#update), step 2).
 - **Do not invent what only the maintainer knows**: the roadmap's phases, the look of the product,
   rules the code does not already show. Propose; the maintainer decides.
 - **Never overwrite what exists.** When a kit file's path is already taken, merge the two, and
@@ -130,8 +131,16 @@ From the target's root:
 <scratch>/agent-workflow/tools/check-kit.sh --target .   # no placeholder, PORT note or marker left
 gh api graphql -F query=@.claude/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
   --jq "$(cat .claude/skills/progress/progress.jq)"      # the progress report runs
+AGENT_WORKFLOW="$(cat .github/agent-workflow.json)" \
+  gh api graphql -F query=@.claude/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
+  --jq "$(cat .claude/skills/planner/plan.jq)"           # the plan report runs
 <the check command>
 ```
+
+The two reports read the query, the filters and the config from the working copy, so they test
+the files this PR installs. The skills' own start blocks read them from `origin/main` instead,
+which is right for daily use but here would fail on an install, where the default branch has no
+skills yet, and on an update would test the version the default branch still has.
 
 Then read every installed Markdown file once as it renders: tables unbroken after the cuts, links
 resolve, no sentence that names a module that is not installed.
@@ -182,8 +191,15 @@ The target records the installed version in `.github/agent-workflow.json` (`kit.
 
 1. Clone the kit with its history and tags (no `--depth`). Read `CHANGELOG.md` from the installed
    version up to the latest: it says what changed and anything to do by hand.
-2. List what changed: `git diff v<installed> v<latest> --stat -- kit/ manifest.json`.
-3. For each changed file, by its class in the **new** manifest:
+2. In the target, start the branch `agent-workflow-<latest>` from a fresh default branch, as its
+   `AGENTS.md` says (Git). Its first commit sets `kit.version` in `.github/agent-workflow.json` to
+   the new version. Push it and open a **draft** PR titled `Update agent-workflow to v<latest>`
+   right away, as the target's `AGENTS.md` asks of any task (Tracking): the draft shows the update
+   is taken. If an issue tracks the update, the body says `Closes #<n>`; if none does, the update
+   needs no issue and the body links none. Write the per-file summary (step 6) into the body as
+   you go.
+3. List what changed: `git diff v<installed> v<latest> --stat -- kit/ manifest.json`.
+4. For each changed file, by its class in the **new** manifest:
    - `kit`: replace the target's copy with the new one, and fill its placeholders with the values
      the target already uses.
    - `adapted`: take the kit's diff for that file
@@ -192,11 +208,15 @@ The target records the installed version in `.github/agent-workflow.json` (`kit.
      Drop hunks inside the text of a module that is not installed (`ui`, `board`). A new PORT note or placeholder is filled
      as on install.
    - `project`: leave it, unless the changelog says otherwise.
-4. A file new to the manifest is installed as on install. A file removed from it: the changelog
+5. A file new to the manifest is installed as on install. A file removed from it: the changelog
    says whether to delete it.
-5. Set `kit.version` to the new version, verify as on install, and open one PR titled
-   `Update agent-workflow to v<latest>`. Its body lists, per file, what was applied and what was
-   not and why. If the update changes `claude-review.yml`, the review cannot run on it either.
+6. Verify as on install ([5. Verify](#5-verify)), with its commands, which read the working copy:
+   not with the skills' start blocks, which read `origin/main` and so would test the old version
+   until this PR merges. Then complete the PR body: per file, what was applied and what was not,
+   and why.
+7. Only then mark the PR ready (`gh pr ready <pr>`) and act on its review as the target's
+   `AGENTS.md` says (Tracking). If the update changes `claude-review.yml`, the review cannot run
+   on it either: say so in the PR.
 
 ## Improving the kit
 

@@ -45,7 +45,7 @@ command -v jq > /dev/null || { echo "check-kit.sh needs jq to check the kit" >&2
 cd "$root"
 
 jq empty manifest.json || problem "manifest.json: not valid JSON"
-listed=$(jq -r '.files[].path' manifest.json | sort)
+listed=$(jq -r '.files[].path' manifest.json | tr -d '\r' | sort)
 present=$(cd kit && find . -type f | sed 's|^\./||' | sort)
 while read -r path; do [ -n "$path" ] && problem "$path: in kit/ but not in manifest.json"; done < <(comm -23 <(echo "$present") <(echo "$listed"))
 while read -r path; do [ -n "$path" ] && problem "$path: in manifest.json but not in kit/"; done < <(comm -13 <(echo "$present") <(echo "$listed"))
@@ -95,7 +95,7 @@ done < <(find kit -name '*.md' -type f)
 done
 
 # Every placeholder used is defined; nothing names the project the kit came from.
-defined=$(jq -r '.placeholders | keys[]' manifest.json)
+defined=$(jq -r '.placeholders | keys[]' manifest.json | tr -d '\r')
 scanned=$(find kit examples setup -type f; echo README.md; echo PORTING.md; echo CHANGELOG.md)
 while IFS=: read -r file line placeholder; do
   grep -qxF "$placeholder" <<< "$defined" || problem "$file:$line: undefined placeholder $placeholder"

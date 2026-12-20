@@ -11,7 +11,8 @@ export AGENT_WORKFLOW="$(cat fixtures/agent-workflow.json)" AGENT_WORKFLOW_NOW=2
 status=0
 check() { # name filter
   local out
-  out=$(jq -r -f "$2" fixtures/tracker.json)
+  # Native jq on Windows writes CRLF; strip it so diffs and fixtures stay LF.
+  out=$(jq -r -f "$2" fixtures/tracker.json | tr -d '\r')
   if [ "$update" = true ]; then
     printf '%s\n' "$out" > "fixtures/$1.expected.md"
   elif ! diff -u "fixtures/$1.expected.md" <(printf '%s\n' "$out"); then

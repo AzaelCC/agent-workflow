@@ -42,6 +42,8 @@ if [ "${1-}" = --target ]; then
 fi
 
 command -v jq > /dev/null || { echo "check-kit.sh needs jq to check the kit" >&2; exit 2; }
+# Native jq on Windows ends lines with CRLF; drop the CR so its output compares with LF text.
+jq() { command jq "$@" | tr -d '\r'; }
 cd "$root"
 
 jq empty manifest.json || problem "manifest.json: not valid JSON"

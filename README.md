@@ -79,9 +79,9 @@ since, and merges it into the text the project has made its own.
 ## Contributing
 
 Issues and pull requests are welcome, especially fixes found while porting: a rule that is wrong
-for every project, a script bug, a gap in `PORTING.md`. Run `tools/check-kit.sh` and
-`tools/test.sh` before you send one. A change to a file under `kit/` gets a line in
-`CHANGELOG.md` under "Unreleased", saying what a port must do about it.
+for every project, a script bug, a gap in `PORTING.md`. This repository runs on its own kit:
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to send a change, and [AGENTS.md](AGENTS.md) holds the
+rules, starting with which copy of a file to edit.
 
 ## License
 

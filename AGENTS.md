@@ -231,6 +231,30 @@ job `Check`, on `ubuntu-latest`) runs the first command on every PR and every pu
   not push one that changes `.github/`, `setup/`, `tools/` or the agent instructions
   ([WORKFLOW.md](docs/WORKFLOW.md#6-review-and-merge)).
 
+## Releasing
+
+A port installs the tag that `VERSION` on `main` names ([PORTING.md](PORTING.md#1-get-the-kit)),
+so from the moment a new `VERSION` merges until its tag is pushed, every install fails. A release
+keeps that window to minutes:
+
+1. Check that every change under `kit/` or to `manifest.json` since the last tag has its line under
+   "Unreleased": `git log --oneline v<last>..origin/main -- kit/ manifest.json`.
+2. Open one PR titled `Release <version>` that only sets `VERSION` and turns `## Unreleased` in
+   `CHANGELOG.md` into `## <version> (<date>)`, with a new empty `## Unreleased` above it. The
+   version follows the rule at the top of `CHANGELOG.md`.
+3. Right after merging it, the maintainer tags the merge commit, pushes the tag and checks it is
+   there. The first command must print the `Release <version>` commit; if another PR merged after
+   it, tag that commit's hash instead of `origin/main`:
+
+   ```shell
+   git fetch origin && git log -1 --oneline origin/main
+   git tag v<version> origin/main && git push origin v<version>
+   git ls-remote --tags origin v<version>
+   ```
+
+4. Then this repository's own port is updated to the new version in a PR of its own
+   ([PORTING.md](PORTING.md#update)).
+
 ## Reference material
 
 - [Claude Code docs](https://code.claude.com/docs): skills (`SKILL.md`), `settings.json`

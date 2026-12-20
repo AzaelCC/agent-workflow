@@ -72,7 +72,8 @@ project can write, and `ui` markers around the optional module.
 
 ## Versions
 
-Releases are tagged `v<version>` (see `VERSION` and [CHANGELOG.md](CHANGELOG.md)). A port records
+Releases are tagged `v<version>` (see `VERSION` and [CHANGELOG.md](CHANGELOG.md)), as
+[AGENTS.md](AGENTS.md#releasing) describes. A port records
 the version it installed in `.github/agent-workflow.json`, so an update applies only what changed
 since, and merges it into the text the project has made its own.
 

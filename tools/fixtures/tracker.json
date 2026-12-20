@@ -552,7 +552,7 @@
      {
       "number": 14,
       "title": "Issue 14",
-      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
+      "body": "### Goal\n\nDo it.\n\n### Design\n\n[design 0001](../blob/main/docs/design/0001-client.md) §4\n\n### Context\n\nSee ADR 0002.\n\nRelated: #1.\n\n### In scope\n\n- `src/client`: sign-in.\n\n### Shared files\n\nnone\n\n### Out of scope\n\n_No response_\n\n### Acceptance criteria\n\n- [ ] One.\n- [ ] Two.\n\n### How to verify\n\n```shell\nmake check\n```\n\n### Assessment\n\nSize S · complexity low · ambiguity low · verification strong\n\n- Drivers: one module.\n",
       "createdAt": "2026-12-01T00:00:00Z",
       "updatedAt": "2026-12-01T00:00:00Z",
       "lastEditedAt": null,
@@ -584,7 +584,12 @@
        "completed": 0
       },
       "blockedBy": {
-       "nodes": []
+       "nodes": [
+        {
+         "number": 15,
+         "state": "OPEN"
+        }
+       ]
       },
       "comments": {
        "nodes": []

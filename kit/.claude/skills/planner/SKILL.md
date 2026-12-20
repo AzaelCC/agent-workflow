@@ -249,7 +249,7 @@ Draft, stop and say so.
    `.github/ISSUE_TEMPLATE/task.yml` (Goal, Design, Context, In scope, Shared files, Out of scope,
    Acceptance criteria, How to verify, Assessment), with {{EXAMPLE_BRIEF}} as the model. Add
    only what the design leaves open. Every link points at `main`. Each blocked-by link gets a
-   line in Context saying why (`Blocked by #N: both edit the same table.`); the plan report flags
+   line in Context saying why, `#N: why` (`#12: both edit the same table.`); the plan report flags
    a link its brief does not explain.
    A task that builds a screen cites the mockup it must match, and its acceptance criteria include the screenshots next to it. <!-- ui -->
 5. Create everything, then run the plan report again and check the new waves match the table.

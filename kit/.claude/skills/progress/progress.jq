@@ -19,7 +19,8 @@ def list: if length == 0 then "- nothing" else join("\n") end;
           | if length > 0 then "## Features", ., "" else empty end | if type == "array" then join("\n") else . end)
      end),
     (if $maintenance and $maintenance.open.totalCount > 0
-     then "**Maintenance:** \($maintenance.open.totalCount) open issues outside the phases", ""
+     then ($maintenance.open.totalCount) as $n
+       | "**Maintenance:** \($n) open issue\(if $n == 1 then "" else "s" end) outside the phases", ""
      else empty end),
     "## In progress (draft PRs)",
     ([$r.pullRequests.nodes[] | select(.isDraft) | line] | list), "",

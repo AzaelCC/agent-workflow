@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Sets up the GitHub side of the agent workflow for the repository the current directory belongs
-# to: labels, squash-only merges, branch deletion after merge, and a ruleset on the default branch
-# (changes only through a PR whose required checks pass, no force-push, no deletion).
+# to: labels, squash-only merges, branch deletion after merge, the standing Maintenance milestone,
+# and a ruleset on the default branch (changes only through a PR whose required checks pass, no
+# force-push, no deletion).
 #
 #   setup/github.sh --check "<CI job name>" [--check "<another>"] [--area "name:description"]... [--apply]
 #
 # Without --apply it prints what it would do and changes nothing. Run it from inside the target
 # repository's checkout, signed in with `gh` as an admin of that repository. Needs bash and gh only. Safe to run again:
-# labels and the ruleset are updated in place.
+# labels and the ruleset are updated in place, and the Maintenance milestone is created only once.
 set -euo pipefail
 
 apply=false

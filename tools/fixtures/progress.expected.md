@@ -19,5 +19,4 @@
 - #1 Issue 1
 - #2 Issue 2
 - #7 Issue 7
-- #14 Issue 14
 - #15 Issue 15

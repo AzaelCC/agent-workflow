@@ -25,8 +25,8 @@ open pull requests show what is in progress.
   `<!-- board:begin -->` and `<!-- board:end -->`, and `tools/check-kit.sh` checks these markers
   as it does `ui`'s.
 - A port that has a board must add `board` to `kit.modules` on its next update to keep the text.
-- This repository's own port is still on 0.3.0, with board text; its update decides whether it
-  keeps the board.
+- This repository's own port dropped the board in its 0.4.0 update: it never had a board of its
+  own.
 
 ## Alternatives
 

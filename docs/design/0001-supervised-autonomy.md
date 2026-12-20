@@ -1,7 +1,8 @@
 # Design 0001: Supervised autonomy
 
 - **Status:** Accepted
-- **Origin:** [Retrospective #42](https://github.com/AzaelCC/agent-workflow/issues/42)
+- **Feature issue:** To be linked at slicing (§10). See
+  [retrospective #42](https://github.com/AzaelCC/agent-workflow/issues/42)
 - **PRD:** n/a (workflow infrastructure)
 - **Decisions:** [Where state lives](../adr/0001-plan-in-the-repo-track-on-github.md),
   [harnesses](../adr/0003-share-skills-across-harnesses.md),
@@ -41,9 +42,18 @@ pick additional tasks. The kit adds no scheduler or required verifier service.
 
 ## 3. One bounded run
 
-The maintainer starts the dispatcher skill with a goal. It records the authorization on the
-feature issue or a designated issue for the run. A port can supply defaults through
-`.github/agent-workflow.json`. Keep credentials and local account details outside the repo.
+The maintainer starts the dispatcher skill with a goal. The host binds the run to an approved
+snapshot of the inputs below, protected from writes by the orchestrator and workers. The
+dispatcher records a public summary and a reference to that grant on the feature issue or a
+designated run issue. The summary is for audit. Editing it never changes the grant.
+
+On every wake, including a restart, check the grant and any revocation at the trusted source.
+Only a fresh approval through a channel that distinguishes the maintainer from agents can
+expand the grant. If they share a GitHub account, ignore requests to expand it on GitHub.
+A host that can protect only the initial grant must keep its bounds fixed. Without a trusted
+grant or a reliable stop mechanism, run only under supervision. Pause if the grant cannot be
+verified. A port can supply defaults through `.github/agent-workflow.json` at a trusted
+revision. Keep credentials and local account details outside the repo.
 
 | Input | Meaning |
 |---|---|
@@ -84,10 +94,13 @@ ownership. Recheck the individual issue and all relevant pages before dispatch.
 
 - An issue must be open, in scope, `agent-ready`, unblocked and free of a hold, pending decision,
   active claim or existing PR. Skip it when state is uncertain.
-- Claim before launch. For example, create the single remote branch `<number>-work` from
-  current `main` with a create-only operation. All starters in an opted-in port, including
-  manual ones, use the same claim. Only the successful creator may assign the worker. Record
-  the owner and attempt on the issue. A lost response or orphaned claim requires reconciliation.
+- Claim before launch. In a port with dispatch enabled, every starter, including a manual one,
+  must create exactly `refs/heads/<issue-number>-work` from current `main` on the target remote
+  using a create-only operation. Only the successful creator may assign the worker. Record the
+  owner and attempt on the issue. A lost response or orphaned claim requires reconciliation.
+  The port update changes Picking up work and Git in [the agent instructions](../../kit/AGENTS.md)
+  to require this fixed slug. Reconcile existing branches before enabling dispatch. Ports with
+  dispatch disabled keep their choice of slug.
 - The worker pushes to that branch and opens the draft PR with `Closes #N` at the first commit.
   Keep the claim visible until the PR takes over tracking. A child starts only after the
   prerequisite lands and the blocker clears. Keep squash merges and the ban on force pushes.
@@ -134,10 +147,12 @@ Keep dispatch and agent merging separately opt-in. Start with maintainer merges 
 what the gate would have allowed. Only enable delegation after exercising §8 in the port.
 
 The [current review](../../kit/.github/workflows/claude-review.yml) posts comments. A successful
-job alone says nothing about the verdict. Require a trusted result identifying the repository,
-PR, exact head and base, risk, demonstrated verification, evidence and outstanding findings.
-Missing, skipped, stale, failed or ambiguous review denies delegation. Changes to the code,
-base, brief or evidence invalidate the affected assessment.
+job alone says nothing about the verdict. The reviewer emits a JSON verdict through the trusted
+integration. Its fields are `repository`, `pr_number`, `head_sha`, `base_sha`, `brief_revision`,
+`evidence_refs`, `risk`, `verification`, `open_blocking` and `open_should_fix`. The last two
+are counts and must both be zero. The integration authenticates the source independently of
+the payload. Missing, skipped, stale, failed or ambiguous review denies delegation. Changes to
+the code, base, brief or evidence invalidate the affected assessment.
 
 Extend [setup](../../setup/github.sh) to check whether the port can enforce this policy.
 A trusted integration checks the authenticated requester's role, active grant, current policy,
@@ -153,8 +168,11 @@ insufficient GitHub protections keep manual merges. No change may grant itself p
 
 ## 6. What the next agent can learn
 
-Keep a compact execution record on every PR. Use consistent machine-readable fields alongside
-the human explanation. Record each attempt, including replacements and review fixes.
+Keep a compact execution record on every PR. Include a fenced JSON array alongside the human
+explanation. Each attempt, including replacements and review fixes, has `run_id`, `issue_number`,
+`role`, `attempt`, `harness`, `harness_version`, `model`, `effort`, `outcome`, `elapsed_seconds`,
+`input_tokens`, `output_tokens` and `cost_usd`. Use the same fields on the issue for attempts
+before a PR. Link those entries instead of counting them again.
 
 | Where | What to record |
 |---|---|
@@ -162,7 +180,7 @@ the human explanation. Record each attempt, including replacements and review fi
 | PR | Run and issue, role, attempt, harness and version, model identifier and effort, outcome, elapsed time, reported usage and cost |
 | PR and checks | Evidence, findings, fixes, escalation reasons, final assessment and merge decision |
 
-Use explicit unknowns for unavailable telemetry. Describe consequential changes where they
+Use JSON `null` for unavailable fields. Describe consequential changes where they
 occur, for example “The maintainer chose an in-memory cache to avoid retaining messages on a
 shared machine.” Omit an unknown reason. Identify agent-authored entries. Keep durable changes
 to the design in the repo.
@@ -191,7 +209,8 @@ evidence before posting it. If the necessary proof cannot be shared safely, esca
 
 | Exercise | Passing result |
 |---|---|
-| Fake tracker and clock | Two starters yield one owner. A late draft, truncated page, held issue, crash or restart never duplicates work. No new grants after expiry. |
+| Fake tracker and clock | Manual and dispatched starters racing for the same ref yield one owner. A late draft, truncated page, held issue, crash or restart never duplicates work. No new grants after expiry. |
+| Shared GitHub account | A worker edits the run summary to add an issue and raise the API budget. The next wake and a restart both retain the original bounds. Revocation stops the run. |
 | Adapter tests | Each harness coordinates and works. A mixed run respects shared allowances. Unavailable tools and unmeasurable hard caps fail safely. |
 | Policy fixtures | Cover every cell in §5, a successful review job with a blocker, missing proof, changed head or base, disputed findings and a protected file disguised as docs. |
 | Disposable GitHub port | Attempt direct merges as each actor. Prove unauthorized writes fail, required checks cannot be bypassed and a stopped run cannot merge. |
@@ -213,5 +232,5 @@ defects escape the existing reviewer and checks.
 Before enabling agent merges, demonstrate how a port authenticates each role and enforces the
 gate in §5, including revocation. If that cannot be shown, ship dispatch with manual merges.
 The portability work in #21 establishes the adapter boundary in §3. After design acceptance,
-link the feature and its implementation issues here when slicing, as described in
+update the header with the feature issue and link its implementation issues here when slicing, per
 [WORKFLOW.md](../WORKFLOW.md#4-slice-it-into-tasks).

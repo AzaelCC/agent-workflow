@@ -73,6 +73,8 @@ work that establishes them where possible.
 
 ## Later
 
+Nothing here is planned.
+
 Let experience in ports decide what to add. Automate retrospectives and refine model selection
 when there are enough comparable runs. Add independent behavioral verification where reviews
 miss defects. Consider stacking if dependencies still dominate waiting time, continuous dispatch

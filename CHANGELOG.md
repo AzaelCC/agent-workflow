@@ -7,6 +7,8 @@ maintainer.
 
 ## Unreleased
 
+## 0.3.0 (2026-12-19)
+
 ### Added
 
 - **A Deploying section in `AGENTS.md`** (#4), holding only a PORT note: who deploys and how, when

@@ -7,6 +7,8 @@ maintainer.
 
 ## Unreleased
 
+## 0.3.0 (2026-12-19)
+
 ### Added
 
 - **A Deploying section in `AGENTS.md`** (#4), holding only a PORT note: who deploys and how, when
@@ -51,7 +53,8 @@ maintainer.
   instead of from the working tree, and the planner skill has an "On Windows" note for Git Bash.
   Both skills are adapted: apply the hunks to the port's copies.
 - **Spikes in the plan report** (#14). A spike's `flags` now come from its Question, How to find
-  out and Output, and its line no longer shows "0 criteria, 0 in scope".
+  out and Output, and its line no longer shows "0 criteria, 0 in scope". A port applies the diff;
+  nothing else to do.
 
 ## 0.2.0 (2026-12-19)
 

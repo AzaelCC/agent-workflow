@@ -17,12 +17,16 @@ manifest_files() {
     sed -E 's/"path": *"([^"]*)".*"module": *"([^"]*)"/\1 \2/'
 }
 
+# The optional modules (every module but core), from the manifest's "modules" object, read with sed.
+optional=$(sed -n '/"modules": {/,/}/p' "$root/manifest.json" | sed 1d | grep -oE '^ *"[a-z]+":' | tr -d ' ":' | grep -vx core)
+names=$(echo $optional | tr ' ' '|')
+
 if [ "${1-}" = --target ]; then
   target=${2:?usage: check-kit.sh --target <dir>}
   config="$target/.github/agent-workflow.json"
   [ -f "$config" ] || { echo "- .github/agent-workflow.json is missing: the kit is not installed" >&2; exit 1; }
   modules=core
-  grep -q '"ui"' "$config" && modules="core ui"
+  for m in $optional; do grep -q "\"$m\"" "$config" && modules="$modules $m"; done
   grep -Eq '"maintainer": *"[^"{]+"' "$config" || problem ".github/agent-workflow.json: no maintainer"
   while read -r path module; do
     [[ " $modules " == *" $module "* ]] || continue
@@ -31,7 +35,7 @@ if [ "${1-}" = --target ]; then
     file="$target/$path"
     if [ ! -f "$file" ]; then problem "$path: missing"; continue; fi
     while IFS= read -r hit; do problem "$path:$hit"; done < <(
-      grep -nE '\{\{[A-Z_]+\}\}|\bPORT:|<!-- ui(:begin|:end)? -->|#[[:space:]]*ui(:begin|:end)?[[:space:]]*$' "$file")
+      grep -nE "\\{\\{[A-Z_]+\\}\\}|\\bPORT:|<!-- ($names)(:begin|:end)? -->|#[[:space:]]*($names)(:begin|:end)?[[:space:]]*\$" "$file")
   done < <(manifest_files)
   [ $problems -eq 0 ] && echo "The port is complete." || exit 1
   exit 0
@@ -49,37 +53,46 @@ while read -r bad; do problem "$bad"; done < <(jq -r '. as $m | .files[]
   | (select($m.classes[.class] == null) | "\(.path): unknown class \(.class)"),
     (select($m.modules[.module] == null) | "\(.path): unknown module \(.module)")' manifest.json)
 
-# ui markers: blocks balanced and not nested, in the files a port installs.
+# Module markers: blocks balanced and not nested, in the files a port installs.
+for m in $optional; do
 while IFS= read -r file; do
-  while read -r bad; do problem "$file: $bad"; done < <(awk '
-    /<!-- ui:begin -->|#[[:space:]]*ui:begin/ { if (open) print "line " NR ": ui:begin inside the block opened on line " open; open = NR; next }
-    /<!-- ui:end -->|#[[:space:]]*ui:end/ { if (!open) print "line " NR ": ui:end without ui:begin"; open = 0 }
-    END { if (open) print "line " open ": ui:begin is never closed" }' "$file")
+  while read -r bad; do problem "$file: $bad"; done < <(awk -v m="$m" '
+    $0 ~ "<!-- " m ":begin -->|#[[:space:]]*" m ":begin" { if (open) print "line " NR ": " m ":begin inside the block opened on line " open; open = NR; next }
+    $0 ~ "<!-- " m ":end -->|#[[:space:]]*" m ":end" { if (!open) print "line " NR ": " m ":end without " m ":begin"; open = 0 }
+    END { if (open) print "line " open ": " m ":begin is never closed" }' "$file")
 done < <(find kit -type f)
+done
 
-# ui markers in Markdown: installing without ui (blocks cut) or with it (markers deleted) leaves no
+# Module markers in Markdown: installing without a module (blocks cut) or with it (markers deleted) leaves no
 # two blank lines in a row, and joins no two paragraphs where lines were removed. A block between
 # paragraphs starts right after the paragraph above, with its own blank line inside:
 # `<!-- ui:begin -->`, a blank line, the text, `<!-- ui:end -->`, then the blank line below.
 # Lists, headings, tables, comments and fences may meet without a blank line, so only two plain
 # text lines count as a join.
+# Each module is checked on its own, with the other modules' markers deleted and their text kept;
+# then the default install, without any optional module (m = "$names", all cut at once).
+for m in $optional "$names"; do
 while IFS= read -r file; do
   for mode in without with; do
-    while read -r bad; do problem "$file: $bad"; done < <(awk -v mode="$mode" '
+    [ "$m" = "$names" ] && [ $mode = with ] && continue
+    while read -r bad; do problem "$file: $bad"; done < <(awk -v mode="$mode" -v m="$m" -v names="$names" '
       function text(line) {
         return line !~ /^[[:space:]]*$/ && line !~ /^[[:space:]]*([-*+][[:space:]]|[0-9]+\.[[:space:]]|#|\||<!--|```)/
       }
-      /<!-- ui:begin -->/ { inside = 1; removed = 1; next }
-      /<!-- ui:end -->/ { inside = 0; removed = 1; next }
+      $0 ~ "<!-- (" m "):begin -->" { inside = 1; removed = 1; next }
+      $0 ~ "<!-- (" m "):end -->" { inside = 0; removed = 1; next }
+      # Another module, installed: its block markers go, its text stays.
+      $0 ~ "^[[:space:]]*<!-- (" names "):(begin|end) -->[[:space:]]*$" { removed = 1; next }
       inside && mode == "without" { next }
-      # A line ending in <!-- ui --> sits inside its own paragraph or list: removing it joins nothing.
-      /<!-- ui -->[[:space:]]*$/ && mode == "without" { next }
+      # A line ending in its marker sits inside its own paragraph or list: removing it joins nothing.
+      $0 ~ "<!-- (" m ") -->[[:space:]]*$" && mode == "without" { next }
       { blank = ($0 ~ /^[[:space:]]*$/)
-        if (blank && previous) print "line " NR ": two blank lines in a row once installed " mode " ui"
-        if (removed && text($0) && text(last)) print "line " NR ": joins the paragraph above once installed " mode " ui"
+        if (blank && previous) print "line " NR ": two blank lines in a row once installed " mode " " m
+        if (removed && text($0) && text(last)) print "line " NR ": joins the paragraph above once installed " mode " " m
         previous = blank; last = $0; removed = 0 }' "$file")
   done
 done < <(find kit -name '*.md' -type f)
+done
 
 # Every placeholder used is defined; nothing names the project the kit came from.
 defined=$(jq -r '.placeholders | keys[]' manifest.json)

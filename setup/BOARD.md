@@ -1,5 +1,8 @@
 # The project board
 
+Only for a port with the `board` module, which is off by default: the planning reports read the
+tracker itself, so a project needs a board only if the maintainer wants one to look at.
+
 The board is moved by GitHub's built-in project workflows only; nobody drags cards. Creating the
 project and linking it can be scripted; turning the workflows on cannot (GitHub has no API for it),
 so the maintainer does that part in the browser.

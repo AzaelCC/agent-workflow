@@ -30,7 +30,7 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 ## Components
 
 - **The kit** (`kit/`): every file a port installs, at its path in the target. Project-specific
-  parts are `{{…}}` placeholders and PORT notes; the optional `ui` module is marked inline.
+  parts are `{{…}}` placeholders and PORT notes; the optional modules (`ui`, `board`) are marked inline.
 - **The manifest** (`manifest.json`): for each kit file, its class, which says how it is installed
   and updated (`kit` replaced, `adapted` merged hunk by hunk, `project` left alone), and its
   module; and what each placeholder means.
@@ -39,7 +39,7 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 - **The planning reports**: `tracker.graphql` reads the tracker in one request; `plan.jq` and
   `progress.jq` format it. They run through `gh api graphql --jq`, so a port needs nothing else.
 - **The GitHub setup** (`setup/`): labels, merge settings and the ruleset (`github.sh`), and the
-  board (`BOARD.md`).
+  board for ports with the `board` module (`BOARD.md`).
 - **This repository's own port**: the root `AGENTS.md`, `docs/`, `.claude/` and `.github/` are an
   install of the kit, updated from it after each release (AGENTS.md, top).
 

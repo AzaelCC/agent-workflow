@@ -20,8 +20,8 @@ updated), its **module**, and what each placeholder means. Read the manifest fir
   rules the code does not already show. Propose; the maintainer decides.
 - **Never overwrite what exists.** When a kit file's path is already taken, merge the two, and
   say in the PR what you kept from each side.
-- **GitHub changes wait for a yes.** Labels, the ruleset, merge settings, secrets, the board and
-  milestones change the repository for everyone. List them, ask once, apply what the maintainer
+- **GitHub changes wait for a yes.** Labels, the ruleset, merge settings, secrets, milestones and
+  the board, if any, change the repository for everyone. List them, ask once, apply what the maintainer
   approves.
 - **Ask in one batch.** Gather every question into one message with your proposed answer to each,
   so the maintainer can reply "yes" or correct a few.
@@ -70,7 +70,8 @@ git log --since=6.months --name-only --format= | sort | uniq -c | sort -rn | hea
 One message, a proposed answer for each:
 
 1. The project's name, and the maintainer's GitHub login.
-2. Modules: `core` always; `ui` if the project has screens.
+2. Modules: `core` always; `ui` if the project has screens; `board` only if the maintainer asks
+   for a project board. Propose it off: the planning reports read the tracker, not the board.
 3. The check command, and the CI jobs the ruleset should require. If the repository cannot have
    rulesets: whether to upgrade the plan (or make the repository public), or go without, in which
    case GitHub enforces nothing and the PORT notes after the enforcement passages say what to
@@ -96,9 +97,11 @@ One message, a proposed answer for each:
 For each file in `manifest.json` whose module was chosen, copy it from `kit/` to the same path in
 the target, then:
 
-1. **Modules.** Without `ui`, delete every line that ends in `<!-- ui -->` and everything from
-   `<!-- ui:begin -->` to `<!-- ui:end -->`. With `ui`, delete only the markers, keeping the text
-   (a line ending in `<!-- ui -->` loses just that comment). Then re-read each place you cut: a
+1. **Modules.** Do this for each optional module, `ui` and `board`. Without the module, delete
+   every line that ends in its marker and everything between its block markers: for `ui`, lines
+   ending in `<!-- ui -->` and everything from `<!-- ui:begin -->` to `<!-- ui:end -->`. With it,
+   delete only the markers, keeping the text (a line ending in `<!-- ui -->` loses just that
+   comment). Then re-read each place you cut: a
    list, a table or a sentence must still read well, with one blank line between paragraphs. The
    blocks are laid out so either way leaves one; if a cut leaves two in a row, remove one.
 2. **Placeholders.** Replace each `{{…}}` with its value, as `manifest.json` defines it.
@@ -159,8 +162,8 @@ default branch. On a plan without rulesets it says so, skips that step and finis
 Then, with the maintainer:
 
 - the `CLAUDE_CODE_OAUTH_TOKEN` secret and the Claude GitHub app, as the script prints;
-- the project board, following [`setup/BOARD.md`](setup/BOARD.md), and its URL in
-  `docs/WORKFLOW.md`;
+- with the `board` module only, the project board, following [`setup/BOARD.md`](setup/BOARD.md),
+  and its URL in `docs/WORKFLOW.md`;
 - one milestone per roadmap phase, titled exactly as the phase's heading. The script has already
   created **Maintenance**, the standing milestone for work outside the phases.
 
@@ -186,7 +189,7 @@ The target records the installed version in `.github/agent-workflow.json` (`kit.
    - `adapted`: take the kit's diff for that file
      (`git diff v<installed> v<latest> -- kit/<path>`) and apply each hunk to the target's copy by
      meaning, not by line number: the target's copy has its own text where the PORT notes were.
-     Drop hunks inside `ui` text if `ui` is not installed. A new PORT note or placeholder is filled
+     Drop hunks inside the text of a module that is not installed (`ui`, `board`). A new PORT note or placeholder is filled
      as on install.
    - `project`: leave it, unless the changelog says otherwise.
 4. A file new to the manifest is installed as on install. A file removed from it: the changelog

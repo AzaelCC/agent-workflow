@@ -19,5 +19,7 @@ jobs:
         run: tools/test.sh
       - name: Kit is consistent
         run: tools/check-kit.sh
+      - name: This repository's own port is complete
+        run: tools/check-kit.sh --target .
       - name: Scripts parse
         run: bash -n setup/github.sh tools/check-kit.sh tools/test.sh

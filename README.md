@@ -11,7 +11,7 @@ here so other projects can adopt it and pick up its improvements.
 **One home per question.** Durable thinking (why, how, which decision) lives in the repo, reviewed
 as diffs: a roadmap, PRDs, numbered design docs, ADRs, an architecture page. Live state (what is
 being done, by whom, what is blocked) lives on GitHub: milestones, feature issues with task
-sub-issues, native blocked-by links, and a board that moves itself. Agents start every task cold,
+sub-issues, native blocked-by links, and, if you want one, a board that moves itself. Agents start every task cold,
 so every task is a self-contained brief that names the design section it implements, its scope,
 its acceptance criteria and the command that proves it. Nothing is merged without CI and an
 automated review that knows the project's rules.
@@ -30,6 +30,7 @@ automated review that knows the project's rules.
 | `.claude/settings.json` | Denies Claude Code agents pushes to `main`, force pushes and merges |
 | `setup/github.sh` | Labels, squash-only merges, a ruleset that keeps `main` behind green PRs |
 | `ui` module (optional) | Mockup rounds with the maintainer before code, `DESIGN.md`, screenshot checks |
+| `board` module (optional, off by default) | A GitHub project board that moves itself, with Now and Roadmap views |
 
 ## Adopt it
 
@@ -62,13 +63,13 @@ To update later:
 kit/            the files a port installs, at the paths they take in the target
 manifest.json   each file's class (kit, adapted, project) and module, and the placeholders
 PORTING.md      the porting agent's runbook: install and update
-setup/          the GitHub side: labels, ruleset, the board
+setup/          the GitHub side: labels, ruleset, the optional board
 examples/       a model task brief
 tools/          check-kit.sh checks the kit, or a finished port (--target); test.sh tests the report filters
 ```
 
 The kit marks what each target fills in: placeholders in double braces, `PORT:` notes for prose only the
-project can write, and `ui` markers around the optional module.
+project can write, and `ui` and `board` markers around the optional modules.
 
 ## Versions
 

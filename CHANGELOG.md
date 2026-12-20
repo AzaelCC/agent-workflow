@@ -7,6 +7,8 @@ maintainer.
 
 ## Unreleased
 
+## 0.4.0 (2026-12-20)
+
 ### Changed
 
 - **The project board is an optional module, `board`, off by default** (#31). The planning reports

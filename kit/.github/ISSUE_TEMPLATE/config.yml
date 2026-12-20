@@ -1,5 +1,8 @@
 blank_issues_enabled: false
+# PORT: Keep the contact link below for a public repository. GitHub's private reporting exists only
+# on public repositories: for a private one, point url and about at the maintainer's private
+# channel, or replace the whole list with `contact_links: []`. Then delete this note.
 contact_links:
   - name: Report a security vulnerability
     url: https://github.com/{{OWNER}}/{{REPO}}/security/advisories/new
-    about: Report it privately through GitHub, never in a public issue. See SECURITY.md.
+    about: Report it privately through GitHub, never in a public issue.

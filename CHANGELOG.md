@@ -13,11 +13,22 @@ maintainer.
   a merged change goes live, how a brief says a task needs it live or must wait after a deploy,
   and how an agent checks. Deployment stays each project's own business; the kit adds no gate or
   tooling for it. The Git section's PORT note now also asks for resources every working copy
-  shares (a build host, an image tag, a test account), to be used one agent at a time. A port fills in the new
-  section, or deletes it if the project is not deployed, and reviews its Git note.
+  shares (a build host, an image tag, a test account), to be used one agent at a time. A port
+  fills in the new section, or deletes it if the project is not deployed, and reviews its Git
+  note.
 
 ### Fixed
 
+- **Private repositories** (#2). `CONTRIBUTING.md` and `.github/ISSUE_TEMPLATE/config.yml` assumed
+  a public repository. They now carry PORT notes for who the guide is for, where to report a
+  vulnerability, and the commit-email paragraph. A public port deletes the new notes and keeps its
+  text; a private port fills them in as on install. Every port drops "See SECURITY.md." from the
+  contact link's `about` unless it has a `SECURITY.md`.
+- **Repositories without rulesets** (#1), such as a private repository on GitHub Free.
+  `setup/github.sh` no longer stops at the ruleset step there: it says the plan has no rulesets,
+  skips the step and finishes. `AGENTS.md` (Git) and `docs/WORKFLOW.md` (Running agents in
+  parallel) have a PORT note after the passages that say what GitHub enforces. A port with the
+  ruleset deletes the notes; a port without one replaces the passages as the notes say.
 - **The check command's row in `AGENTS.md`** (#12) described every check as "Type-check, lint and
   unit tests". Its description is now a PORT note. A port checks that its row says what its own
   check command does.

@@ -126,7 +126,9 @@ is whatever is checked out, and in a folder still on `main` that is `main`.
 Never work in a folder another agent or the maintainer is using.
 <!-- PORT: What a fresh worktree needs before it works (for example "run `npm install` in it
 first"), and anything else that must not be shared between working copies (a dev server port, a
-database, a build cache). Delete this note if nothing applies. -->
+database, a build cache). Name any resource every working copy shares, such as a remote build
+host, an image tag or a test account, and say that only one agent may use it at a time. Delete
+this note if nothing applies. -->
 
 **While working:**
 
@@ -165,12 +167,20 @@ database, a build cache). Delete this note if nothing applies. -->
 ## Building and testing
 
 <!-- PORT: The toolchain versions, then a table of every command an agent needs, run from the repo
-root. The command that CI runs on every PR ({{CHECK_COMMAND}}) comes first. Say what CI runs and
-on which platforms, and how to run anything CI does not run by default. -->
+root. The command that CI runs on every PR ({{CHECK_COMMAND}}) comes first, saying what it
+checks in its own row. Say what CI runs and on which platforms, and how to run anything CI does
+not run by default. -->
 
 | Command | What it does | Needs |
 |---|---|---|
-| `{{CHECK_COMMAND}}` | Type-check, lint and unit tests | |
+| `{{CHECK_COMMAND}}` | <!-- PORT: What this command checks, for example "type-check, lint and unit tests". --> | |
+
+## Deploying
+
+<!-- PORT: How the project is deployed, from the survey: who deploys and how; when a merged change
+goes live; how a brief says that a task needs a change running live, or must wait some time after
+a deploy (a line in its Context naming the change and the wait); and how an agent checks that
+before it starts. Delete this section if the project is not deployed. -->
 
 ## Layout
 

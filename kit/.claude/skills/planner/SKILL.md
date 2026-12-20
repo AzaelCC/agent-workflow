@@ -198,8 +198,8 @@ schedules it, so you start it.
   - Assessment: rated like any task, except that ambiguity asks whether the PRD and the
     maintainer's decisions settle what the design must cover; the design itself is what the task
     decides.
-
 <!-- ui:begin -->
+
   - **For a feature with screens**, the brief also names the screens and patterns to mock and how
     many rounds it expects ([WORKFLOW.md §3](../../../docs/WORKFLOW.md#3-design-it)). Its mockup
     rounds need the maintainer, so it does not get `agent-ready`: you run it in a session with them,

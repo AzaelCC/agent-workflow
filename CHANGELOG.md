@@ -9,6 +9,13 @@ maintainer.
 
 ### Added
 
+- **A Deploying section in `AGENTS.md`** (#4), holding only a PORT note: who deploys and how, when
+  a merged change goes live, how a brief says a task needs it live or must wait after a deploy,
+  and how an agent checks. Deployment stays each project's own business; the kit adds no gate or
+  tooling for it. The Git section's PORT note now also asks for resources every working copy
+  shares (a build host, an image tag, a test account), to be used one agent at a time. A port
+  fills in the new section, or deletes it if the project is not deployed, and reviews its Git
+  note.
 - **A standing "Maintenance" milestone** (#7) for tooling, CI and upkeep that no roadmap phase
   needs. `setup/github.sh` creates it; the progress report never takes it for the current phase
   and shows its open count on a line of its own; triage accepts it. A port runs
@@ -30,6 +37,15 @@ maintainer.
   skips the step and finishes. `AGENTS.md` (Git) and `docs/WORKFLOW.md` (Running agents in
   parallel) have a PORT note after the passages that say what GitHub enforces. A port with the
   ruleset deletes the notes; a port without one replaces the passages as the notes say.
+- **The check command's row in `AGENTS.md`** (#12) described every check as "Type-check, lint and
+  unit tests". Its description is now a PORT note. A port checks that its row says what its own
+  check command does.
+- **Two blank lines left by a cut `ui` block** (#10). The blocks in `docs/WORKFLOW.md`,
+  `docs/REVIEW.md` and `.claude/skills/planner/SKILL.md` now hold their own blank line, so a port
+  with or without `ui` keeps one, and `tools/check-kit.sh` checks it. A port without `ui` collapses
+  the two blank lines an earlier install left at those places: in `docs/REVIEW.md` above
+  Architecture, in `docs/WORKFLOW.md` above "4. Slice it into tasks", and in the planner skill
+  above "It is the first sub-issue".
 - **The start commands read `origin/main`** (#5). The planner and progress skills read the query,
   the filters and `.github/agent-workflow.json` with `git show origin/main:…` after fetching,
   instead of from the working tree, and the planner skill has an "On Windows" note for Git Bash.

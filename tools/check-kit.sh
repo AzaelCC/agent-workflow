@@ -57,6 +57,30 @@ while IFS= read -r file; do
     END { if (open) print "line " open ": ui:begin is never closed" }' "$file")
 done < <(find kit -type f)
 
+# ui markers in Markdown: installing without ui (blocks cut) or with it (markers deleted) leaves no
+# two blank lines in a row, and joins no two paragraphs where lines were removed. A block between
+# paragraphs starts right after the paragraph above, with its own blank line inside:
+# `<!-- ui:begin -->`, a blank line, the text, `<!-- ui:end -->`, then the blank line below.
+# Lists, headings, tables, comments and fences may meet without a blank line, so only two plain
+# text lines count as a join.
+while IFS= read -r file; do
+  for mode in without with; do
+    while read -r bad; do problem "$file: $bad"; done < <(awk -v mode="$mode" '
+      function text(line) {
+        return line !~ /^[[:space:]]*$/ && line !~ /^[[:space:]]*([-*+][[:space:]]|[0-9]+\.[[:space:]]|#|\||<!--|```)/
+      }
+      /<!-- ui:begin -->/ { inside = 1; removed = 1; next }
+      /<!-- ui:end -->/ { inside = 0; removed = 1; next }
+      inside && mode == "without" { next }
+      # A line ending in <!-- ui --> sits inside its own paragraph or list: removing it joins nothing.
+      /<!-- ui -->[[:space:]]*$/ && mode == "without" { next }
+      { blank = ($0 ~ /^[[:space:]]*$/)
+        if (blank && previous) print "line " NR ": two blank lines in a row once installed " mode " ui"
+        if (removed && text($0) && text(last)) print "line " NR ": joins the paragraph above once installed " mode " ui"
+        previous = blank; last = $0; removed = 0 }' "$file")
+  done
+done < <(find kit -name '*.md' -type f)
+
 # Every placeholder used is defined; nothing names the project the kit came from.
 defined=$(jq -r '.placeholders | keys[]' manifest.json)
 scanned=$(find kit examples setup -type f; echo README.md; echo PORTING.md; echo CHANGELOG.md)

@@ -72,7 +72,8 @@ while IFS= read -r file; do
       /<!-- ui:begin -->/ { inside = 1; removed = 1; next }
       /<!-- ui:end -->/ { inside = 0; removed = 1; next }
       inside && mode == "without" { next }
-      /<!-- ui -->[[:space:]]*$/ && mode == "without" { removed = 1; next }
+      # A line ending in <!-- ui --> sits inside its own paragraph or list: removing it joins nothing.
+      /<!-- ui -->[[:space:]]*$/ && mode == "without" { next }
       { blank = ($0 ~ /^[[:space:]]*$/)
         if (blank && previous) print "line " NR ": two blank lines in a row once installed " mode " ui"
         if (removed && text($0) && text(last)) print "line " NR ": joins the paragraph above once installed " mode " ui"

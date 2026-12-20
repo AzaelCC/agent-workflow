@@ -114,7 +114,7 @@ From the target's root:
 
 ```shell
 <scratch>/agent-workflow/tools/check-kit.sh --target .   # no placeholder, PORT note or marker left
-gh api graphql -F query=@.claude/skills/plan/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
+gh api graphql -F query=@.claude/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
   --jq "$(cat .claude/skills/progress/progress.jq)"      # the progress report runs
 <the check command>
 ```
@@ -156,7 +156,7 @@ after the port's PR has run CI once, or merge the port's PR first.
 
 ### 8. Hand over
 
-Tell the maintainer what is next: merge the port, then start a planning session with `/plan` in
+Tell the maintainer what is next: merge the port, then start a planning session with `/planner` in
 Claude Code, which reads the tracker and proposes the first tasks. Existing open issues get type
 and area labels and a milestone in that session's triage.
 

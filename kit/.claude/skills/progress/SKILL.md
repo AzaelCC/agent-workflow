@@ -7,7 +7,7 @@ description: Show where {{PROJECT}} stands on its roadmap - current phase and fe
    It reads milestones, feature issues, sub-issue progress, open PRs and blocked-by links:
 
    ```shell
-   gh api graphql -F query=@.claude/skills/plan/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
+   gh api graphql -F query=@.claude/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
      --jq "$(cat .claude/skills/progress/progress.jq)"
    ```
 2. Read `docs/ROADMAP.md` for the current phase's exit criteria.

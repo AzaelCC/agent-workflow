@@ -46,8 +46,8 @@ effects without cleanup, effects that depend on the wrong values"). Delete this 
 
 Every item under "Rules" in [AGENTS.md](../AGENTS.md). Leave to `{{CHECK_COMMAND}}` what it already
 catches (type errors, lint): do not report those.
-
 <!-- ui:begin -->
+
 ### The look
 
 For a PR that changes a screen ([DESIGN.md](DESIGN.md)):

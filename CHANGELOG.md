@@ -7,6 +7,16 @@ maintainer.
 
 ## Unreleased
 
+### Added
+
+- **A Deploying section in `AGENTS.md`** (#4), holding only a PORT note: who deploys and how, when
+  a merged change goes live, how a brief says a task needs it live or must wait after a deploy,
+  and how an agent checks. Deployment stays each project's own business; the kit adds no gate or
+  tooling for it. The Git section's PORT note now also asks for resources every working copy
+  shares (a build host, an image tag, a test account), to be used one agent at a time. A port
+  fills in the new section, or deletes it if the project is not deployed, and reviews its Git
+  note.
+
 ### Fixed
 
 - **Private repositories** (#2). `CONTRIBUTING.md` and `.github/ISSUE_TEMPLATE/config.yml` assumed
@@ -19,6 +29,15 @@ maintainer.
   skips the step and finishes. `AGENTS.md` (Git) and `docs/WORKFLOW.md` (Running agents in
   parallel) have a PORT note after the passages that say what GitHub enforces. A port with the
   ruleset deletes the notes; a port without one replaces the passages as the notes say.
+- **The check command's row in `AGENTS.md`** (#12) described every check as "Type-check, lint and
+  unit tests". Its description is now a PORT note. A port checks that its row says what its own
+  check command does.
+- **Two blank lines left by a cut `ui` block** (#10). The blocks in `docs/WORKFLOW.md`,
+  `docs/REVIEW.md` and `.claude/skills/planner/SKILL.md` now hold their own blank line, so a port
+  with or without `ui` keeps one, and `tools/check-kit.sh` checks it. A port without `ui` collapses
+  the two blank lines an earlier install left at those places: in `docs/REVIEW.md` above
+  Architecture, in `docs/WORKFLOW.md` above "4. Slice it into tasks", and in the planner skill
+  above "It is the first sub-issue".
 
 ## 0.2.0 (2026-12-19)
 

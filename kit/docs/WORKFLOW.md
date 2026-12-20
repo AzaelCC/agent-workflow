@@ -114,8 +114,8 @@ tasks share (named as they will be in code), data flow and state machines, failu
 the test strategy, and alternatives considered. Every decision that would be costly to reverse
 becomes an ADR in the same PR. Sections are numbered so tasks can point at them. Merging makes the
 design **Accepted**: agents build against it.
-
 <!-- ui:begin -->
+
 **Mock it first, for a feature with screens.** Agents fill every gap with the most average choice,
 and taste is hard to put into words, so the look is settled by choosing, before the design is
 written and before any code:

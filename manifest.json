@@ -13,7 +13,7 @@
     "{{OWNER}}": "The GitHub owner of the repository.",
     "{{REPO}}": "The repository's name.",
     "{{MAINTAINER}}": "The GitHub login of the maintainer, who answers decisions and merges.",
-    "{{CHECK_COMMAND}}": "The one command that type-checks, lints and tests, as CI runs it on every PR (for example `npm test`, `make check`, `cargo test`).",
+    "{{CHECK_COMMAND}}": "The one command CI runs on every PR to check a change (for example `npm test`, `make check`, `cargo test`).",
     "{{HOTSPOTS}}": "The files most tasks touch, as inline code, comma-separated (for example `package.json`, `docs/ARCHITECTURE.md`). The same names go in hotspots in .github/agent-workflow.json.",
     "{{SENSITIVE_PATHS}}": "Besides .github/, the paths whose change runs code with the repository's secrets when pushed to a branch: package manifests, build files, scripts. As inline code, comma-separated.",
     "{{BOARD_URL}}": "The project board's URL (setup/BOARD.md).",

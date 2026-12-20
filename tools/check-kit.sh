@@ -57,6 +57,22 @@ while IFS= read -r file; do
     END { if (open) print "line " open ": ui:begin is never closed" }' "$file")
 done < <(find kit -type f)
 
+# ui markers in Markdown: installing without ui (blocks cut) or with it (markers deleted) leaves no
+# two blank lines in a row. A block between paragraphs starts right after the paragraph above,
+# with its own blank line inside: `<!-- ui:begin -->`, a blank line, the text, `<!-- ui:end -->`.
+while IFS= read -r file; do
+  for mode in without with; do
+    while read -r bad; do problem "$file: $bad"; done < <(awk -v mode="$mode" '
+      /<!-- ui:begin -->/ { inside = 1; next }
+      /<!-- ui:end -->/ { inside = 0; next }
+      inside && mode == "without" { next }
+      /<!-- ui -->[[:space:]]*$/ && mode == "without" { next }
+      { blank = ($0 ~ /^[[:space:]]*$/)
+        if (blank && previous) print "line " NR ": two blank lines in a row once installed " mode " ui"
+        previous = blank }' "$file")
+  done
+done < <(find kit -name '*.md' -type f)
+
 # Every placeholder used is defined; nothing names the project the kit came from.
 defined=$(jq -r '.placeholders | keys[]' manifest.json)
 scanned=$(find kit examples setup -type f; echo README.md; echo PORTING.md; echo CHANGELOG.md)

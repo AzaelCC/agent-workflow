@@ -54,6 +54,7 @@ Find out, from the code and its history, before asking anything:
 | Hotspot candidates | Files most commits touch (below) |
 | Whether it has screens | A UI framework, components, styles |
 | What a cloud agent cannot do | Tasks that need a device, an SDK, a running service or credentials |
+| How it is deployed, and by whom | Deploy workflows in `.github/workflows/`, deploy scripts, the README; resources every working copy shares (a build host, an image tag, a test account) |
 | The tracker today | `gh label list`, `gh api repos/{owner}/{repo}/milestones`, `gh issue list` |
 
 Hotspot candidates:
@@ -80,6 +81,10 @@ One message, a proposed answer for each:
 9. Every conflict found in the survey: an existing `CLAUDE.md` or `AGENTS.md`, ADRs in another
    folder or format, issue templates, a branching model the kit's rules contradict. For each,
    propose merge, move or replace.
+10. Deployment, for the Deploying section of `AGENTS.md`: who deploys and how, when a merged
+    change goes live, and how a task that needs it live (or must wait after a deploy) says so.
+    Also any shared resource only one working copy may use at a time. If the project is not
+    deployed, propose deleting the section.
 
 ### 4. Install the files
 
@@ -89,7 +94,8 @@ the target, then:
 1. **Modules.** Without `ui`, delete every line that ends in `<!-- ui -->` and everything from
    `<!-- ui:begin -->` to `<!-- ui:end -->`. With `ui`, delete only the markers, keeping the text
    (a line ending in `<!-- ui -->` loses just that comment). Then re-read each place you cut: a
-   list, a table or a sentence must still read well.
+   list, a table or a sentence must still read well, with one blank line between paragraphs. The
+   blocks are laid out so either way leaves one; if a cut leaves two in a row, remove one.
 2. **Placeholders.** Replace each `{{…}}` with its value, as `manifest.json` defines it.
 3. **PORT notes.** Each `<!-- PORT: … -->` (or `# PORT:` in YAML) says what to write in its place.
    Write it from what the survey found, in the style of the text around it: short sentences,

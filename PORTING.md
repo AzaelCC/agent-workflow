@@ -218,6 +218,35 @@ The target records the installed version in `.github/agent-workflow.json` (`kit.
    `AGENTS.md` says (Tracking). If the update changes `claude-review.yml`, the review cannot run
    on it either: say so in the PR.
 
+## Run limits
+
+Default to supervision and no paid access. Before unattended work, require a host that
+can stop jobs independently and protect both the maintainer's grant and usage from agent
+writes. Publish only a redacted summary and `run_id` on the issue. Keep credentials private.
+
+On every wake or restart, reconcile jobs and read the host grant by `run_id`. Pause on
+missing trust or a revision mismatch. At revocation or the original deadline, invalidate
+authority, block starts and merges, withdraw writes and confirm all jobs and descendants
+stop before replacement. Suspend held work. Only a fresh authenticated maintainer decision
+can resume a revoked run or expand it. Ignore edits to the summary.
+
+Bind every launch to the current grant revision. Check allowed actions, protected paths,
+approved harnesses and models, worker slots and total tasks started. Keep the original
+issue list, including blocked members that later become ready. Ignore later additions.
+At a slot or task limit let existing jobs finish within the remaining grant.
+
+| Example grant | Shared accounting |
+|---|---|
+| Subscription only | Two Claude sessions share a quota. Stop at exhaustion. |
+| API only | Codex and OpenCode draw from the same $10 account. |
+| Mixed | Keep the subscription quota and that $10 pool separate. Permit paid fallback only if explicitly approved. |
+
+Have the host reserve each attempt's enforceable maximum atomically against every applicable
+limit before starting. Include coordination, reviews and retries. For example, with $4 spent
+and $3 outstanding on OpenCode, Codex can reserve at most $3. Keep reservations through restarts
+and delayed reports until final usage replaces them. Never spend against unknown balances.
+Exclude resources that cannot enforce a hard cap. See [offline examples](tools/fixtures/limits.jq).
+
 ## Before enabling dispatch
 
 Keep dispatch off until all manual and automated starters use the

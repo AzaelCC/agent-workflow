@@ -11,6 +11,9 @@ maintainer.
   Before opting in, reconcile existing branches and test both starters as described in
   [PORTING.md](PORTING.md#before-enabling-dispatch).
 
+- **Keep run limits across restarts** (#51). Stay supervised until the host can protect
+  the grant, stop jobs and enforce [shared limits](PORTING.md#run-limits). No configuration change by default.
+
 - **Record proof and attempts** (#46). Keep existing assessment lines. When a brief next changes,
   add the risk level and expected proof per criterion. Carry the Execution array into custom PR
   templates and keep earlier attempt links on handoff. No backfill or merge permission change.

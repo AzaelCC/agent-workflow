@@ -250,7 +250,7 @@ adapter boundary in §3.
 | Claude Code adapter | §3, §8 | [#48](https://github.com/AzaelCC/agent-workflow/issues/48) |
 | Codex adapter | §3, §8 | [#49](https://github.com/AzaelCC/agent-workflow/issues/49) |
 | OpenCode adapter | §3, §8 | [#50](https://github.com/AzaelCC/agent-workflow/issues/50) |
-| Grant and merge authority investigation | §3, §5, §7, §10 | [#45](https://github.com/AzaelCC/agent-workflow/issues/45) |
+| [Grant and merge authority investigation](0003-run-authority.md) | §3, §5, §7, §10 | [#45](https://github.com/AzaelCC/agent-workflow/issues/45) |
 | Scope and shared allowances | §3, §7, §8 | [#51](https://github.com/AzaelCC/agent-workflow/issues/51) |
 | Exclusive claims and recovery | §4, §8 | [#52](https://github.com/AzaelCC/agent-workflow/issues/52) |
 | Bounded dispatch with manual merges | §2, §3, §4, §8 | [#53](https://github.com/AzaelCC/agent-workflow/issues/53) |

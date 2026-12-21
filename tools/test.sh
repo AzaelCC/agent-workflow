@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the kit's report filters on a fixed tracker and compares their output with the expected
 # reports. Checks the example execution records against the PR template. Needs bash and jq.
+# Checks harness launch instructions and synthetic outcomes offline.
 # Exercises run limits with a fake clock and shared balances.
 # Checks offline merge decisions against the risk and verification matrix.
 # After an intended change to a filter, regenerate with --update and review the diff.
@@ -31,6 +32,10 @@ update=false
 check plan "$skills/planner/plan.jq"
 check progress "$skills/progress/progress.jq"
 bash test-ports.sh
+if ! jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/claude.md -f fixtures/claude.jq; then
+  echo "FAIL: claude adapter" >&2
+  status=1
+fi
 if ! jq -nr -f fixtures/claims.jq; then
   echo "FAIL: claims" >&2
   status=1

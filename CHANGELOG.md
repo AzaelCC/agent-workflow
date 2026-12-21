@@ -11,6 +11,9 @@ maintainer.
   Before opting in, reconcile existing branches and test both starters as described in
   [PORTING.md](PORTING.md#before-enabling-dispatch).
 
+- **Coordinate with Claude Code** (#48). Keep local denies and verify the installed
+  skill path, host stop and model before unattended use.
+
 - **Keep run limits across restarts** (#51). Stay supervised until the host can protect
   the grant, stop jobs and enforce [shared limits](PORTING.md#run-limits). No configuration change by default.
 

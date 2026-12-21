@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Checks the example execution records against the PR template.
-# Runs the kit's report filters (plan.jq, progress.jq) on a fixed tracker and compares their
-# output with the expected reports. Needs bash and jq (gh runs the same filters with its built-in
-# jq). After an intended change to a filter, regenerate with --update and review the diff.
+# Runs the kit's report filters on a fixed tracker and compares their output with the expected
+# reports. Checks the example execution records against the PR template. Needs bash and jq.
+# After an intended change to a filter, regenerate with --update and review the diff.
 #
 #   tools/test.sh [--update]
 set -euo pipefail

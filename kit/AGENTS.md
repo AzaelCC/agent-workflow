@@ -65,9 +65,10 @@ The project board moves itself too: do not move its cards. <!-- board -->
 4. When you are stuck, or the task turns out to be wrong, leave the PR as a draft, explain on the
    issue and add the `decision` label, so the task can be re-sliced. Do not work around it.
 5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`). Wait for CI.
-6. **Wait for the review and act on it** before you finish:
-   - Leave review and merging to the maintainer when there is no automated reviewer.
+   Without automated review, leave the green PR for the maintainer and finish the session.
+   Address any later feedback when work resumes.
 <!-- review:begin -->
+6. **Wait for the review and act on it** before you finish:
    - Wait for the `review` job. Right after a push the new commit has no review yet,
      and right after `gh pr ready` the draft-time one still shows as skipped, so `--watch`
      alone would return at once. First wait, for at most ten minutes, until it shows
@@ -88,7 +89,6 @@ The project board moves itself too: do not move its cards. <!-- board -->
      expected: the action does not run on a PR that edits its own workflow, and the check now
      fails instead of passing silently. Say so on the PR and stop, as for a review that never
      shows up; the first PR after this one merges is reviewed with the new file;
-<!-- review:end -->
    - `gh pr view <pr> --comments` shows the summary, and
      `gh api repos/{owner}/{repo}/pulls/<pr>/comments` shows the inline comments;
    - each finding is labelled ([docs/REVIEW.md](docs/REVIEW.md#3-severity)): fix every
@@ -101,6 +101,7 @@ The project board moves itself too: do not move its cards. <!-- board -->
    - push the fixes together. Wait for re-review after each push until the latest review
      flags nothing new and CI is green. A finding that
      comes back after you answered it is left for the maintainer.
+<!-- review:end -->
 
 ## Git
 

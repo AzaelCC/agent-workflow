@@ -44,6 +44,7 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode r
   check plan "$shared/planner/plan.jq"
   check progress "$shared/progress/progress.jq"
   if [[ $selection == *claude* ]]; then
+    grep -qF 'gh pr checks' "$port/AGENTS.md"
     grep -qF '.agent-workflow/skills/planner/SKILL.md' "$port/.claude/skills/planner/SKILL.md"
     if [[ $selection == *codex* ]]; then
       cp "$shared/planner/SKILL.md" "$port/.claude/skills/planner/SKILL.md"
@@ -51,7 +52,7 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode r
       mv "$port/.github/workflows/claude-review.yml" "$port/removed"
     fi
   else
-    if grep -E 'claude-review.yml|gh pr checks' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then exit 1; fi
+    if grep -E 'claude-review.yml|gh pr checks|Wait for (the review|re-review)' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then exit 1; fi
     [ ! -e "$port/.claude" ] && [ ! -e "$port/CLAUDE.md" ] || exit 1
     mv "$shared/progress/SKILL.md" "$port/removed"
   fi

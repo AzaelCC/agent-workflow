@@ -199,19 +199,22 @@ The agent's loop:
    - a decision small enough to take: take it, and add a **Proposed** ADR to the PR;
    - work outside the task: open a new issue. It never goes into this PR.
 6. **Mark the PR ready for review.**
+   Without automated review, finish once CI passes and leave the PR for the maintainer.
+<!-- review:begin -->
 7. **Wait for the review and act on it:** fix `blocking` findings, fix or answer `should-fix`
    ones on the PR, fix the `nit`s that are cheap and in scope, and push; one comment lists each
-   nit left and why ([REVIEW.md](REVIEW.md#3-severity)). Request re-review after each push.
+   nit left and why ([REVIEW.md](REVIEW.md#3-severity)). Each push automatically starts another review.
    Repeat until the latest one flags nothing new and CI is green. A finding
    that comes back after it was answered is left for the maintainer. The exact commands are in the
    Tracking section of `AGENTS.md`.
+<!-- review:end -->
 
 ### 6. Review and merge
 
 CI must be green. Without automation the maintainer reviews by hand.
 <!-- review:begin -->
 
-The PR review runs on its own when the PR leaves draft and again on every
+The PR review skips drafts. It starts automatically when the PR leaves draft and on every
 push after that, following [REVIEW.md](REVIEW.md); the maintainer reviews once the agent has dealt
 with its findings.
 <!-- review:end -->

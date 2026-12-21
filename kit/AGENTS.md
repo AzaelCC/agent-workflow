@@ -48,9 +48,10 @@ The project board moves itself too: do not move its cards. <!-- board -->
    - if you run unattended, or the work cannot continue and nobody answers in the session, ask on
      the issue and add the `decision` label.
 
-   Stop if the work cannot continue without the answer. Once you have it, record it in one comment
-   on the issue: the question, the answer, and where it was given. Any design edit or ADR the
-   answer calls for goes in your PR, as usual.
+   Stop if the work needs the answer. Summarize the question and who decided what in one
+   issue comment. Include the reason if known. Link it when explaining the change in the PR.
+   Identify agent-written entries. Omit transcripts and private details. Put durable changes
+   in the design or an ADR.
 3. When you take a decision the design did not cover and that would be costly to reverse, add an
    ADR with status **Proposed** to your PR (template in `docs/adr/TEMPLATE.md`, plus a line in
    `docs/adr/README.md`).
@@ -202,7 +203,9 @@ reading a diff. Keep the rule below. -->
 ## Pull requests
 
 - Title: imperative, under 70 characters. Body (the template asks for it): what changed, why, how
-  it was verified, and `Closes #<issue>`.
+  it was verified, and `Closes #<issue>`. Use the template’s Execution array even for manual
+  work. Record each attempt that ends before a PR on the issue in the same format. Link it
+  from the PR. Keep earlier attempts when recording a retry or handoff.
 - Keep commits focused; do not reformat unrelated code.
 - Do not merge your own PR. The maintainer reviews and squash-merges it; the PR title becomes the
   commit subject on `main`.

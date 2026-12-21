@@ -44,10 +44,10 @@ Add rate limiting to the public API, so one client cannot exhaust the server for
 
 ### Acceptance criteria
 
-- [ ] A client over its limit gets `429` with `Retry-After` in whole seconds, rounded up (tested).
-- [ ] Tokens refill at the rate of §5.2; tested with the fake clock, no real sleeps.
-- [ ] Two clients' buckets are independent (tested).
-- [ ] Routes outside `/api/` are not limited (tested).
+- [ ] Exhaust the bucket with 1.2 seconds to refill. Assert `429` and `Retry-After: 2`.
+- [ ] Advance the fake clock at the §5.2 rate. Assert one token returns at the refill boundary.
+- [ ] Exhaust one client's bucket. Assert another client on the same IP still gets `200`.
+- [ ] Verify the exhausted client still reaches the health endpoint outside `/api/`.
 
 ### How to verify
 
@@ -60,5 +60,5 @@ npm test
 Size S · complexity medium · ambiguity low · verification strong
 
 - Drivers: refill arithmetic at bucket edges; rounding `Retry-After`; one module behind an existing interface.
-- Risk: an off-by-one at the bucket's edge lets one extra request through; the edge tests catch it.
+- Risk: medium. A wrong limit blocks callers across routes. Restore the prior middleware.
 - Review focus: the refill computation when the clock jumps, and that the key is the client id, not the IP.

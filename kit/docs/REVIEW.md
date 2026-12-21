@@ -16,8 +16,8 @@ In this order:
    it that does something similar. Most duplication and inconsistency is only visible from there.
 5. Earlier reviews on this PR and the replies to them (see [§5](#5-re-reviews)).
 
-A PR with no issue (a process or docs change the maintainer asked for directly) is judged against
-its own description.
+Check even a direct maintainer request against the design, ADRs and security requirements.
+If there is no issue, use the stated goal and call out missing context or contradictions.
 
 ## 2. What to look for
 
@@ -37,7 +37,10 @@ effects without cleanup, effects that depend on the wrong values"). Delete this 
 
 ### The issue and the design
 
-- Every acceptance criterion is met, and the verify command would pass.
+- Match every criterion to results for the reviewed revision. Check what the command actually
+  proves and whether later changes invalidate the evidence. Assess risk and verification
+  independently of the author's claims. Missing required proof is blocking and rules out
+  delegated merging.
 - Nothing outside the issue's scope.
 - The change does what the design says, the way the design says. A departure the design did not
   cover needs a Proposed ADR in the PR; one that contradicts the design or an ADR is `blocking`.

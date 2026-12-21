@@ -36,4 +36,5 @@ else
   echo "FAIL: execution records" >&2
   status=1
 fi
+jq -r -f fixtures/merge.jq fixtures/merge-cases.json
 exit $status

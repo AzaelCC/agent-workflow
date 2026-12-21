@@ -183,7 +183,7 @@ Even a clean result still needs the port's merge policy and required checks.
 
 ## 7. Observe a squash request
 
-Merges stay manual. A trusted host outside the worker checkout can compare a recommendation
+Merges stay manual during observation. A trusted host outside the worker checkout can compare a recommendation
 with the maintainer's eventual decision. Use a read-only identity, no merge token, no PR code
 and a trusted clone. Skip observation if the host cannot establish the inputs.
 
@@ -224,4 +224,30 @@ OBSERVATION="$record" gh api "repos/$repo/pulls/$number" \
 Save the output in the host log. Only strong proof at low or medium risk qualifies the author.
 Partial or weak proof needs the orchestrator's recorded judgment. Protected changes, higher
 risk or disputes go to the maintainer. Treat errors, missing results and denial as a stop.
-No result permits a write. A stop or evidence edit can still race a merge after the last read.
+An observation never permits a write.
+
+## 8. Request a delegated squash
+
+Leave merges to the maintainer unless the port and this assignment explicitly allow
+delegation. Workers can request their own low or medium risk PR with strong proof.
+With partial or weak proof the orchestrator records why the evidence suffices or escalates.
+Only request through the authenticated host. Never use a direct merge credential.
+
+After the disposable tests in the porting guide, the host can set four booleans in both §7
+snapshots from its own protected state. Require explicit port opt-in (`delegation`), current
+rules and distinct verified actors (`protections_verified`), a successful maintainer
+comparison (`observations_matched`) and permission for this assignment (`grant.merge`).
+Keep `enabled` true for observation. Never accept a saved recommendation as authority.
+
+The integration serializes submission with stops. Repeat §7 with fresh inputs, using
+`squash_request` in place of `observe`. Accept only one object with the reviewed head as
+`sha` and `merge_method` set to `squash`. Stop on null, errors or uncertainty. Immediately
+before sending, check the same grant revision, deadline, holds and permissions under the
+host's submission lock. Keep the brief, decisions and evidence fixed through submission.
+If the host cannot enforce these conditions, stay manual.
+
+Send once to `PUT /repos/{owner}/{repo}/pulls/{number}/merge` with the integration identity
+and that JSON body. Use the bound repository and PR. No queue, auto-merge or automatic retry.
+A stop blocks new sends. An already sent request may finish. Reconcile the PR and resulting
+commit on the protected branch after a timeout or restart before considering a fresh request.
+Record the actor, revision, recommendation and actual outcome without credentials.

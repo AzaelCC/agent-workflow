@@ -222,7 +222,7 @@ evidence before posting it. If the necessary proof cannot be shared safely, esca
 | Adapter tests | Each harness coordinates and works. A mixed run respects shared allowances. Unavailable tools and unmeasurable hard caps fail safely. |
 | Policy fixtures | Cover every cell in §5, a successful review job with a blocker, missing proof, changed head or base, disputed findings and a protected file disguised as docs. |
 | Claim on GitHub in a disposable port | Race manual and dispatched starts at the same SHA. Exactly one receives 201 and proceeds. Repeat against an existing branch. Neither starter proceeds, even when a plain push would succeed. |
-| Disposable GitHub port | Attempt direct merges as each actor. Prove unauthorized writes fail, required checks cannot be bypassed and a stopped run cannot merge. |
+| Disposable GitHub port | Attempt direct merges as each actor. Prove unauthorized writes fail, required checks cannot be bypassed and a stopped run cannot submit another merge. |
 | Pilot in a port | Run §1 end to end. Compare observed decisions with maintainer judgments before allowing delegation. Reconstruct the run without local sessions. |
 
 Keep tests of time and recovery deterministic. Use real harnesses and a sandbox repository

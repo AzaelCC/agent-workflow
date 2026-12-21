@@ -7,7 +7,7 @@ check() { jq -r -f "$2" fixtures/tracker.json | diff -u "fixtures/$1.expected.md
 # Exercise the file map in disposable ports. Stand in for project-specific prose.
 ports=$(mktemp -d)
 trap 'rm -rf "$ports"' EXIT
-for selection in 'core codex' 'core claude review' 'core claude codex opencode review'; do
+for selection in 'core codex' 'core claude review' 'core claude codex opencode'; do
   port="$ports/$selection"
   shared="$port/.agent-workflow/skills"
   mkdir -p "$port/.github"
@@ -43,17 +43,19 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode r
   cmp ../kit/.agent-workflow/skills/planner/tracker.graphql "$shared/planner/tracker.graphql"
   check plan "$shared/planner/plan.jq"
   check progress "$shared/progress/progress.jq"
-  if [[ $selection == *claude* ]]; then
-    if grep -F 'Without automated review,' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then exit 1; fi
+  if [[ $selection == *review* ]]; then
     grep -qF 'gh pr checks' "$port/AGENTS.md"
+  elif grep -E 'claude-review.yml|gh pr checks|Wait for (the review|re-review)' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then
+    exit 1
+  fi
+  if [[ $selection == *claude* ]]; then
     grep -qF '.agent-workflow/skills/planner/SKILL.md' "$port/.claude/skills/planner/SKILL.md"
-    if [[ $selection == *codex* ]]; then
+    if [[ $selection != *review* ]]; then
       cp "$shared/planner/SKILL.md" "$port/.claude/skills/planner/SKILL.md"
     else
       mv "$port/.github/workflows/claude-review.yml" "$port/removed"
     fi
   else
-    if grep -E 'claude-review.yml|gh pr checks|Wait for (the review|re-review)' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then exit 1; fi
     [ ! -e "$port/.claude" ] && [ ! -e "$port/CLAUDE.md" ] || exit 1
     mv "$shared/progress/SKILL.md" "$port/removed"
   fi

@@ -166,7 +166,8 @@ is fine (whoever merges second catches up with `main`); reorganising one is a ta
 runs alone.
 
 Every feature ends with a **wrap-up task**: mark the design Implemented, reconcile
-`ARCHITECTURE.md` with what was built, mark the PRD Shipped.
+`ARCHITECTURE.md` with what was built, mark the PRD Shipped and post the
+[retrospective](#7-wrap-up-the-feature).
 
 **Definition of ready** (the `agent-ready` label): the brief is self-contained, every link
 resolves on `main`, the verify command is stated, and the assessment is recorded with low
@@ -260,7 +261,8 @@ what would strengthen the proof or why judgment remains. Test a proposed check a
 past failure before relying on it.
 
 **Example.** Two similar export changes in one run. Both workers used medium effort.
-Times are minutes from the first start. Each PR links to its issue.
+Times are minutes from the first start. Review counts as work. Only waiting for maintainer
+approval is idle here. Each PR links to its issue.
 
 | GitHub record | Worker attempt | Minutes | Cost | Evidence |
 |---|---|---|---|---|

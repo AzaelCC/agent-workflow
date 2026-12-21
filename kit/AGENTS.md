@@ -197,8 +197,7 @@ this note if nothing applies. -->
 
 - push to `main`, force-push (`--force`, `-f`, `--force-with-lease`), or push to another task's
   branch;
-- merge a PR (`gh pr merge` or the web button): PRs are squash-merged,
-  so your branch history does not need tidying;
+- merge a PR directly with `gh pr merge` or the web button;
 - commit generated code, dependencies, signing material or any secret.
 
 **After the merge** GitHub deletes the branch. Remove your worktree:
@@ -254,8 +253,9 @@ reading a diff. Keep the rule below. -->
   work. Record each attempt that ends before a PR on the issue in the same format. Link it
   from the PR. Keep earlier attempts when recording a retry or handoff.
 - Keep commits focused; do not reformat unrelated code.
-- Do not merge your own PR. The PR title becomes the squash
-  commit subject on `main`.
+- Do not merge your own PR. The maintainer squash-merges it unless the port has explicitly
+  delegated the merge to its trusted integration. The PR title becomes the commit subject
+  on `main`, so your branch history does not need tidying.
 - Outside contributors send PRs from forks ([CONTRIBUTING.md](CONTRIBUTING.md)). CI runs on one
   once the maintainer approves the workflow run.
 <!-- review:begin -->

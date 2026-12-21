@@ -154,8 +154,9 @@ body and material decisions together as `brief_revision`. Pair each evidence URL
 digest of its content. Store each as the digest, one ASCII space and the full URL
 including any fragment. Split only at the first space. Use `sha256:` followed by lowercase hex for both
 kinds of digest. Hash evidence bytes as fetched. For the brief, hash a compact UTF-8 JSON
-array of the issue body followed by decision texts in chronological order. Use the same
-serialization on reread.
+array of the issue body followed by the full body of each issue comment recording a
+maintainer decision under AGENTS.md Tracking. Order by creation time, then numeric comment
+ID ascending. Use the same serialization on reread.
 Here is the check request body with abbreviated revisions. Send it from the App with
 `gh api --method POST "repos/$repo/check-runs" --input -` on standard input.
 

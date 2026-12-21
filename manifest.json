@@ -8,6 +8,7 @@
     "core": "The process: planning, briefs, building, review, tracking. Every port installs it.",
     "ui": "For projects with screens: mockup rounds, DESIGN.md, screenshot checks. Lines ending in <!-- ui --> and blocks between <!-- ui:begin --> and <!-- ui:end --> belong to it.",
     "board": "A GitHub project board that GitHub's workflows move (setup/BOARD.md). Off unless the maintainer asks for it: the planning reports never read it. Lines ending in <!-- board --> and blocks between <!-- board:begin --> and <!-- board:end --> belong to it.",
+    "dispatch": "Optional bounded dispatcher skill. Requires a trusted host and explicit enablement.",
     "claude": "Claude Code shortcuts, import and local guards.",
     "codex": "Codex entry point.",
     "opencode": "OpenCode entry point.",
@@ -100,6 +101,11 @@
       "class": "adapted",
       "module": "claude",
       "note": "Merge the deny rules into an existing file; never drop the project's own settings."
+    },
+    {
+      "path": ".agent-workflow/skills/dispatcher/SKILL.md",
+      "class": "kit",
+      "module": "dispatch"
     },
     {
       "path": ".agent-workflow/skills/planner/SKILL.md",

@@ -30,6 +30,11 @@ PR that acts on it, as a Proposed ADR or an edit to the design. If your change c
 or an ADR, stop and raise it on the issue instead of working around it.
 
 ## Picking up work
+<!-- dispatch:begin -->
+
+When dispatch is enabled, the [dispatcher](.agent-workflow/skills/dispatcher/SKILL.md)
+assigns work. Workers use only their assigned claim.
+<!-- dispatch:end -->
 
 - Take an open issue labelled `agent-ready` that no other issue blocks (GitHub shows "blocked by"
   on the issue). Its brief has the goal, the design section, the scope, acceptance criteria and the

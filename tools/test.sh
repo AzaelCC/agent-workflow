@@ -68,4 +68,8 @@ if ! jq -nr -f fixtures/limits.jq; then
   echo "FAIL: run limits" >&2
   status=1
 fi
+if ! jq -nc --rawfile skill "$skills/dispatcher/SKILL.md" -f fixtures/dispatch.jq; then
+  echo "FAIL: dispatch" >&2
+  status=1
+fi
 exit $status

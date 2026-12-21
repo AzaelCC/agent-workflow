@@ -73,6 +73,7 @@ One message, a proposed answer for each:
 1. The project's name, and the maintainer's GitHub login.
 2. Modules: `core` always; `ui` if the project has screens; `board` only if the maintainer asks
    for a project board. Propose it off: the planning reports read the tracker, not the board.
+   Include `dispatch` only on request. Follow [Before enabling dispatch](#before-enabling-dispatch).
    Choose one or more of `claude`, `codex`, `opencode`. Select `review` independently for
    Claude GitHub review. Without it, adapt review instructions throughout the port to an
    equivalent reviewer (same check and findings) or manual review and maintainer merges.
@@ -104,7 +105,7 @@ One message, a proposed answer for each:
 For each file in `manifest.json` whose module was chosen, copy it from `kit/` to its `target` path when given,
 otherwise to the same path in the target, then:
 
-1. **Modules.** Do this for each inline module, `ui`, `board` and `review`. Without the module, delete
+1. **Modules.** Do this for each inline module, `ui`, `board`, `dispatch` and `review`. Without the module, delete
    every line that ends in its marker and everything between its block markers: for `ui`, lines
    ending in `<!-- ui -->` and everything from `<!-- ui:begin -->` to `<!-- ui:end -->`. With it,
    delete only the markers, keeping the text (a line ending in `<!-- ui -->` loses just that
@@ -274,6 +275,16 @@ and delay opening the draft. Exactly one matching 201 may proceed. Repeat the re
 against that ref before the first commit. Neither may proceed, even at the same SHA.
 Verify only the original winner records ownership and opens the linked draft. Keep this
 exercise out of CI. A failed or incomplete exercise keeps dispatch off.
+
+Install the `dispatch` module and selected adapters. Installation grants no authority.
+Verify [run limits](#run-limits) and each adapter's disposable checks before enabling
+dispatch for all starters. Keep one host loop and manual merges. No scheduler is installed.
+
+For example, ask the host to “Read AGENTS.md and follow
+`.agent-workflow/skills/dispatcher/SKILL.md` for the approved run ID.”
+Supply the goal, issue snapshot, limits and authority through the trusted host.
+Pause there to suspend writes. Resume the same ID to reconcile jobs and remaining limits.
+Stop there to revoke access and cancel work. Check the closing report on the run issue.
 
 ## Improving the kit
 

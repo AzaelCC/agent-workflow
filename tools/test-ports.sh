@@ -7,7 +7,7 @@ check() { jq -r -f "$2" fixtures/tracker.json | diff -u "fixtures/$1.expected.md
 # Exercise the file map in disposable ports. Stand in for project-specific prose.
 ports=$(mktemp -d)
 trap 'rm -rf "$ports"' EXIT
-for selection in 'core codex' 'core claude review' 'core claude codex opencode'; do
+for selection in 'core codex' 'core claude review' 'core claude codex opencode dispatch'; do
   port="$ports/$selection"
   shared="$port/.agent-workflow/skills"
   mkdir -p "$port/.github"
@@ -30,7 +30,9 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode';
     fi
     review_filter='/<!-- review:begin -->/,/<!-- review:end -->/d'
     if [[ $selection == *review* ]]; then review_filter='/<!-- review:(begin|end) -->/d; /Without automated review,|When work resumes, address feedback/d'; fi
-    sed -E -e "$review_filter" -e 's/\{\{[A-Z_]+\}\}/example/g; s/PORT:/filled/g; s/<!-- (board|ui)/<!-- filled/g; s/# (board|ui)/# filled/g' "../kit/$src" > "$port/$dest"
+    dispatch_filter='/<!-- dispatch:begin -->/,/<!-- dispatch:end -->/d'
+    if [[ $selection == *dispatch* ]]; then dispatch_filter='/<!-- dispatch:(begin|end) -->/d'; fi
+    sed -E -e "$dispatch_filter" -e "$review_filter" -e 's/\{\{[A-Z_]+\}\}/example/g; s/PORT:/filled/g; s/<!-- (board|ui)/<!-- filled/g; s/# (board|ui)/# filled/g' "../kit/$src" > "$port/$dest"
   done
   jq --arg s "$selection" '.kit.modules=($s|split(" "))' ../kit/.github/agent-workflow.json |
     sed 's/{{[A-Z_]*}}/example/g' > "$port/.github/agent-workflow.json"
@@ -40,6 +42,13 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode';
     grep -q 'local' "$port/.claude/settings.json"
   fi
   ../tools/check-kit.sh --target "$port"
+  if [[ $selection == *dispatch* ]]; then
+    test -f "$shared/dispatcher/SKILL.md"
+    grep -qF '.agent-workflow/skills/dispatcher/SKILL.md' "$port/AGENTS.md"
+  elif [ -e "$shared/dispatcher" ] || grep -qF 'skills/dispatcher/' "$port/AGENTS.md"; then
+    echo "FAIL: unexpected dispatcher in $selection" >&2
+    exit 1
+  fi
   cmp ../kit/.agent-workflow/skills/planner/tracker.graphql "$shared/planner/tracker.graphql"
   check plan "$shared/planner/plan.jq"
   check progress "$shared/progress/progress.jq"

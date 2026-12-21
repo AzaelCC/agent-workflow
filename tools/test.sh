@@ -32,6 +32,7 @@ update=false
 check plan "$skills/planner/plan.jq"
 check progress "$skills/progress/progress.jq"
 bash test-ports.sh
+bash test-protections.sh
 if ! jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/claude.md -f fixtures/claude.jq; then
   echo "FAIL: claude adapter" >&2
   status=1

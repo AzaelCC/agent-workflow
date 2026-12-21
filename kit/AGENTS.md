@@ -34,6 +34,8 @@ or an ADR, stop and raise it on the issue instead of working around it.
 
 When dispatch is enabled, the [dispatcher](.agent-workflow/skills/dispatcher/SKILL.md)
 assigns work. Workers use only their assigned claim.
+With separate port and assignment permission, an author with strong proof may request
+a squash through the trusted host (docs/REVIEW.md §8). Never merge directly.
 <!-- dispatch:end -->
 
 - Take an open issue labelled `agent-ready` that no other issue blocks (GitHub shows "blocked by"
@@ -195,7 +197,7 @@ this note if nothing applies. -->
 
 - push to `main`, force-push (`--force`, `-f`, `--force-with-lease`), or push to another task's
   branch;
-- merge a PR (`gh pr merge` or the web button): the maintainer merges, and PRs are squash-merged,
+- merge a PR (`gh pr merge` or the web button): the maintainer merges by default. PRs are squash-merged,
   so your branch history does not need tidying;
 - commit generated code, dependencies, signing material or any secret.
 
@@ -252,7 +254,7 @@ reading a diff. Keep the rule below. -->
   work. Record each attempt that ends before a PR on the issue in the same format. Link it
   from the PR. Keep earlier attempts when recording a retry or handoff.
 - Keep commits focused; do not reformat unrelated code.
-- Do not merge your own PR. The maintainer reviews and squash-merges it; the PR title becomes the
+- Do not merge your own PR. The maintainer handles merges by default. The PR title becomes the
   commit subject on `main`.
 - Outside contributors send PRs from forks ([CONTRIBUTING.md](CONTRIBUTING.md)). CI runs on one
   once the maintainer approves the workflow run.

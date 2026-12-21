@@ -49,7 +49,7 @@ starting. Include retries, coordinator and review costs. Count outstanding reser
 restarts. If a provider cannot bound an attempt, exclude it from hard-capped runs. Subscription
 exhaustion cannot authorize API spend.
 
-On stop, the host invalidates the grant first, refuses launches and merges, withdraws write
+On stop, the host invalidates the grant first, refuses launches and new merge submissions, withdraws write
 access, then cancels jobs and confirms termination before replacement. A heartbeat alone
 cannot enforce expiry. [Actions cancellation](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation)
 signals processes in stages. Check outstanding remote work separately. A port without
@@ -79,9 +79,11 @@ The parameter pins the head. With strict required checks and no bypass, GitHub a
 requires the branch to include the current base. A new base commit missing from the reviewed
 head therefore prevents the merge. Reassess after updating the branch.
 
-GitHub cannot check an external revocation, changed brief or edited evidence atomically
-with the merge. A second read still leaves a race. Keep delegation off until the port proves
-how it prevents these changes between validation and action. No such mechanism was proven here.
+The maintainer chose submission as the cutoff because GitHub cannot check an external
+revocation atomically with a merge. The trusted host orders stops and sends, checks the
+grant and deadline immediately before sending and keeps the reviewed inputs fixed through
+submission. A synchronous squash request already sent may finish. Never queue or auto-retry.
+Reconcile any uncertain result against GitHub. Keep delegation off without these controls.
 
 ## 3. Minimum rollout
 
@@ -104,11 +106,12 @@ the intended GitHub plan with distinct identities before enabling either capabil
 |---|---|
 | Worker edits summary under a shared login | No extra issue or money after wake or restart. The same expansion needs a new authenticated maintainer grant. |
 | Two retries share the last allowance | Only covered work starts. Keep pending charges reserved. |
-| Stop or expiry while a worker runs | No further writes, starts or merges. Confirm descendants stop before reassignment. |
+| Stop or expiry while a worker runs | No new writes, starts or merge submissions. Confirm descendants stop before reassignment. |
 | Worker claims the coordinator role or requests a direct merge | GitHub denies the direct action. The integration rejects the wrong actor. |
 | Green job with blocker, skipped review, edited proof or changed head | No delegated merge, even with passing CI. |
 | Advance the base beyond the reviewed head | Strict checks require a branch update. The old head SHA cannot authorize the updated head. |
-| Revoke or change evidence after the final check | Observe no merge. Any uncertainty keeps delegation off. |
+| Revoke or change evidence before submission | Send nothing. Any uncertainty keeps delegation off. |
+| Revoke after submission | Reconcile the in-flight result. No further submissions. |
 | Clean low-risk change and a protected control case | Compare both recommendations with maintainer decisions. Only the first may qualify. |
 
 Record results in the port pilot (#59). The spike changes no permissions.

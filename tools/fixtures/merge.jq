@@ -16,11 +16,25 @@ def request:
          base:{ref:"main",repo:{full_name:"demo/project"},sha:"main"},
          head:{repo:{full_name:"demo/project"},sha:"head"}}};
 
+def both(f): .requested |= f | .fresh |= f;
+def opt_in: both(.delegation=true | .protections_verified=true
+                 | .observations_matched=true | .grant.merge=true);
+def body: . as $record | .pr | squash_request($record);
+
+# Simulate the trusted host ordering a stop and a send. Never replay an uncertain send.
+def event($action):
+  if $action == "stop" then .fresh.grant.revoked=true
+  elif $action == "send" and .sent == null then .sent = body
+  elif $action == "confirm" then .merged = (.sent != null)
+  else . end;
+
 def expect($label; $expected):
   . as $r | [.pr | observe($r)] as $results
+  | (if $expected == "author" or $expected == "orchestrator"
+     then {sha:"head",merge_method:"squash"} else null end) as $want
   | if ($results | map([.recommendation,.effect])) == [[$expected,"none"]]
+       and (body == null) and ((opt_in | body) == $want)
     then empty else error("\($label): expected \($expected), got \($results)") end;
-def both(f): .requested |= f | .fresh |= f;
 
 .base as $base
 | (if (.cases | length) == 0 then error("empty merge table") else .cases[] end
@@ -44,4 +58,12 @@ def both(f): .requested |= f | .fresh |= f;
     (.fresh.grant.revision="r2" | expect("replacement";"deny")),
     (.fresh.policy.protected=[] | expect("policy changed";"deny")),
     (.fresh.current.evidence_refs=["edited"] | expect("edited";"deny"))),
-  "ok: merge observations"
+  ($base | request | opt_in |
+    (both(.delegation=false), both(.grant.merge=false), both(.protections_verified=false),
+     both(.observations_matched=false), (.fresh.delegation=false), (.fresh.grant.revoked=true))
+    | if body == null then empty else error("submitted without authority") end),
+  ($base | request | opt_in |
+    (event("stop") | event("send") | if .sent == null then empty else error("late send") end),
+    (event("send") | event("stop") | event("confirm")
+     | if .merged and body == null then empty else error("in-flight outcome") end)),
+  "ok: merge observations and squash requests"

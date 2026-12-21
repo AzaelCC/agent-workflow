@@ -240,7 +240,7 @@ writes. Publish only a redacted summary and `run_id` on the issue. Keep credenti
 
 On every wake or restart, reconcile jobs and read the host grant by `run_id`. Pause on
 missing trust or a revision mismatch. At revocation or the original deadline, invalidate
-authority, block starts and merges, withdraw writes and confirm all jobs and descendants
+authority, block starts and new merge submissions, withdraw writes and confirm all jobs and descendants
 stop before replacement. Suspend held work. Only a fresh authenticated maintainer decision
 can resume a revoked run or expand it. Ignore edits to the summary.
 
@@ -278,13 +278,39 @@ exercise out of CI. A failed or incomplete exercise keeps dispatch off.
 
 Install the `dispatch` module and selected adapters. Installation grants no authority.
 Verify [run limits](#run-limits) and each adapter's disposable checks before enabling
-dispatch for all starters. Keep one host loop and manual merges. No scheduler is installed.
+dispatch for all starters. Keep one host loop and default to manual merges. No scheduler is installed.
 
 For example, ask the host to “Read AGENTS.md and follow
 `.agent-workflow/skills/dispatcher/SKILL.md` for the approved run ID.”
 Supply the goal, issue snapshot, limits and authority through the trusted host.
 Pause there to suspend writes. Resume the same ID to reconcile jobs and remaining limits.
 Stop there to revoke access and cancel work. Check the closing report on the run issue.
+
+## Before enabling delegated merges
+
+Install the dispatch files for the observer. Running the dispatcher and enabling merges
+are independent decisions. Both default off. From the target, run the kit's
+`setup/github.sh --check-merges --check Check` with the real job name and repeat
+`--check` for every required job. It reads the default branch's active rules. Missing or
+unreadable rules return a nonzero exit status and keep merges manual. Never use normal setup's `--apply` to enable delegation:
+it replaces the ruleset named `main` and can undo custom protections.
+
+1. Restrict updates to the maintainer and merge integration in a separate ruleset.
+   Require PRs, strict CI from trusted publishers, no deletion and no force pushes with
+   no bypass for either actor. Check inherited rules and bypass lists by hand. Keep the
+   independent reviewer, host policy and integration credentials outside worker control.
+2. In an authorized disposable repository on the target plan, prove workers and the
+   orchestrator cannot push to the protected branch or merge directly. Compare §7 of
+   [REVIEW.md](kit/docs/REVIEW.md) with maintainer decisions on strong, weaker and
+   protected examples. Resolve mismatches before proceeding.
+3. With explicit maintainer permission, test §8 there. Verify author and orchestrator
+   success in their respective tiers. Deny missing CI, shared identities, expired grants,
+   changed evidence and a stop before submission. Stop after submission and reconcile the
+   result. Keep redacted evidence on the issue. A simulation cannot establish permissions.
+4. Only after these pass can a maintainer enable delegation in trusted host settings for
+   that port and authorize individual assignments. Disable it there to return to manual
+   merges, revoke outstanding authority, reconcile in-flight requests and repeat denial
+   tests. Leave protections in place. Recheck after any change to the controls.
 
 ## Improving the kit
 

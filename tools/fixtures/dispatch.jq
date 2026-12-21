@@ -40,7 +40,7 @@ def report:
 
 # The skill is the shipped contract. Keep the safety instructions in it.
 ($skill | gsub("\\s+";" ")) as $guide |
-check("dispatcher safeguards"; all(["Never merge or request a merge", "Claiming work",
+check("dispatcher safeguards"; all(["Never merge directly", "separate port and grant permission", "Claiming work",
   "go straight to Finish", "end this wake immediately",
   "atomically reserve", "Suspend held work", "explicit handoff", "redacted report"][];
   . as $rule | $guide | contains($rule))) |

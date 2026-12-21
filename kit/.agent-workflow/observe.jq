@@ -72,3 +72,12 @@ def observe($input_record):
   | {run_id:.grant.run_id, revision:.grant.revision, actor, requester,
      repository:.current.repository, pr_number:.current.pr_number,
      head:.current.head_sha, base:.current.base_sha, recommendation:$result, effect:"none"};
+
+# Host-only input. Build the body for a single immediate submission, never a queued merge.
+def squash_request($record):
+  observe($record) as $result
+  | if $record.fresh.delegation == true and $record.fresh.protections_verified == true
+       and $record.fresh.observations_matched == true and $record.fresh.grant.merge == true
+       and ($result.recommendation == "author" or $result.recommendation == "orchestrator")
+    then {sha:$result.head, merge_method:"squash"}
+    else null end;

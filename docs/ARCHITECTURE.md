@@ -42,11 +42,12 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 - **The planning reports**: `tracker.graphql` reads the tracker in one request; `plan.jq` and
   `progress.jq` format it. They run through `gh api graphql --jq`, so a port needs nothing else.
 - **The optional dispatcher** uses the host loop, existing claims and installed harness
-  adapters for one approved run. The host enforces limits and stops jobs. The maintainer
-  merges. A trusted host can use `observe.jq` to compare a squash request with fresh
-  inputs and the GitHub PR. It records a recommendation without write access. The kit ships no runtime.
+  adapters for one approved run. The host enforces limits and stops jobs. Merges default to manual.
+  The trusted host uses `observe.jq` to compare requests with fresh inputs and the PR.
+  After separate enablement it can build a SHA-bound squash body for the integration.
+  Only the integration sends it. The kit ships no runtime.
 - **The GitHub setup** (`setup/`): labels, merge settings and the ruleset (`github.sh`), and the
-  board for ports with the `board` module (`BOARD.md`).
+  board for ports with the `board` module (`BOARD.md`). Use `--check-merges` for a read-only inspection.
 - **This repository's own port**: the root `AGENTS.md`, `docs/`, `.claude/` and `.github/` are an
   install of the kit, updated from it by the rule in AGENTS.md (Releasing, step 4).
 - **Releases**: `VERSION` and `CHANGELOG.md`. Merging a change to `VERSION` on `main` tags it

@@ -11,12 +11,15 @@
 # labels and the ruleset are updated in place, and the Maintenance milestone is created only once.
 set -euo pipefail
 
+#   setup/github.sh --check-merges --check "<CI job name>" (read only)
+inspect=false
 apply=false
 checks=()
 areas=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --apply) apply=true ;;
+    --check-merges) inspect=true ;;
     --check) checks+=("$2"); shift ;;
     --area) areas+=("$2"); shift ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
@@ -26,6 +29,38 @@ done
 
 repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 echo "Repository: $repo"
+if [ "$inspect" = true ]; then
+  if [ "$apply" = true ] || [ ${#checks[@]} -eq 0 ] || [ ${#areas[@]} -gt 0 ]; then
+    echo "--check-merges requires --check and cannot apply setup or set areas" >&2
+    exit 2
+  fi
+  echo "Read only. Keep manual merges until the host and actor tests in PORTING.md pass."
+  branch=$(gh repo view --json defaultBranchRef -q '.defaultBranchRef.name | select(length > 0) | @uri')
+  [ -n "$branch" ] || { echo "Missing default branch" >&2; exit 1; }
+  missing=false
+  for check in "${checks[@]}"; do
+    [ -n "$check" ] || { echo "Empty check name" >&2; exit 2; }
+    rules=$(CHECK_NAME="$check" gh api "repos/$repo/rules/branches/$branch" --paginate -q '
+      .[] | if .type == "required_status_checks" then
+        select(.parameters.strict_required_status_checks_policy == true)
+        | select(any(.parameters.required_status_checks[]; .context == $ENV.CHECK_NAME))
+        | "strict CI"
+      elif .type == "pull_request" or .type == "update" or .type == "deletion"
+        or .type == "non_fast_forward" then .type else empty end')
+    echo "Default branch $branch, check $check"
+    for rule in pull_request update deletion non_fast_forward "strict CI"; do
+      if grep -qxF "$rule" <<< "$rules"; then
+        echo "  found $rule"
+      else
+        echo "  missing $rule"
+        missing=true
+      fi
+    done
+  done
+  echo "Verify bypass actors and CI publishers separately. This check never enables merges."
+  if [ "$missing" = true ]; then exit 1; fi
+  exit 0
+fi
 [ "$apply" = true ] || echo "Dry run: nothing changes. Add --apply to make these changes."
 if [ ${#checks[@]} -eq 0 ]; then
   echo "No --check given: the ruleset will not require CI to pass. Name the CI job(s) every PR runs." >&2

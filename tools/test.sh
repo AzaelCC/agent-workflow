@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the kit's report filters on a fixed tracker and compares their output with the expected
 # reports. Checks the example execution records against the PR template. Needs bash and jq.
+# Checks harness launch instructions and synthetic outcomes offline.
 # Exercises run limits with a fake clock and shared balances.
 # Checks offline merge decisions against the risk and verification matrix.
 # After an intended change to a filter, regenerate with --update and review the diff.
@@ -39,7 +40,10 @@ if ! jq -L fixtures -nr --rawfile guide ../kit/docs/REVIEW.md -f fixtures/verdic
   echo "FAIL: verdict" >&2
   status=1
 fi
-jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/codex.md -f fixtures/codex.jq || status=1
+if ! jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/codex.md -f fixtures/codex.jq; then
+  echo "FAIL: codex adapter" >&2
+  status=1
+fi
 # The worked issue and PR double as the execution record fixture.
 if jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md \
     -f fixtures/execution.jq ../examples/execution.md >/dev/null; then

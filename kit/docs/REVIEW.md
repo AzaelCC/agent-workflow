@@ -151,7 +151,8 @@ comment, workflow conclusion or author file. Keep manual merges without this sep
 
 The App snapshots the repository, PR number and both commits from GitHub. Digest the issue
 body and material decisions together as `brief_revision`. Pair each evidence URL with a
-digest of its content. Use stable ordering and the same digest procedure on reread.
+digest of its content. Store each as the digest, one ASCII space and the full URL
+including any fragment. Split only at the first space. Use stable ordering and the same digest procedure on reread.
 Here is the check request body with abbreviated revisions. Send it from the App with
 `gh api --method POST "repos/$repo/check-runs" --input -` on standard input.
 
@@ -164,7 +165,7 @@ Here is the check request body with abbreviated revisions. Send it from the App 
   "output": {
     "title": "Independent review",
     "summary": "Low risk, strong evidence, no open findings.",
-    "text": "{\"repository\":\"org/repo\",\"pr_number\":7,\"head_sha\":\"abc\",\"base_sha\":\"def\",\"brief_revision\":\"digest1\",\"evidence_refs\":[\"https://example.org/test#digest2\"],\"risk\":\"low\",\"verification\":\"strong\",\"open_blocking\":0,\"open_should_fix\":0}"
+    "text": "{\"repository\":\"org/repo\",\"pr_number\":7,\"head_sha\":\"abc\",\"base_sha\":\"def\",\"brief_revision\":\"digest1\",\"evidence_refs\":[\"digest2 https://example.org/test#step:4\"],\"risk\":\"low\",\"verification\":\"strong\",\"open_blocking\":0,\"open_should_fix\":0}"
   }
 }
 ```

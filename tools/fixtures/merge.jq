@@ -1,14 +1,7 @@
 # Offline policy examples only. Identity, current state and policy come from
 # independent inputs. File names are canonical paths, a trailing slash protects a directory.
 # The author promotion case guards against trusting author_verification in future.
-def present: type == "string" and test("\\S");
-def bound:
-  .current as $c | .verdict as $v
-  | ($c | all(.repository,.head_sha,.base_sha,.brief_revision; present)
-      and (.pr_number | type == "number" and . > 0 and floor == .)
-      and (.evidence_refs | type == "array" and length > 0 and all(.[]; present)))
-    and all(["repository","pr_number","head_sha","base_sha","brief_revision","evidence_refs"][];
-            . as $key | $v[$key] == $c[$key]);
+include "binding";
 
 def ready:
   .enabled == true and .ci == "passed" and .review == "completed"

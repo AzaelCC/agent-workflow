@@ -33,6 +33,7 @@ if ! jq -nr -f fixtures/claims.jq; then
   echo "FAIL: claims" >&2
   status=1
 fi
+jq -nr -f fixtures/verdict.jq || status=1
 # The worked issue and PR double as the execution record fixture.
 if jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md \
     -f fixtures/execution.jq ../examples/execution.md >/dev/null; then

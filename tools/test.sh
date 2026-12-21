@@ -44,6 +44,10 @@ if ! jq -L fixtures -nr --rawfile guide ../kit/docs/REVIEW.md -f fixtures/verdic
   echo "FAIL: verdict" >&2
   status=1
 fi
+if ! jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/codex.md -f fixtures/codex.jq; then
+  echo "FAIL: codex adapter" >&2
+  status=1
+fi
 # The worked issue and PR double as the execution record fixture.
 if jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md \
     -f fixtures/execution.jq ../examples/execution.md >/dev/null; then

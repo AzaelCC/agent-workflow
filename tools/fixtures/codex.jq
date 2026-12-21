@@ -14,5 +14,6 @@ if eligible and all((.cwd="previous"), (.fresh=false),
     and (.[1].type="turn.failed" | succeeded | not))
   and ($guide | contains("codex exec --cd \"$checkout\" --ephemeral --sandbox \"$sandbox\" --model \"$model\" -c \"model_reasoning_effort=$effort\" --json -- \"$brief\""))
   and ($guide | gsub("\\s+"; " ") | . as $text |
-    all(["Refuse resume, fork","Reject an old thread","Decline if permissions, required capabilities or hard limits cannot be enforced","Confirm every writer has stopped"][]; . as $rule | $text | contains($rule)))
+    all(["Refuse resume, fork","Reject an old thread","Decline if permissions, required capabilities or hard limits cannot be enforced",
+         "its own process group or OS job", "Confirm every writer has stopped"][]; . as $rule | $text | contains($rule)))
 then "ok: codex adapter" else error("codex adapter") end

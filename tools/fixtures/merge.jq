@@ -1,5 +1,6 @@
 # Offline policy examples only. Identity, current state and policy come from
-# independent inputs. File names are canonical paths, protection is an exact list.
+# independent inputs. File names are canonical paths, a trailing slash protects a directory.
+# The author promotion case guards against trusting author_verification in future.
 def present: type == "string" and test("\\S");
 def bound:
   .current as $c | .verdict as $v
@@ -20,11 +21,17 @@ def ready:
   and (.policy.protected | type == "array" and all(.[]; present))
   and bound;
 
+def protected:
+  .policy.protected as $paths
+  | any(.files[]; . as $file
+      | any($paths[]; . as $path
+          | . == $file or (endswith("/") and ($file | startswith($path)))));
+
 def decide:
   if .disputed == true or .fork == true then "maintainer"
   elif .fork != false or (ready | not) then "deny"
   elif any(.brief_risk,.policy.risk,.verdict.risk; . != "low" and . != "medium")
-    or (.policy.protected as $paths | any(.files[]; . as $file | $paths | index($file) != null))
+    or protected
     then "maintainer"
   elif .verdict.verification == "strong" then
     if .actor == "author" then "author" else "deny" end
@@ -36,7 +43,10 @@ def decide:
   else "deny" end;
 
 # Each row overrides a known-good request. Missing or malformed data cannot grant access.
-.base as $base | .cases[] | . as [$name,$patch,$expected]
-| ($base * $patch | decide) as $actual
-| if $actual != $expected then error("\($name): expected \($expected), got \($actual)")
-  else "ok: " + $name end
+.base as $base
+| if (.cases | length) == 0 then error("empty merge table") else .cases end
+| [ .[] | . as [$name,$patch,$expected]
+    | ($base * $patch | decide) as $actual
+    | select($actual != $expected)
+    | "\($name): expected \($expected), got \($actual)" ]
+| if length > 0 then error(join("\n")) else "ok: merge decisions" end

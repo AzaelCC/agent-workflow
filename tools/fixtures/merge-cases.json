@@ -13,7 +13,7 @@
     "grant": {"expires":20,"revoked":false,"role":"author"},
     "actor": "author",
     "files": ["docs/guide.md"],
-    "policy": {"protected":["docs/permissions.md","AGENTS.md"],"risk":"low"},
+    "policy": {"protected":["docs/permissions.md","AGENTS.md",".github/workflows/"],"risk":"low"},
     "brief_risk": "low"
   },
   "cases": [
@@ -30,6 +30,8 @@
     ["higher brief",{"brief_risk":"high"},"maintainer"],
     ["higher policy",{"policy":{"risk":"high"}},"maintainer"],
     ["protected docs",{"files":["docs/guide.md","docs/permissions.md"]},"maintainer"],
+    ["new workflow",{"files":[".github/workflows/new.yml"]},"maintainer"],
+    ["sibling directory",{"files":[".github/workflows-guide/readme.md"]},"author"],
     ["fork",{"fork":true},"maintainer"],
     ["dispute",{"disputed":true},"maintainer"],
     ["no reason",{"actor":"orchestrator","grant":{"role":"orchestrator"},"decision":{"action":"merge"},"verdict":{"verification":"partial"}},"maintainer"],

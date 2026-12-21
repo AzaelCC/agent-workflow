@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the kit's report filters on a fixed tracker and compares their output with the expected
 # reports. Checks the example execution records against the PR template. Needs bash and jq.
+# Checks offline merge decisions against the risk and verification matrix.
 # After an intended change to a filter, regenerate with --update and review the diff.
 #
 #   tools/test.sh [--update]
@@ -36,5 +37,8 @@ else
   echo "FAIL: execution records" >&2
   status=1
 fi
-jq -r -f fixtures/merge.jq fixtures/merge-cases.json
+if ! jq -r -f fixtures/merge.jq fixtures/merge-cases.json; then
+  echo "FAIL: merge decisions" >&2
+  status=1
+fi
 exit $status

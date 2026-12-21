@@ -56,7 +56,8 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 ## Testing
 
 - `tools/test.sh` runs the report filters on a fixed tracker (`tools/fixtures/`) and compares the
-  output with the expected reports.
+  output with the expected reports. It also checks example execution records and tests merge
+  decisions offline against synthetic requests. These tests have no merge authority.
 - `tools/check-kit.sh` checks the kit: the manifest matches `kit/`, the markers of each optional
   module (`ui`, `board`) are balanced and leave no doubled or missing blank line when cut, every
   placeholder is defined, and nothing names the project the kit came from. With

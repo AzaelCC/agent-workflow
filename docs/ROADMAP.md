@@ -64,7 +64,7 @@ maintainer-only merges first.
 
 | Feature | PRD | Design | Issue |
 |---|---|---|---|
-| Bounded dispatch and verification-based merging | n/a | [0001](design/0001-supervised-autonomy.md) | [#42](https://github.com/AzaelCC/agent-workflow/issues/42) (retrospective) |
+| Bounded dispatch and verification-based merging | n/a | [0001](design/0001-supervised-autonomy.md) | [#44](https://github.com/AzaelCC/agent-workflow/issues/44) |
 
 The [harness portability spike](https://github.com/AzaelCC/agent-workflow/issues/21) informs the
 adapters and migration. Early improvements also help manual ports. Record evidence and model use

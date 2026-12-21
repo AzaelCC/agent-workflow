@@ -1,8 +1,8 @@
 # Design 0001: Supervised autonomy
 
 - **Status:** Accepted
-- **Feature issue:** To be linked at slicing (§10). See
-  [retrospective #42](https://github.com/AzaelCC/agent-workflow/issues/42)
+- **Feature issue:** [#44](https://github.com/AzaelCC/agent-workflow/issues/44)
+- **Origin:** [Retrospective #42](https://github.com/AzaelCC/agent-workflow/issues/42)
 - **PRD:** n/a (workflow infrastructure)
 - **Decisions:** [Where state lives](../adr/0001-plan-in-the-repo-track-on-github.md),
   [harnesses](../adr/0003-share-skills-across-harnesses.md),
@@ -240,6 +240,26 @@ defects escape the existing reviewer and checks.
 
 Before enabling agent merges, demonstrate how a port authenticates each role and enforces the
 gate in §5, including revocation. If that cannot be shown, ship dispatch with manual merges.
-The portability work in #21 establishes the adapter boundary in §3. After design acceptance,
-update the header with the feature issue and link its implementation issues here when slicing, per
-[WORKFLOW.md](../WORKFLOW.md#4-slice-it-into-tasks).
+The [portability spike](https://github.com/AzaelCC/agent-workflow/issues/21) establishes the
+adapter boundary in §3.
+
+| Work | Design sections | Issue |
+|---|---|---|
+| Skill discovery, permissions and migration | §3 | [#21](https://github.com/AzaelCC/agent-workflow/issues/21) |
+| Shared skills and adapter discovery | §3 | [#47](https://github.com/AzaelCC/agent-workflow/issues/47) |
+| Claude Code adapter | §3, §8 | [#48](https://github.com/AzaelCC/agent-workflow/issues/48) |
+| Codex adapter | §3, §8 | [#49](https://github.com/AzaelCC/agent-workflow/issues/49) |
+| OpenCode adapter | §3, §8 | [#50](https://github.com/AzaelCC/agent-workflow/issues/50) |
+| Grant and merge authority investigation | §3, §5, §7, §10 | [#45](https://github.com/AzaelCC/agent-workflow/issues/45) |
+| Scope and shared allowances | §3, §7, §8 | [#51](https://github.com/AzaelCC/agent-workflow/issues/51) |
+| Exclusive claims and recovery | §4, §8 | [#52](https://github.com/AzaelCC/agent-workflow/issues/52) |
+| Bounded dispatch with manual merges | §2, §3, §4, §8 | [#53](https://github.com/AzaelCC/agent-workflow/issues/53) |
+| Risk, evidence and attempt records | §5, §6, §7 | [#46](https://github.com/AzaelCC/agent-workflow/issues/46) |
+| Independent review verdict | §5, §7 | [#54](https://github.com/AzaelCC/agent-workflow/issues/54) |
+| Merge decision tests | §5, §7, §8 | [#55](https://github.com/AzaelCC/agent-workflow/issues/55) |
+| Merge enforcement | §5, §7, §8 | [#56](https://github.com/AzaelCC/agent-workflow/issues/56) |
+| Port protections and opt-in | §5, §7, §8 | [#57](https://github.com/AzaelCC/agent-workflow/issues/57) |
+| GitHub-only retrospective | §6 | [#58](https://github.com/AzaelCC/agent-workflow/issues/58) |
+| Disposable port pilot | §1, §8 | [#59](https://github.com/AzaelCC/agent-workflow/issues/59) |
+| Roadmap and task map | §10 | [#60](https://github.com/AzaelCC/agent-workflow/issues/60) |
+| Feature wrap-up | §6, §8, §10 | [#61](https://github.com/AzaelCC/agent-workflow/issues/61) |

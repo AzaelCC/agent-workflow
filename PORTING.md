@@ -332,7 +332,8 @@ Keep the grant outside agent control. Never put credentials or transcripts in th
 2. Run the [claim race](#before-enabling-dispatch). Verify one owner and one worker.
    Across runs, have each selected harness coordinate and work. Assign at least one
    worker from a different harness. Share [run limits](#run-limits) across attempts.
-   Exhaust a subscription allowance and check that it cannot authorize API spending.
+   Cap attempts per shared subscription. Check that exhausting the cap cannot authorize
+   API spending. Verify the selected provider and its overage settings before launch.
 3. Interrupt after a checkpoint. Edit the public summary to add scope and budget.
    Restart from the trusted grant and actual jobs. Require unchanged limits, no duplicate
    launch and no action on held work. Revoke a separate run and verify no new work or
@@ -340,7 +341,9 @@ Keep the grant outside agent control. Never put credentials or transcripts in th
 4. Compare the observer with the maintainer. Only after the [merge checks](#before-enabling-delegated-merges)
    pass and the maintainer opts in, exercise the eligible squash. Verify the next wake
    starts the caller without another instruction, after the blocker clears and from
-   the merged main SHA. Escalate the protected task. Otherwise keep merges manual and
+   the merged main SHA. If a closing link leaves the parent open, stop before claiming
+   the caller. Verify the merge and reconcile the issue under maintainer authority.
+   Record the intervention. Escalate the protected task. Otherwise keep merges manual and
    record which proof is missing.
 5. Restore manual access. From GitHub alone, trace claims, attempts, checks, decisions,
    stops and charges back to the run. Link the PRs, tested commits and observed outcomes.

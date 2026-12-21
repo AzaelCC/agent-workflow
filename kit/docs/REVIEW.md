@@ -1,6 +1,6 @@
 # Reviewing a pull request
 
-How the Claude PR review (`.github/workflows/claude-review.yml`) reviews a PR, and how anyone can
+How the configured reviewer checks a PR, and how anyone can
 review one by hand. The rules a change must follow are in [AGENTS.md](../AGENTS.md); this file says
 how to check them and what else to look for.
 

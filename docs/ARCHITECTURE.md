@@ -1,7 +1,7 @@
 # agent-workflow architecture
 
 agent-workflow is a kit of process files (agent instructions, a workflow, review rules, issue
-forms, two Claude Code skills and a review workflow) that a coding agent installs into another
+forms, two shared skills and optional review) that a coding agent installs into another
 repository and later updates. This document describes the kit as it is built today and the
 principles it rests on. Individual decisions and their reasons are ADRs in [adr/](adr/); how each
 feature is built is in [design/](design/); where the project is going is in
@@ -18,8 +18,9 @@ describes.
 
 - **GitHub**: issues, sub-issues, blocked-by links, milestones, Projects, rulesets.
 - **The GitHub CLI**, whose built-in jq formats the planning reports in a port.
-- **Claude Code** for the skills, and the Claude GitHub app with `claude-code-action` for the
-  review. Other agents can follow `AGENTS.md` without them.
+- **Claude Code, Codex or OpenCode** for planning. Follow the skill links in AGENTS.md.
+  Claude Code also provides slash shortcuts. The optional review uses the Claude GitHub
+  app, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - **bash and jq**, only for the scripts in `setup/` and `tools/`, which run from a clone of the
   kit and are never installed.
 

@@ -18,6 +18,9 @@ maintainer.
 - **Review verification gaps** (#58). Use the manual retrospective at the next feature wrap-up.
   No setup or backfill is needed.
 
+- **Share planning skills** (#47). Before filtering the manifest add `claude` and `review`
+  to existing Claude ports. Follow PORTING.md Update to migrate edits and compare reports.
+
 ## 0.4.0 (2026-12-20)
 
 ### Changed

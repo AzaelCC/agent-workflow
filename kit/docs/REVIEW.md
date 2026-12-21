@@ -185,7 +185,7 @@ Even a clean result still needs the port's merge policy and required checks.
 
 Merges stay manual. A trusted host outside the worker checkout can compare a recommendation
 with the maintainer's eventual decision. Use a read-only identity, no merge token, no PR code
-and the observer from the trusted base. Skip observation if the host cannot establish the inputs.
+and a trusted clone. Skip observation if the host cannot establish the inputs.
 
 The host builds a private JSON record with `requested` and `fresh` snapshots and a final
 Unix time `now`. Save the first at request time and independently read everything again just
@@ -199,7 +199,7 @@ before recording. Each snapshot contains:
 - `current` with the six §6 binding fields, configured numeric `reviewer_app` and `checks`
   containing the independent review check runs for this repository and head from GitHub.
   Reject incomplete pages and superseded results. Include only the current review.
-- `enabled` for observation, `fork`, `disputed`, `criteria_met`, `brief_risk` and trusted
+- `branch` from the host’s protected branch configuration, `enabled` for observation, `fork`, `disputed`, `criteria_met`, `brief_risk` and trusted
   `policy` with risk and protected paths (exact names or directory prefixes ending in /).
   Populate `files` from the full `git diff --no-renames --name-only -z "$base" "$head"`
   in a trusted clone. Split on NUL, preserving both sides of moves. Stop on errors or
@@ -207,9 +207,13 @@ before recording. Each snapshot contains:
 - `ci` ("passed" only for all required checks), `tested_head`, `tested_base` and
   `up_to_date` from verified CI inputs and base ancestry.
 
-With the dispatch module installed, supply the record as data, without secrets:
+With the dispatch module installed, fetch the configured protected branch from the trusted
+remote. Use its tip as `base` for the diff, policy and observer. Never select the branch
+or observer from the PR. Supply the record as data, without secrets:
 
 ```sh
+git fetch origin "refs/heads/$branch" || exit 1
+base=$(git rev-parse --verify 'FETCH_HEAD^{commit}') || exit 1
 observer=$(git show "$base":.agent-workflow/observe.jq) || exit 1
 OBSERVATION="$record" gh api "repos/$repo/pulls/$number" \
   --jq "$observer observe(\$ENV.OBSERVATION | fromjson)"

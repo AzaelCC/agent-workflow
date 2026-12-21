@@ -3,7 +3,7 @@
 # reports. Checks the example execution records against the PR template. Needs bash and jq.
 # Checks harness launch instructions and synthetic outcomes offline.
 # Exercises run limits with a fake clock and shared balances.
-# Checks offline merge decisions against the risk and verification matrix.
+# test-ports.sh checks merge decisions through the installed dispatch module.
 # After an intended change to a filter, regenerate with --update and review the diff.
 #
 #   tools/test.sh [--update]

@@ -4,7 +4,7 @@ include "observe";
 def request:
   . as $row
   | .grant += (if .grant == null then null else {run_id:"run",revision:"r1"} end)
-  | . + {author:"worker", orchestrator:"planner", reviewer_app:42,
+  | . + {branch:"main", author:"worker", orchestrator:"planner", reviewer_app:42,
          requester:(if .actor == "author" then "worker" else "planner" end),
          tested_head:"head", tested_base:"main", up_to_date:true,
          checks:[{app:{id:(if .source == "reviewer-app" then 42 else 0 end)},
@@ -13,7 +13,7 @@ def request:
   | del(.now,.verdict,.review,.source)
   | {requested:.,fresh:.,now:$row.now,
      pr:{state:"open",draft:false,number:7,
-         base:{repo:{full_name:"demo/project"},sha:"main"},
+         base:{ref:"main",repo:{full_name:"demo/project"},sha:"main"},
          head:{repo:{full_name:"demo/project"},sha:"head"}}};
 
 def expect($label; $expected):
@@ -32,7 +32,8 @@ def both(f): .requested |= f | .fresh |= f;
     (both(.checks[0].app.id=41) | expect("wrong app";"deny")),
     (both(.checks[0].head_sha="old") | expect("wrong check head";"deny")),
     (both(.checks[0].conclusion="skipped") | expect("skipped check";"deny")),
-    (.pr.head.repo.full_name="fork/project" | expect("undeclared fork";"deny")),
+    (.pr.head.repo.full_name="fork/project" | expect("fork";"maintainer")),
+    (.pr.base.ref="feature" | expect("wrong base branch";"deny")),
     (both(.up_to_date=false) | expect("behind";"deny")),
     (both(.tested_base="old") | expect("old CI";"deny")),
     (both(.checks+=.checks) | expect("ambiguous";"deny")),

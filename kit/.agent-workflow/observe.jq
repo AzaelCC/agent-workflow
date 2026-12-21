@@ -57,9 +57,11 @@ def observe($input_record):
   . as $pr | $input_record
   | (try (
       if .requested != .fresh or $pr.state != "open" or $pr.draft != false
+        or (.fresh.branch | present | not) or $pr.base.ref != .fresh.branch
         or $pr.number != .fresh.current.pr_number or $pr.base.repo.full_name != .fresh.current.repository
         or $pr.head.sha != .fresh.current.head_sha or $pr.base.sha != .fresh.current.base_sha
-        or $pr.head.repo.full_name != $pr.base.repo.full_name then "deny"
+        or ($pr.head.repo.full_name | present | not) then "deny"
+      elif $pr.head.repo.full_name != $pr.base.repo.full_name then "maintainer"
       else .fresh
         | .now = $input_record.now
         | .verdict = (.checks[0].output.text | fromjson)

@@ -12,7 +12,7 @@ maintainer.
   [PORTING.md](PORTING.md#before-enabling-dispatch).
 
 - **Keep run limits across restarts** (#51). Stay supervised until the host can protect
-  the grant, stop jobs and enforce shared limits. No configuration change by default.
+  the grant, stop jobs and enforce [shared limits](PORTING.md#run-limits). No configuration change by default.
 
 - **Record proof and attempts** (#46). Keep existing assessment lines. When a brief next changes,
   add the risk level and expected proof per criterion. Carry the Execution array into custom PR

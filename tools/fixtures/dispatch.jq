@@ -1,6 +1,6 @@
 # One fake host. A slot costs two units until settled. No live calls.
 def initial:
-  {now:0, deadline:8, tasks:2, slots:1, budget:4, trusted:true, stop:false,
+  {now:0, deadline:8, tasks:2, slots:1, budget:4, trusted:true, paused:false, stop:false,
    main:"A", attempts:[], spent:0, reserved:0, claims:[], jobs:[], prs:[],
    tracker:[
      {id:1, harness:"codex", capable:true, held:false},
@@ -16,7 +16,7 @@ def eligible($host):
 
 def wake:
   if .stop or .now >= .deadline then .jobs=[] | .ended=true
-  elif .trusted != true then .jobs |= map(.paused=true)
+  elif .paused or .trusted != true then .jobs |= map(.paused=true)
   else
     . as $host |
     .jobs |= map(. as $j | .paused=any($host.tracker[]; .id==$j.id and .held)) |
@@ -36,11 +36,12 @@ def report:
   {merged, pending:(.prs-.merged), usage:{spent,reserved}, attempts,
    held:[.tracker[] | select(.held) | .id],
    unavailable:[.tracker[] | select(.capable == false) | .id],
-   decisions:["maintainer review of pending PRs"]};
+   decisions:[(.prs-.merged)[] | "maintainer review of PR \(.)"]};
 
 # The skill is the shipped contract. Keep the safety instructions in it.
 ($skill | gsub("\\s+";" ")) as $guide |
 check("dispatcher safeguards"; all(["Never merge or request a merge", "Claiming work",
+  "go straight to Finish", "end this wake immediately",
   "atomically reserve", "Suspend held work", "explicit handoff", "redacted report"][];
   . as $rule | $guide | contains($rule))) |
 initial | .slots=4 | wake
@@ -49,7 +50,9 @@ initial | .slots=4 | wake
 | check("delayed draft"; .claims==[1] and .reserved==2 and .jobs[0].paused==false)
 | . as $running
 # Independent branches from the same checkpoint.
-| (.trusted=false | wake | check("lost grant"; .jobs[0].paused and .reserved==2) | empty),
+| (.paused=true | .slots=2 | .tracker[2].held=false | wake
+   | check("pause ends wake"; .jobs[0].paused and .claims==[1]) | empty),
+  (.trusted=false | wake | check("lost grant"; .jobs[0].paused and .reserved==2) | empty),
   (.tracker[0].held=true | wake | check("hold"; .jobs[0].paused) | empty),
   (.stop=true | wake | check("stop"; .ended and .jobs==[]) | empty),
   (.now=8 | wake | check("expiry"; .ended and .jobs==[]) | empty),
@@ -77,4 +80,4 @@ initial | .slots=4 | wake
    | report
    | check("run issue"; .merged==[1] and .pending==[2] and .held==[3] and .unavailable==[4]
       and .usage=={spent:4,reserved:0} and .attempts[0].harness=="codex"
-      and (.decisions|length)==1))
+      and .decisions==["maintainer review of PR 2"]))

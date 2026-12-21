@@ -46,6 +46,7 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode d
     test -f "$shared/dispatcher/SKILL.md"
     grep -qF '.agent-workflow/skills/dispatcher/SKILL.md' "$port/AGENTS.md"
   elif [ -e "$shared/dispatcher" ] || grep -qF 'skills/dispatcher/' "$port/AGENTS.md"; then
+    echo "FAIL: unexpected dispatcher in $selection" >&2
     exit 1
   fi
   cmp ../kit/.agent-workflow/skills/planner/tracker.graphql "$shared/planner/tracker.graphql"

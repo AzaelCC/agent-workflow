@@ -21,9 +21,10 @@ issue post the ID and a redacted summary. GitHub edits never expand the grant.
 ## Each wake, including restart
 
 1. Verify the current grant revision and reconcile actual jobs, checkpoints, claims,
-   attempts and outstanding charges before starting anything. On lost trust or a pause,
-   suspend work and writes. On stop, revocation or expiry, have the host invalidate
-   authority, withdraw writes, cancel all jobs and confirm termination. Keep checkpoints.
+   attempts and outstanding charges before starting anything. On stop, revocation or
+   expiry, have the host invalidate authority, withdraw writes, cancel all jobs and
+   confirm termination. Preserve checkpoints and go straight to Finish. On lost trust
+   or a pause, suspend work and writes and end this wake immediately.
    Resume only with verified authority and the original limits and usage. Revocation
    requires fresh maintainer approval.
 2. Refresh GitHub. Use the [progress report](../progress/SKILL.md) for leads. Recheck

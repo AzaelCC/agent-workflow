@@ -33,7 +33,7 @@ or an ADR, stop and raise it on the issue instead of working around it.
 <!-- dispatch:begin -->
 
 When dispatch is enabled, the [dispatcher](.agent-workflow/skills/dispatcher/SKILL.md)
-assigns work. Workers use only their assigned claim. Manual starters still claim first.
+assigns work. Workers use only their assigned claim.
 <!-- dispatch:end -->
 
 - Take an open issue labelled `agent-ready` that no other issue blocks (GitHub shows "blocked by"

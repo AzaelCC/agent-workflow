@@ -14,6 +14,9 @@ maintainer.
 - **Coordinate with Claude Code** (#48). Keep local denies and verify the installed
   skill path, host stop and model before unattended use.
 
+- **Dispatch one bounded run** (#53). No action by default. To opt in, install `dispatch`
+  and follow [Before enabling dispatch](PORTING.md#before-enabling-dispatch). Merges stay manual.
+
 - **Keep run limits across restarts** (#51). Stay supervised until the host can protect
   the grant, stop jobs and enforce [shared limits](PORTING.md#run-limits). No configuration change by default.
 

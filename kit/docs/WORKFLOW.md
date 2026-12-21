@@ -181,8 +181,9 @@ The agent's loop:
 
 1. Pick an open `agent-ready` task that nothing blocks.
 2. Read `AGENTS.md`, the design section the task names, and the ADRs that section links.
-3. Branch `<issue>-<slug>` from a fresh `origin/main`, in a working copy of its own (a git
-   worktree for a local agent; see the Git section of `AGENTS.md`). Push, and **open a draft PR
+3. With dispatch enabled, follow [Claiming work](../AGENTS.md#claiming-work) for every
+   manual or dispatched start and handoff. Otherwise branch `<issue>-<slug>` from a fresh
+   `origin/main` in an isolated copy (see Git in `AGENTS.md`), push and **open a draft PR
    with `Closes #<issue>`** straight away.
    The board moves the card to In Progress. <!-- board -->
 4. Build with tests; run the verify command.

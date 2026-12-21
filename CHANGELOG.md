@@ -7,6 +7,10 @@ maintainer.
 
 ## Unreleased
 
+- **Claim work before dispatch** (#52). Manual ports keep their current branch and push.
+  Before opting in, reconcile existing branches and test both starters as described in
+  [PORTING.md](PORTING.md#before-enabling-dispatch).
+
 - **Record proof and attempts** (#46). Keep existing assessment lines. When a brief next changes,
   add the risk level and expected proof per criterion. Carry the Execution array into custom PR
   templates and keep earlier attempt links on handoff. No backfill or merge permission change.

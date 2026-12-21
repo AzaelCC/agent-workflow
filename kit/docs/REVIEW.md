@@ -152,7 +152,10 @@ comment, workflow conclusion or author file. Keep manual merges without this sep
 The App snapshots the repository, PR number and both commits from GitHub. Digest the issue
 body and material decisions together as `brief_revision`. Pair each evidence URL with a
 digest of its content. Store each as the digest, one ASCII space and the full URL
-including any fragment. Split only at the first space. Use stable ordering and the same digest procedure on reread.
+including any fragment. Split only at the first space. Use `sha256:` followed by lowercase hex for both
+kinds of digest. Hash evidence bytes as fetched. For the brief, hash a compact UTF-8 JSON
+array of the issue body followed by decision texts in chronological order. Use the same
+serialization on reread.
 Here is the check request body with abbreviated revisions. Send it from the App with
 `gh api --method POST "repos/$repo/check-runs" --input -` on standard input.
 

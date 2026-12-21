@@ -198,19 +198,23 @@ The agent's loop:
      and record the decision as [AGENTS.md](../AGENTS.md#tracking) directs;
    - a decision small enough to take: take it, and add a **Proposed** ADR to the PR;
    - work outside the task: open a new issue. It never goes into this PR.
-6. **Mark the PR ready for review.** This starts the PR review, which skips drafts.
+6. **Mark the PR ready for review.**
 7. **Wait for the review and act on it:** fix `blocking` findings, fix or answer `should-fix`
    ones on the PR, fix the `nit`s that are cheap and in scope, and push; one comment lists each
-   nit left and why ([REVIEW.md](REVIEW.md#3-severity)). Each push to a ready PR starts a new
-   review; the agent repeats until the latest one flags nothing new and CI is green. A finding
+   nit left and why ([REVIEW.md](REVIEW.md#3-severity)). Request re-review after each push.
+   Repeat until the latest one flags nothing new and CI is green. A finding
    that comes back after it was answered is left for the maintainer. The exact commands are in the
    Tracking section of `AGENTS.md`.
 
 ### 6. Review and merge
 
-CI must be green. The PR review runs on its own when the PR leaves draft and again on every
+CI must be green. Without automation the maintainer reviews by hand.
+<!-- review:begin -->
+
+The PR review runs on its own when the PR leaves draft and again on every
 push after that, following [REVIEW.md](REVIEW.md); the maintainer reviews once the agent has dealt
 with its findings.
+<!-- review:end -->
 
 **Definition of done:**
 
@@ -231,6 +235,7 @@ On the board, the card moves to Done. <!-- board -->
 - GitHub holds back the workflows of an outside contributor's PR until the maintainer approves the
   run (a later push may need approving again). CI then runs as for any PR, with read-only
   permissions, and must be green.
+<!-- review:begin -->
 - The configured review does not run on the PR itself: `claude-review.yml` skips PRs from forks, so
   that its token is never exposed to code from outside. To have it reviewed, the maintainer pushes
   its commits to a branch of this repository and opens a PR from that branch, which is reviewed as
@@ -241,6 +246,7 @@ On the board, the card moves to Done. <!-- board -->
   as input. So the maintainer first reads the whole diff, and does not push a PR that changes
   `.github/`, `.agent-workflow/`, `.claude/`, {{SENSITIVE_PATHS}}, `AGENTS.md`, `CLAUDE.md` or `docs/REVIEW.md`. Such a PR gets no
   automated review; the maintainer reviews it alone.
+<!-- review:end -->
 - Everything else is as above: one issue per PR, the same definition of done, and only the
   maintainer merges.
 
@@ -333,7 +339,7 @@ where each feature issue shows its sub-issue progress).
 
 | You want to know | Look at |
 |---|---|
-| Where are we overall? | `/progress`, or the milestone's progress |
+| Where are we overall? | The progress skill, or the milestone's progress |
 | What is being worked on? | Open PRs: a draft is a task in progress |
 | Both, on one page | The board's Roadmap and Now views | <!-- board -->
 | What needs the maintainer? | PRs ready for review, issues labelled `decision` |

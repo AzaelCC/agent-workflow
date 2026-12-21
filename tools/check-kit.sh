@@ -16,7 +16,7 @@ manifest_files() {
     /"path":/   { path=$4 }
     /"module":/ { module=$4 }
     /"target":/ { path=$4 }
-    /^    }/ && path { print path, module; path="" }
+    /^[[:space:]]*}/ && path { print path, module; path="" }
   ' "$root/manifest.json"
 }
 
@@ -45,6 +45,8 @@ if [ "${1-}" = --target ]; then
     fi
   fi
   grep -Eq '"maintainer": *"[^"{]+"' "$config" || problem ".github/agent-workflow.json: no maintainer"
+  entries=$(manifest_files)
+  [ -n "$entries" ] || problem "empty manifest file list"
   while read -r path module; do
     [[ " $modules " == *" $module "* ]] || continue
     # ADR 0001 may have taken another number in a project that already had ADRs.
@@ -57,7 +59,7 @@ if [ "${1-}" = --target ]; then
     if [ ! -f "$file" ]; then problem "$path: missing"; continue; fi
     while IFS= read -r hit; do problem "$path:$hit"; done < <(
       grep -nE "\\{\\{[A-Z_]+\\}\\}|\\bPORT:|<!-- ($names)(:begin|:end)? -->|#[[:space:]]*($names)(:begin|:end)?[[:space:]]*\$" "$file")
-  done < <(manifest_files)
+  done <<< "$entries"
   if ! $legacy; then
     for role in planner progress; do
       skill=".agent-workflow/skills/$role/SKILL.md"

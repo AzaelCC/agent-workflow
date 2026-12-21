@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Act as {{PROJECT}}'s planner. Decide what to hand to agents next and in what order, estimate the scope and difficulty of issues, keep the tracker in order (labels, milestones, sub-issues, blocked-by links, briefs gone stale), start and draft the designs an accepted PRD needs, and slice an accepted design into a feature and its task issues. Use for "plan", "triage", "groom", "what can agents do next", "how big is #N", "draft the design for …", "slice design NNNN", or to start a planning session. For a quick status only, /progress is enough.
+description: Act as {{PROJECT}}'s planner. Decide what to hand to agents next and in what order, estimate the scope and difficulty of issues, keep the tracker in order (labels, milestones, sub-issues, blocked-by links, briefs gone stale), start and draft the designs an accepted PRD needs, and slice an accepted design into a feature and its task issues. Use for "plan", "triage", "groom", "what can agents do next", "how big is #N", "draft the design for …", "slice design NNNN", or to start a planning session. For a quick status only, use the progress skill.
 ---
 
 # Planner

@@ -189,7 +189,7 @@ job `Check`, on `ubuntu-latest`) runs the first command on every PR and every pu
 - `setup/`: the GitHub side of a port: `github.sh` (labels, merge settings, ruleset) and
   `BOARD.md`.
 - `examples/`: a model task brief.
-- `tools/`: `check-kit.sh`, `test.sh` and their `fixtures/`.
+- `tools/`: `check-kit.sh`, `test.sh`, `test-ports.sh` and their `fixtures/`.
 - `CHANGELOG.md`, `VERSION`: releases, tagged `v<version>`.
 - `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/`, `.claude/`, `.github/`: this repository's
   own port of the kit, plus `.github/workflows/tag-release.yml`, which tags releases and is not

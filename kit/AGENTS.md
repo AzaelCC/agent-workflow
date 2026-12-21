@@ -5,8 +5,7 @@ behind it is in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 For planning, follow [planner](.agent-workflow/skills/planner/SKILL.md) or
 [progress](.agent-workflow/skills/progress/SKILL.md) from the repository root.
-Read your harness notes in `.agent-workflow/harnesses/`. Never use a kit source as
-an installed skill. Verify guards against pushes to main, force pushes and merging.
+Read your harness notes in `.agent-workflow/harnesses/`. Verify guards against pushes to main, force pushes and merging.
 For each missing guard require equivalent host restrictions on writes and credentials
 or decline the assignment.
 
@@ -65,10 +64,11 @@ The project board moves itself too: do not move its cards. <!-- board -->
    `docs/adr/README.md`).
 4. When you are stuck, or the task turns out to be wrong, leave the PR as a draft, explain on the
    issue and add the `decision` label, so the task can be re-sliced. Do not work around it.
-5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`). That starts the
-   PR review (`.github/workflows/claude-review.yml`), which skips drafts.
+5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`). Wait for CI.
 6. **Wait for the review and act on it** before you finish:
-   - wait for CI and the `review` job. Right after a push the new commit has no review yet,
+   - Leave review and merging to the maintainer when there is no automated reviewer.
+<!-- review:begin -->
+   - Wait for the `review` job. Right after a push the new commit has no review yet,
      and right after `gh pr ready` the draft-time one still shows as skipped, so `--watch`
      alone would return at once. First wait, for at most ten minutes, until it shows
      something else:
@@ -88,6 +88,7 @@ The project board moves itself too: do not move its cards. <!-- board -->
      expected: the action does not run on a PR that edits its own workflow, and the check now
      fails instead of passing silently. Say so on the PR and stop, as for a review that never
      shows up; the first PR after this one merges is reviewed with the new file;
+<!-- review:end -->
    - `gh pr view <pr> --comments` shows the summary, and
      `gh api repos/{owner}/{repo}/pulls/<pr>/comments` shows the inline comments;
    - each finding is labelled ([docs/REVIEW.md](docs/REVIEW.md#3-severity)): fix every
@@ -97,8 +98,8 @@ The project board moves itself too: do not move its cards. <!-- board -->
      of that review you left and why, one line each ("not worth it: …", "out of scope, opened
      #…"). A concern outside the task goes into a new issue, as usual. Never leave a nit without
      saying so: if you would rather fix it, fix it;
-   - push the fixes together: every push to a ready PR starts a new review, so wait for it
-     and repeat until the latest review flags nothing new and CI is green. A finding that
+   - push the fixes together. Wait for re-review after each push until the latest review
+     flags nothing new and CI is green. A finding that
      comes back after you answered it is left for the maintainer.
 
 ## Git
@@ -248,12 +249,15 @@ reading a diff. Keep the rule below. -->
 - Do not merge your own PR. The maintainer reviews and squash-merges it; the PR title becomes the
   commit subject on `main`.
 - Outside contributors send PRs from forks ([CONTRIBUTING.md](CONTRIBUTING.md)). CI runs on one
-  once the maintainer approves the workflow run. The configured review does not: `claude-review.yml`
+  once the maintainer approves the workflow run.
+<!-- review:begin -->
+- The configured review does not run on fork PRs. `claude-review.yml`
   skips forks. To have it reviewed, the maintainer reads its diff, then pushes its commits to a
   branch of this repository and opens a PR from there, which is reviewed like any other. A PR from
   such a branch runs its own workflow files with the repository's secrets, so the maintainer does
   not push one that changes `.github/`, `.agent-workflow/`, `.claude/`, {{SENSITIVE_PATHS}} or the agent instructions
   ([WORKFLOW.md](docs/WORKFLOW.md#6-review-and-merge)).
+<!-- review:end -->
 
 ## Reference material
 

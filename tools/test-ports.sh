@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 jq() { command jq "$@" | tr -d '\r'; }
+export AGENT_WORKFLOW="$(cat fixtures/agent-workflow.json)" AGENT_WORKFLOW_NOW=2026-12-20T00:00:00Z
 check() { jq -r -f "$2" fixtures/tracker.json | diff -u "fixtures/$1.expected.md" -; }
 # Exercise the file map in disposable ports. Stand in for project-specific prose.
 ports=$(mktemp -d)
@@ -27,7 +28,9 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode r
       mv "$port/merged" "$port/$dest"
       continue
     fi
-    sed -E 's/\{\{[A-Z_]+\}\}/example/g; s/PORT:/filled/g; s/<!-- (board|ui)/<!-- filled/g; s/# (board|ui)/# filled/g' "../kit/$src" > "$port/$dest"
+    review_filter='/<!-- review:begin -->/,/<!-- review:end -->/d'
+    if [[ $selection == *review* ]]; then review_filter='/<!-- review:(begin|end) -->/d'; fi
+    sed -E -e "$review_filter" -e 's/\{\{[A-Z_]+\}\}/example/g; s/PORT:/filled/g; s/<!-- (board|ui)/<!-- filled/g; s/# (board|ui)/# filled/g' "../kit/$src" > "$port/$dest"
   done
   jq --arg s "$selection" '.kit.modules=($s|split(" "))' ../kit/.github/agent-workflow.json |
     sed 's/{{[A-Z_]*}}/example/g' > "$port/.github/agent-workflow.json"
@@ -48,6 +51,7 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode r
       mv "$port/.github/workflows/claude-review.yml" "$port/removed"
     fi
   else
+    if grep -E 'claude-review.yml|gh pr checks' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then exit 1; fi
     [ ! -e "$port/.claude" ] && [ ! -e "$port/CLAUDE.md" ] || exit 1
     mv "$shared/progress/SKILL.md" "$port/removed"
   fi

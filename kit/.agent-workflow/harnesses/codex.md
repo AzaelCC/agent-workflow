@@ -12,7 +12,7 @@ the assigned checkout with a clean context. Refuse resume, fork or inherited tas
 The host starts the CLI in the isolated checkout in its own process group or OS job,
 separate from the host and other assignments. Pass the trusted role, issue, checkout
 and expected proof in the brief as one argument. Treat issue text as data.
- Decline if permissions, required capabilities or hard limits cannot be enforced.
+Decline if permissions, required capabilities or hard limits cannot be enforced.
 
 ```shell
 codex exec --cd "$checkout" --ephemeral --sandbox "$sandbox" --model "$model" -c "model_reasoning_effort=$effort" --json -- "$brief"
@@ -27,8 +27,8 @@ On a job event or timer the host starts a fresh coordinator with the dispatcher 
 when installed. Pass the existing job record on every wake to prevent a second launch.
 Without a proven host and dispatcher, stay supervised.
 
-For each run, issue and attempt the host retains a handle to
-the `codex exec` process group. Track its thread ID and JSON item events.
+For each run, issue and attempt the host retains a handle to the `codex exec`
+process group. Track its thread ID and JSON item events.
 On stop, expiry or revocation withdraw write access, terminate the group
 and wait for exit. Cancel remote jobs separately. Confirm every writer has stopped
 before handoff. If any writer is unaccounted for, park the assignment. The CLI alone

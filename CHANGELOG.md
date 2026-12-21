@@ -11,6 +11,9 @@ maintainer.
   add the risk level and expected proof per criterion. Carry the Execution array into custom PR
   templates and keep earlier attempt links on handoff. No backfill or merge permission change.
 
+- **Review verification gaps** (#58). Use the manual retrospective at the next feature wrap-up.
+  No setup or backfill is needed.
+
 ## 0.4.0 (2026-12-20)
 
 ### Changed

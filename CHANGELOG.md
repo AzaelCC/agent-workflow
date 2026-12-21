@@ -23,6 +23,9 @@ maintainer.
 - **Launch fresh Codex sessions** (#49). Verify the actual checkout, sandbox and host
   cancellation before unattended use. Never resume a prior assignment.
 
+- **Observe squash requests** (#56). Dispatch ports may log recommendations using
+  `docs/REVIEW.md` §7. Keep merges manual. No credentials or settings change.
+
 - **Record proof and attempts** (#46). Keep existing assessment lines. When a brief next changes,
   add the risk level and expected proof per criterion. Carry the Execution array into custom PR
   templates and keep earlier attempt links on handoff. No backfill or merge permission change.

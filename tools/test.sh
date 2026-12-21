@@ -3,7 +3,7 @@
 # reports. Checks the example execution records against the PR template. Needs bash and jq.
 # Checks harness launch instructions and synthetic outcomes offline.
 # Exercises run limits with a fake clock and shared balances.
-# Checks offline merge decisions against the risk and verification matrix.
+# test-ports.sh checks merge decisions through the installed dispatch module.
 # After an intended change to a filter, regenerate with --update and review the diff.
 #
 #   tools/test.sh [--update]
@@ -40,7 +40,7 @@ if ! jq -nr -f fixtures/claims.jq; then
   echo "FAIL: claims" >&2
   status=1
 fi
-if ! jq -L fixtures -nr --rawfile guide ../kit/docs/REVIEW.md -f fixtures/verdict.jq; then
+if ! jq -L ../kit/.agent-workflow -nr --rawfile guide ../kit/docs/REVIEW.md -f fixtures/verdict.jq; then
   echo "FAIL: verdict" >&2
   status=1
 fi
@@ -54,10 +54,6 @@ if jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md \
   echo "ok: execution records"
 else
   echo "FAIL: execution records" >&2
-  status=1
-fi
-if ! jq -L fixtures -r -f fixtures/merge.jq fixtures/merge-cases.json; then
-  echo "FAIL: merge decisions" >&2
   status=1
 fi
 if ! jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/opencode.md -f fixtures/opencode.jq; then

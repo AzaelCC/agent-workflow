@@ -1,45 +1,47 @@
-# Offline policy examples only. Identity, current state and policy come from
-# independent inputs. File names are canonical paths, a trailing slash protects a directory.
-# The author promotion case guards against trusting author_verification in future.
-include "binding";
+include "observe";
 
-def ready:
-  .enabled == true and .ci == "passed" and .review == "completed"
-  and .source == "reviewer-app" and .criteria_met == true and .disputed == false
-  and .verdict.open_blocking == 0 and .verdict.open_should_fix == 0
-  and .grant.revoked == false and (.now | type == "number")
-  and (.grant.expires | type == "number") and .now < .grant.expires
-  and .actor == .grant.role and (.actor == "author" or .actor == "orchestrator")
-  and (.files | type == "array" and length > 0 and all(.[]; present))
-  and (.policy.protected | type == "array" and all(.[]; present))
-  and bound;
+# Translate the policy examples to synthetic host snapshots and GitHub responses.
+def request:
+  . as $row
+  | .grant += (if .grant == null then null else {run_id:"run",revision:"r1"} end)
+  | . + {branch:"main", author:"worker", orchestrator:"planner", reviewer_app:42,
+         requester:(if .actor == "author" then "worker" else "planner" end),
+         tested_head:"head", tested_base:"main", up_to_date:true,
+         checks:[{app:{id:(if .source == "reviewer-app" then 42 else 0 end)},
+                  name:"Independent review", status:.review, conclusion:"success",
+                  head_sha:"head", output:{text:(.verdict | tojson)}}]}
+  | del(.now,.verdict,.review,.source)
+  | {requested:.,fresh:.,now:$row.now,
+     pr:{state:"open",draft:false,number:7,
+         base:{ref:"main",repo:{full_name:"demo/project"},sha:"main"},
+         head:{repo:{full_name:"demo/project"},sha:"head"}}};
 
-def protected:
-  .policy.protected as $paths
-  | any(.files[]; . as $file
-      | any($paths[]; . as $path
-          | . == $file or (endswith("/") and ($file | startswith($path)))));
+def expect($label; $expected):
+  . as $r | [.pr | observe($r)] as $results
+  | if ($results | map([.recommendation,.effect])) == [[$expected,"none"]]
+    then empty else error("\($label): expected \($expected), got \($results)") end;
+def both(f): .requested |= f | .fresh |= f;
 
-def decide:
-  if .disputed == true or .fork == true then "maintainer"
-  elif .fork != false or (ready | not) then "deny"
-  elif any(.brief_risk,.policy.risk,.verdict.risk; . != "low" and . != "medium")
-    or protected
-    then "maintainer"
-  elif .verdict.verification == "strong" then
-    if .actor == "author" then "author" else "deny" end
-  elif .verdict.verification == "partial" or .verdict.verification == "weak" then
-    if .actor != "orchestrator" then "deny"
-    elif .decision.action == "merge" and (.decision.reason | present)
-      then "orchestrator"
-    else "maintainer" end
-  else "deny" end;
-
-# Each row overrides a known-good request. Missing or malformed data cannot grant access.
 .base as $base
-| if (.cases | length) == 0 then error("empty merge table") else .cases end
-| [ .[] | . as [$name,$patch,$expected]
-    | ($base * $patch | decide) as $actual
-    | select($actual != $expected)
-    | "\($name): expected \($expected), got \($actual)" ]
-| if length > 0 then error(join("\n")) else "ok: merge decisions" end
+| (if (.cases | length) == 0 then error("empty merge table") else .cases[] end
+   | . as [$name,$patch,$expected] | $base * $patch | request | expect($name;$expected)),
+  ($base | request |
+    (both(.files=$files) | expect("protected rename";"maintainer")),
+    (both(.requester="planner") | expect("wrong identity";"deny")),
+    (both(.author=.orchestrator) | expect("shared account";"deny")),
+    (both(.checks[0].app.id=41) | expect("wrong app";"deny")),
+    (both(.checks[0].head_sha="old") | expect("wrong check head";"deny")),
+    (both(.checks[0].conclusion="skipped") | expect("skipped check";"deny")),
+    (.pr.head.repo.full_name="fork/project" | expect("fork";"maintainer")),
+    (.pr.base.ref="feature" | expect("wrong base branch";"deny")),
+    (both(.up_to_date=false) | expect("behind";"deny")),
+    (both(.tested_base="old") | expect("old CI";"deny")),
+    (both(.checks+=.checks) | expect("ambiguous";"deny")),
+    (both(.checks[0].output.text="{") | expect("bad verdict";"deny")),
+    (.pr.head.sha="new" | expect("push";"deny")),
+    (.pr.base.sha="new" | expect("base advanced";"deny")),
+    (.fresh.grant.revoked=true | expect("stop";"deny")),
+    (.fresh.grant.revision="r2" | expect("replacement";"deny")),
+    (.fresh.policy.protected=[] | expect("policy changed";"deny")),
+    (.fresh.current.evidence_refs=["edited"] | expect("edited";"deny"))),
+  "ok: merge observations"

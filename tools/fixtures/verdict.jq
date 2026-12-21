@@ -1,4 +1,4 @@
-include "binding";
+include "observe";
 # Synthetic GitHub response and independently refreshed inputs. Digests abbreviated.
 def current:
   {repository:"org/repo", pr_number:7, head_sha:"abc", base_sha:"def",

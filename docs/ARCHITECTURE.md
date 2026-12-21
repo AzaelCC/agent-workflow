@@ -43,7 +43,8 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
   `progress.jq` format it. They run through `gh api graphql --jq`, so a port needs nothing else.
 - **The optional dispatcher** uses the host loop, existing claims and installed harness
   adapters for one approved run. The host enforces limits and stops jobs. The maintainer
-  merges. The kit ships no runtime.
+  merges. A trusted host can use `observe.jq` to compare a squash request with fresh
+  inputs and the GitHub PR. It records a recommendation without write access. The kit ships no runtime.
 - **The GitHub setup** (`setup/`): labels, merge settings and the ruleset (`github.sh`), and the
   board for ports with the `board` module (`BOARD.md`).
 - **This repository's own port**: the root `AGENTS.md`, `docs/`, `.claude/` and `.github/` are an

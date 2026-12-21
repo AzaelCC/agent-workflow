@@ -218,6 +218,21 @@ The target records the installed version in `.github/agent-workflow.json` (`kit.
    `AGENTS.md` says (Tracking). If the update changes `claude-review.yml`, the review cannot run
    on it either: say so in the PR.
 
+## Before enabling dispatch
+
+Keep dispatch off until all manual and automated starters use the
+[claim procedure](kit/AGENTS.md#claiming-work). Pause starts and inventory open branches,
+claims and linked PRs with their owners. Finish existing work under the old rules or park
+it with a visible hold until reconciled. Never repurpose an unexplained branch.
+
+In an authorized disposable port only, prepare a fresh eligible issue and two isolated
+copies at the same main SHA. Have a manual starter and dispatcher complete the eligibility
+check before either sends the create request. Send both together. Record the responses
+and delay opening the draft. Exactly one matching 201 may proceed. Repeat the requests
+against that ref before the first commit. Neither may proceed, even at the same SHA.
+Verify only the original winner records ownership and opens the linked draft. Keep this
+exercise out of CI. A failed or incomplete exercise keeps dispatch off.
+
 ## Improving the kit
 
 A port that finds a gap (a rule that is wrong for every project, a script bug, a missing case)

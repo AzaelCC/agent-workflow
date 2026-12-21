@@ -30,7 +30,7 @@ or an ADR, stop and raise it on the issue instead of working around it.
   command that proves it is done.
 - A `spike` is different: it is time-boxed, and its output is a design section or an ADR, not
   production code.
-- One issue, one branch, one pull request. Branch name: `<issue number>-<short-slug>`; how to
+- One issue, one branch, one pull request. Default branch name: `<issue number>-<short-slug>`; how to
   branch is under [Git](#git).
 - Stay inside the issue's scope. Anything else you notice goes into a new issue, not into the PR.
 
@@ -40,7 +40,8 @@ Status lives on GitHub and follows from what you do there. Do not edit labels ot
 `decision`, and do not write task lists or status into repo files.
 The project board moves itself too: do not move its cards. <!-- board -->
 
-1. As soon as you start, push your branch and **open a draft PR** whose body contains
+1. With dispatch enabled, [claim first](#claiming-work), even for manual work. Otherwise
+   push your branch as soon as you start. **Open a draft PR** whose body contains
    `Closes #<issue>`. That links the PR to the issue and shows the task is taken.
    On the board, the card moves to In Progress. <!-- board -->
 2. When you need a decision only the maintainer can make, ask in one place only:
@@ -109,7 +110,39 @@ rules you keep yourself, and `.claude/settings.json` denies Claude Code agents p
 force pushes and merging, with the gaps `docs/WORKFLOW.md` names. Always push with the branch
 named." Then delete this note. -->
 
-**Start** from a fresh `main`, in a working copy nobody else is using:
+### Claiming work
+
+Dispatch is off by default. When enabled, **every starter**, manual or automated, uses
+this procedure instead of the slug and first push. The orchestrator claims before launch.
+
+1. Read the individual issue and every relevant page of blockers, links and comments.
+   Require an open, in-scope, unblocked `agent-ready` issue, current authority and no
+   hold, pending decision, owner or linked PR. A progress report alone is insufficient.
+   Stop on missing or uncertain data.
+2. Fetch origin. Set `N` to the issue number and `sha` to the fresh `git rev-parse origin/main`
+   result. Create the branch once from the target repository:
+
+   ```shell
+   gh api --include -X POST repos/{owner}/{repo}/git/refs -f ref="refs/heads/$N-work" -f sha="$sha"
+   ```
+
+   Only HTTP 201 with exactly that `ref` and `object.sha` wins. On an existing ref, error,
+   mismatch or lost reply, stop and reconcile the issue, branch and PR with the maintainer.
+   Never infer ownership from a matching tip, retry by pushing or switch slugs.
+3. The winner records the owner and attempt on the issue. Fetch the claimed branch in an
+   isolated copy. Repeat step 1 allowing only that claim, and confirm the remote tip still
+   equals the claimed SHA before assignment and again before writing. Use this branch
+   throughout. Push by name and open a draft with `Closes #N` at the first commit.
+   Keep the claim visible until the draft takes over. A delayed draft never frees a claim.
+
+For handoff, read the issue, PR and branch again. Require proof from the host that the
+previous writer stopped and can no longer write. Record any pre-PR attempt on the issue.
+Only an explicit transfer by the current authority permits a replacement. Record the new
+owner and attempt, recheck eligibility allowing only the transferred claim and its own PR,
+and verify the agreed checkpoint at the branch tip. Resume on the same branch and PR.
+If any check fails, park the issue. Never take over on timeout alone.
+
+**Start with dispatch off** from a fresh `main`, in a working copy nobody else is using:
 
 ```shell
 git fetch origin

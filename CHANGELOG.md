@@ -18,6 +18,9 @@ maintainer.
   add the risk level and expected proof per criterion. Carry the Execution array into custom PR
   templates and keep earlier attempt links on handoff. No backfill or merge permission change.
 
+- **Pin OpenCode assignments** (#50). Verify the provider, billing account and model
+  before launch. Do not rely on defaults when a grant expires.
+
 - **Publish an independent review verdict** (#54). Keep manual merges by default. For
   observation, configure a separate trusted reviewer App as described in REVIEW §6.
   Never add its credentials to the PR workflow.

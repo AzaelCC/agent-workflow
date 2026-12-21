@@ -51,6 +51,7 @@ if ! jq -L fixtures -r -f fixtures/merge.jq fixtures/merge-cases.json; then
   echo "FAIL: merge decisions" >&2
   status=1
 fi
+jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/opencode.md -f fixtures/opencode.jq || status=1
 if ! jq -nr -f fixtures/limits.jq; then
   echo "FAIL: run limits" >&2
   status=1

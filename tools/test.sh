@@ -28,4 +28,7 @@ update=false
 [ "${1-}" = --update ] && update=true
 check plan "$skills/planner/plan.jq"
 check progress "$skills/progress/progress.jq"
+# The worked issue and PR double as the execution record fixture.
+jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md -f fixtures/execution.jq ../examples/execution.md >/dev/null
+echo "ok: execution records"
 exit $status

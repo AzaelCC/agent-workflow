@@ -60,5 +60,5 @@ npm test
 Size S · complexity medium · ambiguity low · verification strong
 
 - Drivers: refill arithmetic at bucket edges; rounding `Retry-After`; one module behind an existing interface.
-- Risk: an off-by-one at the bucket's edge lets one extra request through; the edge tests catch it.
+- Risk: medium. A wrong limit blocks callers across routes. Restore the prior middleware. An off-by-one at the bucket's edge lets one extra request through; the edge tests catch it.
 - Review focus: the refill computation when the clock jumps, and that the key is the client id, not the IP.

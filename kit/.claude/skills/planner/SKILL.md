@@ -116,7 +116,7 @@ Ambiguity is rated against what the task is for. A spike exists because somethin
 its ambiguity asks whether the question, the time box and the expected output are settled, not
 what the answer will be. A design task's is rated against its PRD ([below](#drafting-a-design)).
 
-The Assessment section's first line holds the ratings, in this form, which the plan report reads:
+Name the expected result and proof for each criterion. The Assessment section's first line holds the ratings, in this form, which the plan report reads:
 
 ```
 Size M · complexity high · ambiguity low · verification partial
@@ -126,8 +126,9 @@ Below it, three bullets:
 
 - **Drivers:** the two or three concrete things behind each rating (name them: "aggregating
   per-session barriers", not "concurrency");
-- **Risk:** where an agent is likely to stall or ask (high ambiguity), or ship something subtly
-  wrong (high complexity with weak verification);
+- **Risk:** rate impact separately from complexity. Low is local and easily reversed, medium
+  crosses components with a known recovery path, high includes irreversible, security-sensitive
+  or protected changes. Use unknown if unsure. Explain the failure and how to recover.
 - **Review focus:** what review should look at. Where verification is weak, review carries the
   weight: say which boundary or ordering to read closely.
 

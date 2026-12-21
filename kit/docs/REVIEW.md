@@ -209,11 +209,13 @@ before recording. Each snapshot contains:
 
 With the dispatch module installed, fetch the configured protected branch from the trusted
 remote. Use its tip as `base` for the diff, policy and observer. Never select the branch
-or observer from the PR. Supply the record as data, without secrets:
+or observer from the PR. Set `base_sha` from `fresh.current.base_sha` and stop
+if the fetched tip differs. Supply the record as data, without secrets:
 
 ```sh
 git fetch origin "refs/heads/$branch" || exit 1
 base=$(git rev-parse --verify 'FETCH_HEAD^{commit}') || exit 1
+[ "$base" = "$base_sha" ] || exit 1
 observer=$(git show "$base":.agent-workflow/observe.jq) || exit 1
 OBSERVATION="$record" gh api "repos/$repo/pulls/$number" \
   --jq "$observer observe(\$ENV.OBSERVATION | fromjson)"

@@ -34,6 +34,10 @@ if ! jq -nr -f fixtures/claims.jq; then
   echo "FAIL: claims" >&2
   status=1
 fi
+if ! jq -L fixtures -nr --rawfile guide ../kit/docs/REVIEW.md -f fixtures/verdict.jq; then
+  echo "FAIL: verdict" >&2
+  status=1
+fi
 # The worked issue and PR double as the execution record fixture.
 if jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md \
     -f fixtures/execution.jq ../examples/execution.md >/dev/null; then
@@ -42,7 +46,7 @@ else
   echo "FAIL: execution records" >&2
   status=1
 fi
-if ! jq -r -f fixtures/merge.jq fixtures/merge-cases.json; then
+if ! jq -L fixtures -r -f fixtures/merge.jq fixtures/merge-cases.json; then
   echo "FAIL: merge decisions" >&2
   status=1
 fi

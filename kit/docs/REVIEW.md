@@ -132,3 +132,51 @@ the replies to them:
 - Do not raise again a finding the author answered, unless the new commits give new evidence. If
   you disagree with the answer, say so once in the summary and leave it to the maintainer.
 - Review the whole PR, but look hardest at what changed since the last review.
+
+## 6. Independent verdict
+
+Assess the actual diff, including direct maintainer requests. In the summary give risk
+(`low`, `medium`, `high` or `unknown`), demonstrated verification (`strong`, `partial` or
+`weak`) and both outstanding counts, including unresolved findings from earlier rounds.
+Keep the inline findings. Escalate disputed findings and unknown risk. Use the highest risk
+from the brief, review and policy when deciding who can merge.
+
+### Optional publication by the trusted reviewer
+
+The ordinary PR workflow stops at comments. To publish the same review independently,
+run the reviewer under a dedicated App with checks write access and protected instructions
+outside PR control. Treat the checkout as data. Never expose the App token to PR code or
+the model. The App takes the assessment directly from that review session, never from a
+comment, workflow conclusion or author file. Keep manual merges without this separation.
+
+The App snapshots the repository, PR number and both commits from GitHub. Digest the issue
+body and material decisions together as `brief_revision`. Pair each evidence URL with a
+digest of its content. Store each as the digest, one ASCII space and the full URL
+including any fragment. Split only at the first space. Use `sha256:` followed by lowercase hex for both
+kinds of digest. Hash evidence bytes as fetched. For the brief, hash a compact UTF-8 JSON
+array of the issue body followed by the full body of each issue comment recording a
+maintainer decision under AGENTS.md Tracking. Order by creation time, then numeric comment
+ID ascending. Use the same serialization on reread.
+Here is the check request body with abbreviated revisions. Send it from the App with
+`gh api --method POST "repos/$repo/check-runs" --input -` on standard input.
+
+```json
+{
+  "name": "Independent review",
+  "head_sha": "abc",
+  "status": "completed",
+  "conclusion": "success",
+  "output": {
+    "title": "Independent review",
+    "summary": "Low risk, strong evidence, no open findings.",
+    "text": "{\"repository\":\"org/repo\",\"pr_number\":7,\"head_sha\":\"abc\",\"base_sha\":\"def\",\"brief_revision\":\"digest1\",\"evidence_refs\":[\"digest2 https://example.org/test#step:4\"],\"risk\":\"low\",\"verification\":\"strong\",\"open_blocking\":0,\"open_should_fix\":0}"
+  }
+}
+```
+
+Use integer counts ≥ 0. Publish findings too, with a failure conclusion. Consumers read
+the check from GitHub in the expected repository. Require the configured App ID from
+GitHub metadata, check name and head. Reject missing, superseded, ambiguous, incomplete,
+skipped or failed results. Parse `output.text` and compare all six binding fields with
+fresh inputs. Any change, missing proof, invalid field or nonzero count prevents delegation.
+Even a clean result still needs the port's merge policy and required checks.

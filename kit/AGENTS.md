@@ -48,9 +48,9 @@ The project board moves itself too: do not move its cards. <!-- board -->
    - if you run unattended, or the work cannot continue and nobody answers in the session, ask on
      the issue and add the `decision` label.
 
-   Stop if the work needs the answer. Record the decision once where it changes the work
-   (issue before a PR, otherwise PR). Identify agent-written entries. Say who decided what
-   changed and why, if known. Keep conversations and private details out. Put durable changes
+   Stop if the work needs the answer. Summarize the question and who decided what in one
+   issue comment. Include the reason if known. Link it when explaining the change in the PR.
+   Identify agent-written entries. Omit transcripts and private details. Put durable changes
    in the design or an ADR.
 3. When you take a decision the design did not cover and that would be costly to reverse, add an
    ADR with status **Proposed** to your PR (template in `docs/adr/TEMPLATE.md`, plus a line in

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Checks the example execution records against the PR template.
 # Runs the kit's report filters (plan.jq, progress.jq) on a fixed tracker and compares their
 # output with the expected reports. Needs bash and jq (gh runs the same filters with its built-in
 # jq). After an intended change to a filter, regenerate with --update and review the diff.
@@ -29,6 +30,11 @@ update=false
 check plan "$skills/planner/plan.jq"
 check progress "$skills/progress/progress.jq"
 # The worked issue and PR double as the execution record fixture.
-jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md -f fixtures/execution.jq ../examples/execution.md >/dev/null
-echo "ok: execution records"
+if jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md \
+    -f fixtures/execution.jq ../examples/execution.md >/dev/null; then
+  echo "ok: execution records"
+else
+  echo "FAIL: execution records" >&2
+  status=1
+fi
 exit $status

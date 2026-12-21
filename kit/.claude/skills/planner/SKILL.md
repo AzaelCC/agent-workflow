@@ -116,7 +116,7 @@ Ambiguity is rated against what the task is for. A spike exists because somethin
 its ambiguity asks whether the question, the time box and the expected output are settled, not
 what the answer will be. A design task's is rated against its PRD ([below](#drafting-a-design)).
 
-Name the expected result and proof for each criterion. The Assessment section's first line holds the ratings, in this form, which the plan report reads:
+The Assessment section's first line holds the ratings, in this form, which the plan report reads:
 
 ```
 Size M · complexity high · ambiguity low · verification partial
@@ -248,8 +248,9 @@ Draft, stop and say so.
    file.
 4. Once the maintainer approves the table, write each brief in the sections of
    `.github/ISSUE_TEMPLATE/task.yml` (Goal, Design, Context, In scope, Shared files, Out of scope,
-   Acceptance criteria, How to verify, Assessment), with {{EXAMPLE_BRIEF}} as the model. Add
-   only what the design leaves open. Every link points at `main`. Each blocked-by link gets a
+   Acceptance criteria, How to verify, Assessment), with {{EXAMPLE_BRIEF}} as the model.
+   Name the expected result and proof for each criterion. Add only what the design leaves open.
+   Every link points at `main`. Each blocked-by link gets a
    line in Context saying why, `#N: why` (`#12: both edit the same table.`); the plan report flags
    a link its brief does not explain.
    A task that builds a screen cites the mockup it must match, and its acceptance criteria include the screenshots next to it. <!-- ui -->

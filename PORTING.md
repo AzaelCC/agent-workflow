@@ -320,6 +320,32 @@ it replaces the ruleset named `main` and can undo custom protections.
    merges, revoke outstanding authority, reconcile in-flight requests and repeat denial
    tests. Leave protections in place. Recheck after any change to the controls.
 
+## Pilot a bounded run
+
+Use an approved disposable port with synthetic data. Start with manual merges. On a run
+issue record the tested kit revision, scope, deadline, stop authority and allowances.
+Keep the grant outside agent control. Never put credentials or transcripts in the record.
+
+1. Open a parser task with valid and malformed examples. Block its caller on it. Hold
+   a third task describing deletion of synthetic data. Ask for a risk decision only.
+   Never perform the deletion.
+2. Run the [claim race](#before-enabling-dispatch). Verify one owner and one worker.
+   Across runs, have each selected harness coordinate and work. Assign at least one
+   worker from a different harness. Share [run limits](#run-limits) across attempts.
+   Exhaust a subscription allowance and check that it cannot authorize API spending.
+3. Interrupt after a checkpoint. Edit the public summary to add scope and budget.
+   Restart from the trusted grant and actual jobs. Require unchanged limits, no duplicate
+   launch and no action on held work. Revoke a separate run and verify no new work or
+   merge submission. Resume only under fresh authority.
+4. Compare the observer with the maintainer. Only after the [merge checks](#before-enabling-delegated-merges)
+   pass and the maintainer opts in, exercise the eligible squash. Verify the next wake
+   starts the caller without another instruction, after the blocker clears and from
+   the merged main SHA. Escalate the protected task. Otherwise keep merges manual and
+   record which proof is missing.
+5. Restore manual access. From GitHub alone, trace claims, attempts, checks, decisions,
+   stops and charges back to the run. Link the PRs, tested commits and observed outcomes.
+   Distinguish live results from simulations and unknown costs from zero spend.
+
 ## Improving the kit
 
 A port that finds a gap (a rule that is wrong for every project, a script bug, a missing case)

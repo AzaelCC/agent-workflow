@@ -1,9 +1,9 @@
-# Design 0002: Share skills across harnesses
+# Design 0002: Harness portability
 
 - **Status:** Accepted
 - **Feature issue:** [#44](https://github.com/AzaelCC/agent-workflow/issues/44), spike #21
 - **PRD:** n/a
-- **Decision:** [ADR 0003](../adr/0003-share-skills-across-harnesses.md)
+- **Decisions:** [ADR 0003](../adr/0003-share-skills-across-harnesses.md)
 
 ## 1. One copy per role
 
@@ -21,7 +21,7 @@ Use existing `kit.modules` selections. Add no vendor placeholders.
 | core | AGENTS.md, shared skills and reports under `.agent-workflow/skills/` |
 | claude | CLAUDE.md importing AGENTS.md, existing settings denies, adapter and Claude shortcuts |
 | codex, opencode | Each installs its own adapter. Both read AGENTS.md directly. |
-| claude-review | Existing workflow, app and secret setup, independent of the local tools |
+| review | Existing workflow, app and secret setup, independent of the local tools |
 
 Put each adapter at `.agent-workflow/harnesses/<module>.md`. Select one or more installed
 harnesses. Default existing installations to Claude and Claude review. Without the review
@@ -60,6 +60,21 @@ check that a restart preserves limits. Repeat with a different worker harness. M
 isolation or confirmed stop precludes unattended handoff. An unsupported permission boundary
 requires a different host or declining the task.
 
+### Local guards
+
+Keep Claude's settings denies on main pushes, force pushes and merges. For Codex and
+OpenCode install the adapter only. Record all three local guards as unavailable by default.
+[Codex rules](https://developers.openai.com/codex/rules/) can forbid command prefixes outside
+the sandbox, with no equivalent guarantee for commands inside it. OpenCode v2 can deny
+shell patterns through `permissions.shell` but matching depends on rule order and version.
+Leave existing user policies intact. Neither control covers every route to GitHub.
+
+In #47 replace unconditional settings claims in AGENTS, WORKFLOW and setup output with
+the selected harness's actual protection. For each missing guard require equivalent
+host restrictions on writes and credentials or decline the assignment. A ruleset that
+only protects main cannot prevent a merge or force pushes to task branches. Test all three
+forbidden actions with disposable identities before allowing unattended writes.
+
 ## 3. Inventory and migration
 
 Inventory against f2b410c. Reproduce with
@@ -77,16 +92,27 @@ Keep the workflow filename and job `review` stable. Renaming would invalidate th
 and could strand required checks. Preserve fork and draft exclusions. Retain all installed
 adapter and instruction paths in the sensitive-file list.
 
-- **Existing Claude port, including this repo.** Document the move in Unreleased and PORTING.
+- **Existing Claude port, including this repo.** First add `claude` and `review` to
+  `kit.modules` in `.github/agent-workflow.json`, retaining core and all existing selections,
+  before filtering the updated manifest. Document that order in Unreleased and PORTING.
   Compare old paths against the installed tag. Carry local edits to the shared files, merge
   settings, then replace old skill bodies with shortcuts. Remove obsolete report copies only
   after checking callers and comparing both reports. Leave accepted ADRs alone. Update this
   repo through its normal post-release port PR.
 - **Fresh Codex port.** Select core and codex, plus the project's reviewer. Install no Claude
-  entry or settings. Open the planner by path and compare both reports on the same tracker.
+  entry or settings. Keep work supervised until host controls are proven.
+  Open the planner by path and compare both reports on the same tracker.
 
 In #47 check source coverage, unique selected destinations, valid modules, adapter presence,
 shortcut targets and missing or stale references. Test install and update with both examples
 and a mixed selection. Make the target check use the destination and retain its grep-only
 contract. Verify the root planner remains usable after reading kit files. The live discovery
 test for #18 remains open until that layout ships.
+
+## 4. Open questions and task map
+
+#47 owns packaging and the migration above, including tests for a missing selected review
+workflow and the discovery check in #18. #48 (Claude Code), #49 (Codex) and #50 (OpenCode)
+must supply live evidence for discovery, permissions, wake, stop and checkout isolation.
+Which hosts can enforce the missing guards remains open. #53 must exclude unsupported
+assignments until the port proves those capabilities.

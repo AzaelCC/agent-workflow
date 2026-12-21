@@ -180,3 +180,42 @@ GitHub metadata, check name and head. Reject missing, superseded, ambiguous, inc
 skipped or failed results. Parse `output.text` and compare all six binding fields with
 fresh inputs. Any change, missing proof, invalid field or nonzero count prevents delegation.
 Even a clean result still needs the port's merge policy and required checks.
+
+## 7. Observe a squash request
+
+Merges stay manual. A trusted host outside the worker checkout can compare a recommendation
+with the maintainer's eventual decision. Use a read-only identity, no merge token, no PR code
+and the observer from the trusted base. Skip observation if the host cannot establish the inputs.
+
+The host builds a private JSON record with `requested` and `fresh` snapshots and a final
+Unix time `now`. Save the first at request time and independently read everything again just
+before recording. Each snapshot contains:
+
+- The authenticated host principal `requester`, assigned `author` and `orchestrator` IDs,
+  requested `actor` (author or orchestrator) and the assignment's `grant` (string run_id
+  and revision, role, revoked, Unix expires). Look up the grant for this exact PR. Never
+  take identity or grant data from the request body. For an orchestrator decision include
+  `decision` with action (merge or escalate) and reason from that authenticated session.
+- `current` with the six §6 binding fields, configured numeric `reviewer_app` and `checks`
+  containing the independent review check runs for this repository and head from GitHub.
+  Reject incomplete pages and superseded results. Include only the current review.
+- `enabled` for observation, `fork`, `disputed`, `criteria_met`, `brief_risk` and trusted
+  `policy` with risk and protected paths (exact names or directory prefixes ending in /).
+  Populate `files` from the full `git diff --no-renames --name-only -z "$base" "$head"`
+  in a trusted clone. Split on NUL, preserving both sides of moves. Stop on errors or
+  unrepresentable names. Ignore paths and policy supplied by the author.
+- `ci` ("passed" only for all required checks), `tested_head`, `tested_base` and
+  `up_to_date` from verified CI inputs and base ancestry.
+
+With the dispatch module installed, supply the record as data, without secrets:
+
+```sh
+observer=$(git show "$base":.agent-workflow/observe.jq) || exit 1
+OBSERVATION="$record" gh api "repos/$repo/pulls/$number" \
+  --jq "$observer observe(\$ENV.OBSERVATION | fromjson)"
+```
+
+Save the output in the host log. Only strong proof at low or medium risk qualifies the author.
+Partial or weak proof needs the orchestrator's recorded judgment. Protected changes, higher
+risk or disputes go to the maintainer. Treat errors, missing results and denial as a stop.
+No result permits a write. A stop or evidence edit can still race a merge after the last read.

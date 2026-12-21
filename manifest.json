@@ -103,6 +103,11 @@
       "note": "Merge the deny rules into an existing file; never drop the project's own settings."
     },
     {
+      "path": ".agent-workflow/observe.jq",
+      "class": "kit",
+      "module": "dispatch"
+    },
+    {
       "path": ".agent-workflow/skills/dispatcher/SKILL.md",
       "class": "kit",
       "module": "dispatch"

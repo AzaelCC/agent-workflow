@@ -69,4 +69,17 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode d
     mv "$shared/progress/SKILL.md" "$port/removed"
   fi
   if ../tools/check-kit.sh --target "$port" 2>/dev/null; then echo "accepted incomplete port" >&2; exit 1; fi
+  if [[ $selection == *dispatch* ]]; then
+    # Both sides of a rename must reach the installed observer.
+    (
+      cd "$port"
+      git init -q
+      git add AGENTS.md
+      git -c user.name=test -c user.email=test@example.org -c commit.gpgsign=false commit -qm base
+      git mv AGENTS.md guide.md
+      git diff --cached --no-renames --name-only -z HEAD | jq -Rs 'split("\u0000") | map(select(length > 0))' > files.json
+    )
+    jq -L "$port/.agent-workflow" --argjson files "$(cat "$port/files.json")" \
+      -r -f fixtures/merge.jq fixtures/merge-cases.json
+  fi
 done

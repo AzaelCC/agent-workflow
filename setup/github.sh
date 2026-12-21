@@ -5,13 +5,13 @@
 # force-push, no deletion).
 #
 #   setup/github.sh --check "<CI job name>" [--check "<another>"] [--area "name:description"]... [--apply]
+#   setup/github.sh --check-merges --check "<CI job name>" (read only)
 #
 # Without --apply it prints what it would do and changes nothing. Run it from inside the target
 # repository's checkout, signed in with `gh` as an admin of that repository. Needs bash and gh only. Safe to run again:
 # labels and the ruleset are updated in place, and the Maintenance milestone is created only once.
 set -euo pipefail
 
-#   setup/github.sh --check-merges --check "<CI job name>" (read only)
 inspect=false
 apply=false
 checks=()
@@ -43,7 +43,7 @@ if [ "$inspect" = true ]; then
     if ! rules=$(CHECK_NAME="$check" gh api "repos/$repo/rules/branches/$branch" --paginate -q '
       .[] | if .type == "required_status_checks" then
         select(.parameters.strict_required_status_checks_policy == true)
-        | select(any(.parameters.required_status_checks[]; .context == $ENV.CHECK_NAME))
+        | select(any((.parameters.required_status_checks // [])[]; .context == $ENV.CHECK_NAME))
         | "strict CI"
       elif .type == "pull_request" or .type == "update" or .type == "deletion"
         or .type == "non_fast_forward" then .type else empty end'); then

@@ -22,6 +22,8 @@ first=$(inspect)
 grep -q 'found strict CI' <<< "$first"
 if denial=$(RULES=unavailable inspect 2>&1); then exit 1; fi
 grep -q 'Cannot read active rules.*Keep merges manual' <<< "$denial"
+if missing=$(RULES="$(jq 'del(.[].parameters.required_status_checks)' <<< "$RULES")" inspect 2>&1); then exit 1; fi
+grep -q 'missing strict CI' <<< "$missing"
 if { inspect --apply || inspect --check Other ||
    RULES='[]' inspect || RULES="${RULES/true/false}" inspect ||
    RULES="${RULES/update/creation}" inspect; } >/dev/null 2>&1; then

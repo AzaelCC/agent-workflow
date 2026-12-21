@@ -40,13 +40,16 @@ if [ "$inspect" = true ]; then
   missing=false
   for check in "${checks[@]}"; do
     [ -n "$check" ] || { echo "Empty check name" >&2; exit 2; }
-    rules=$(CHECK_NAME="$check" gh api "repos/$repo/rules/branches/$branch" --paginate -q '
+    if ! rules=$(CHECK_NAME="$check" gh api "repos/$repo/rules/branches/$branch" --paginate -q '
       .[] | if .type == "required_status_checks" then
         select(.parameters.strict_required_status_checks_policy == true)
         | select(any(.parameters.required_status_checks[]; .context == $ENV.CHECK_NAME))
         | "strict CI"
       elif .type == "pull_request" or .type == "update" or .type == "deletion"
-        or .type == "non_fast_forward" then .type else empty end')
+        or .type == "non_fast_forward" then .type else empty end'); then
+      echo "Cannot read active rules. Check plan and access. Keep merges manual." >&2
+      exit 1
+    fi
     echo "Default branch $branch, check $check"
     for rule in pull_request update deletion non_fast_forward "strict CI"; do
       if grep -qxF "$rule" <<< "$rules"; then

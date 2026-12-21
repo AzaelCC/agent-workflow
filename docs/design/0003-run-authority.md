@@ -94,7 +94,10 @@ enforced rules and a successful observation comparison before delegated merges.
 Keep merges manual if rulesets are unavailable, identities are ambiguous or tests are
 inconclusive. For example, private repositories on
 [GitHub Free](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
-cannot use rulesets. Recheck after policy changes.
+cannot use rulesets. Keep those ports private and support the manual path without a plan
+change. Dispatch may prepare PRs only with independent host controls over worker writes.
+Without isolation use supervised local work and maintainer-only GitHub writes. Treat an
+unreadable rules endpoint as unverified regardless of cause. Recheck after policy changes.
 
 ## 4. Disposable-port tests
 

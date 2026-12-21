@@ -9,7 +9,7 @@ maintainer.
 
 - **Check delegated merge protections** (#57). Keep merges manual unless the trusted
   host passes [the separate rollout checks](PORTING.md#before-enabling-delegated-merges).
-  Installing the dispatch files grants no merge permission.
+  Ports without rulesets keep manual merges. Installing dispatch grants no merge permission.
 
 - **Claim work before dispatch** (#52). Manual ports keep their current branch and push.
   Before opting in, reconcile existing branches and test both starters as described in

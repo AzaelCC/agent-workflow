@@ -292,7 +292,15 @@ Install the dispatch files for the observer. Running the dispatcher and enabling
 are independent decisions. Both default off. From the target, run the kit's
 `setup/github.sh --check-merges --check Check` with the real job name and repeat
 `--check` for every required job. It reads the default branch's active rules. Missing or
-unreadable rules return a nonzero exit status and keep merges manual. Never use normal setup's `--apply` to enable delegation:
+unreadable rules return a nonzero exit status and keep merges manual.
+
+**Private port without rulesets.** Stay private. Skip delegated merge setup and retain
+maintainer merges. A green check or a local deny list cannot enforce who merges. If the
+host can confine workers to their assigned branches and enforce the run limits, dispatch
+can still prepare PRs. Otherwise stay supervised and keep GitHub writes with the maintainer.
+An API error can also mean missing access. Verify plan and permissions before retesting.
+
+Never use normal setup's `--apply` to enable delegation:
 it replaces the ruleset named `main` and can undo custom protections.
 
 1. Restrict updates to the maintainer and merge integration in a separate ruleset.

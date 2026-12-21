@@ -20,7 +20,9 @@ inspect() { bash ../setup/github.sh --check-merges --check Check "$@"; }
 first=$(inspect)
 [ "$first" = "$(inspect)" ]
 grep -q 'found strict CI' <<< "$first"
-if { inspect --apply || inspect --check Other || RULES=unavailable inspect ||
+if denial=$(RULES=unavailable inspect 2>&1); then exit 1; fi
+grep -q 'Cannot read active rules.*Keep merges manual' <<< "$denial"
+if { inspect --apply || inspect --check Other ||
    RULES='[]' inspect || RULES="${RULES/true/false}" inspect ||
    RULES="${RULES/update/creation}" inspect; } >/dev/null 2>&1; then
   echo "Unexpected successful inspection" >&2

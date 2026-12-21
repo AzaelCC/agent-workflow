@@ -87,10 +87,12 @@ how it prevents these changes between validation and action. No such mechanism w
 
 Use one host and an isolated checkout per worker. Prove the host controls in §2 before
 unattended dispatch. Separately require distinguishable roles, protected review and integration,
-enforced rules and a successful observation comparison before delegated merges. For example, private repositories on
+enforced rules and a successful observation comparison before delegated merges.
+
+Keep merges manual if rulesets are unavailable, identities are ambiguous or tests are
+inconclusive. For example, private repositories on
 [GitHub Free](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
-lack these rulesets. Missing rulesets,
-ambiguous identity or inconclusive results mean manual merges. Recheck after policy changes.
+cannot use rulesets. Recheck after policy changes.
 
 ## 4. Disposable-port tests
 

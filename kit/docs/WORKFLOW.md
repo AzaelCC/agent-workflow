@@ -251,6 +251,30 @@ feed back: the same agent mistake twice becomes a rule in `AGENTS.md`, and an as
 proved wrong becomes a superseding ADR.
 A mistake about how a screen looks becomes a rule in `DESIGN.md` instead. <!-- ui -->
 
+Before closing, post a short retrospective on the feature issue using only linked issues,
+PRs, reviews and checks. Count each attempt once across issue and PR records by run, issue,
+role and attempt. Include abandoned work. Compare similar tasks by model, harness and effort.
+Report elapsed feature time, waiting, maintainer interventions, retries, fixes or reverts
+and known cost. Flag missing data. For every partial or weak result, even a success, name
+what would strengthen the proof or why judgment remains. Test a proposed check against a
+past failure before relying on it.
+
+**Example.** Two similar export changes in one run. Both workers used medium effort.
+Times are minutes from the first start. Each PR links to its issue.
+
+| GitHub record | Worker attempt | Minutes | Cost | Evidence |
+|---|---|---|---|---|
+| Issue 1 | 1, model A on X | 0–4 | null | Interrupted before PR |
+| PR 3 for issue 1 | 2, model B on Y | 4–10 | $0.06 | Links attempt 1. Partial. Header test passed, review caught broken quoting on a comma. |
+| PR 3 review fix | 3, model B on Y | 10–13 | $0.03 | Reviewer confirmed corrected sample. No quoting test. Merged at 13. |
+| PR 4 for issue 2 | 1, model A on X | 13–20 | $0.05 | Weak. Maintainer approved the column order from a preview after a wait from 20 to merge at 25. |
+
+Two merges in 25 minutes, five waiting, one intervention, one retry and one review fix.
+Four attempts cost $0.14 plus one unknown. A/X had one interruption and one success,
+B/Y a retry and its fix. Too little evidence to change routing. For PR 3, round-trip a
+field containing a comma and show the test fails before the fix. For PR 4, column order
+still needs product judgment until the maintainer specifies a stable order.
+
 ### 8. Close the phase
 
 When the exit criteria in `ROADMAP.md` are met, the maintainer confirms, the milestone closes, and

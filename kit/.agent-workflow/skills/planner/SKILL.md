@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Act as {{PROJECT}}'s planner, the "Claude, planning" role in docs/WORKFLOW.md. Decide what to hand to agents next and in what order, estimate the scope and difficulty of issues, keep the tracker in order (labels, milestones, sub-issues, blocked-by links, briefs gone stale), start and draft the designs an accepted PRD needs, and slice an accepted design into a feature and its task issues. Use for "plan", "triage", "groom", "what can agents do next", "how big is #N", "draft the design for …", "slice design NNNN", or to start a planning session. For a quick status only, /progress is enough.
+description: Act as {{PROJECT}}'s planner. Decide what to hand to agents next and in what order, estimate the scope and difficulty of issues, keep the tracker in order (labels, milestones, sub-issues, blocked-by links, briefs gone stale), start and draft the designs an accepted PRD needs, and slice an accepted design into a feature and its task issues. Use for "plan", "triage", "groom", "what can agents do next", "how big is #N", "draft the design for …", "slice design NNNN", or to start a planning session. For a quick status only, use the progress skill.
 ---
 
 # Planner
@@ -35,11 +35,11 @@ fetched first, so a checkout that is behind cannot run an old query, filter or c
 git fetch origin -q
 export MSYS_NO_PATHCONV=1   # Git Bash on Windows; see below
 show() { git show "origin/main:$1"; }
-q=.claude/skills/planner/tracker.graphql
+q=.agent-workflow/skills/planner/tracker.graphql
 show $q | gh api graphql -F query=@- -F owner='{owner}' -F repo='{repo}' \
-  --jq "$(show .claude/skills/progress/progress.jq)"
+  --jq "$(show .agent-workflow/skills/progress/progress.jq)"
 show $q | AGENT_WORKFLOW="$(show .github/agent-workflow.json)" \
-  gh api graphql -F query=@- -F owner='{owner}' -F repo='{repo}' --jq "$(show .claude/skills/planner/plan.jq)"
+  gh api graphql -F query=@- -F owner='{owner}' -F repo='{repo}' --jq "$(show .agent-workflow/skills/planner/plan.jq)"
 ```
 
 **On Windows**, run these in Git Bash. `MSYS_NO_PATHCONV=1` stops it from rewriting

@@ -10,12 +10,12 @@ description: Show where {{PROJECT}} stands on its roadmap - current phase and fe
    ```shell
    git fetch origin -q
    export MSYS_NO_PATHCONV=1   # Git Bash on Windows; see the planner skill
-   git show origin/main:.claude/skills/planner/tracker.graphql \
+   git show origin/main:.agent-workflow/skills/planner/tracker.graphql \
      | gh api graphql -F query=@- -F owner='{owner}' -F repo='{repo}' \
-         --jq "$(git show origin/main:.claude/skills/progress/progress.jq)"
+         --jq "$(git show origin/main:.agent-workflow/skills/progress/progress.jq)"
    ```
 
-   On Windows, see "On Windows" in `.claude/skills/planner/SKILL.md`.
+   On Windows, see "On Windows" in `.agent-workflow/skills/planner/SKILL.md`.
 2. Read `docs/ROADMAP.md` for the current phase's exit criteria.
 3. Reply with its output, then at most three lines of your own:
    - which exit criteria of the current phase are still unmet;

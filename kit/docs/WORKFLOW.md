@@ -1,7 +1,6 @@
 # How work happens on {{PROJECT}}
 
-This is how we plan, decide, slice and build. It applies to the maintainer, to Claude acting as
-planner, and to coding agents. [`AGENTS.md`](../AGENTS.md) is the short version agents read before
+This is how we plan, decide, slice and build. It applies to the maintainer, to the planner, and to coding agents. [`AGENTS.md`](../AGENTS.md) is the short version agents read before
 every task; this page is the full picture.
 
 ## The rule behind everything: one home per question
@@ -35,9 +34,9 @@ Two things follow from this:
 | Who | Role | Never |
 |---|---|---|
 | Maintainer | Sets direction, approves specs, reviews and merges PRs | Tracks status by hand |
-| Claude, planning | Drafts PRDs, designs and ADRs; slices work into issues; reviews agent PRs | Merges |
+| Planner | Drafts PRDs, designs and ADRs; slices work into issues; reviews agent PRs | Merges |
 | Coding agents | Build one task each, with tests, and open a PR | Merge; leave the task's scope; track status by hand |
-| Outside contributors | File bugs with the bug form; open PRs from a fork ([`CONTRIBUTING.md`](../CONTRIBUTING.md)) | Merge; start the Claude review |
+| Outside contributors | File bugs with the bug form; open PRs from a fork ([`CONTRIBUTING.md`](../CONTRIBUTING.md)) | Merge; start the configured review |
 | CI | Builds, tests and lints every push and PR | (Nothing red is merged) |
 
 ## Documents
@@ -104,12 +103,12 @@ of the same name.
 
 ### 2. Shape a feature: the PRD
 
-Claude drafts `docs/prd/NNNN-name.md` in a PR. The maintainer edits it or merges it; **merging is
+The planner drafts `docs/prd/NNNN-name.md` in a PR. The maintainer edits it or merges it; **merging is
 the approval**. Open questions in the PRD are answered before it is merged, or explicitly deferred.
 
 ### 3. Design it
 
-Claude drafts `docs/design/NNNN-name.md`: components and module boundaries, the interfaces that
+The planner drafts `docs/design/NNNN-name.md`: components and module boundaries, the interfaces that
 tasks share (named as they will be in code), data flow and state machines, failure modes, security,
 the test strategy, and alternatives considered. Every decision that would be costly to reverse
 becomes an ADR in the same PR. Sections are numbered so tasks can point at them. Merging makes the
@@ -141,7 +140,7 @@ written and before any code:
 
 ### 4. Slice it into tasks
 
-Claude creates the feature issue and its task sub-issues. A task:
+The planner creates the feature issue and its task sub-issues. A task:
 
 - is one PR, small enough for one agent session and about 30 minutes of review;
 - names the design section it implements, and adds only what the design leaves open;
@@ -153,7 +152,7 @@ Claude creates the feature issue and its task sub-issues. A task:
 - records its **assessment**: its size and how hard it is to get right (complexity), how much is
   left to decide (ambiguity) and how well tests prove it (verification), with what drives each,
   the risk, and what review should look at. The scales are in the planner skill
-  (`.claude/skills/planner/SKILL.md`).
+  (`.agent-workflow/skills/planner/SKILL.md`).
 
 The assessment is made while slicing, because what it finds changes the slicing and the brief: an
 L that splits along design sections becomes two tasks; ambiguity above low is settled in the brief
@@ -199,26 +198,33 @@ The agent's loop:
      and record the decision as [AGENTS.md](../AGENTS.md#tracking) directs;
    - a decision small enough to take: take it, and add a **Proposed** ADR to the PR;
    - work outside the task: open a new issue. It never goes into this PR.
-6. **Mark the PR ready for review.** This starts the Claude PR review, which skips drafts.
+6. **Mark the PR ready for review.**
+   Without automated review, finish once CI passes and leave the PR for the maintainer.
+<!-- review:begin -->
 7. **Wait for the review and act on it:** fix `blocking` findings, fix or answer `should-fix`
    ones on the PR, fix the `nit`s that are cheap and in scope, and push; one comment lists each
-   nit left and why ([REVIEW.md](REVIEW.md#3-severity)). Each push to a ready PR starts a new
-   review; the agent repeats until the latest one flags nothing new and CI is green. A finding
+   nit left and why ([REVIEW.md](REVIEW.md#3-severity)). Each push automatically starts another review.
+   Repeat until the latest one flags nothing new and CI is green. A finding
    that comes back after it was answered is left for the maintainer. The exact commands are in the
    Tracking section of `AGENTS.md`.
+<!-- review:end -->
 
 ### 6. Review and merge
 
-CI must be green. The Claude PR review runs on its own when the PR leaves draft and again on every
+CI must be green. Without automation the maintainer reviews by hand.
+<!-- review:begin -->
+
+The PR review skips drafts. It starts automatically when the PR leaves draft and on every
 push after that, following [REVIEW.md](REVIEW.md); the maintainer reviews once the agent has dealt
 with its findings.
+<!-- review:end -->
 
 **Definition of done:**
 
 - every acceptance criterion is met and the verify command passes;
 - tests come with the change;
 - a change to a screen shows screenshots, light and dark, next to its mockup if it has one; <!-- ui -->
-- every finding of the Claude PR review is fixed or answered on the PR;
+- every finding of the PR review is fixed or answered on the PR;
 - `ARCHITECTURE.md` is updated if the change alters how the system works;
 - a Proposed ADR in the PR is accepted or removed;
 - nothing outside the task's scope.
@@ -232,7 +238,8 @@ On the board, the card moves to Done. <!-- board -->
 - GitHub holds back the workflows of an outside contributor's PR until the maintainer approves the
   run (a later push may need approving again). CI then runs as for any PR, with read-only
   permissions, and must be green.
-- The Claude review does not run on the PR itself: `claude-review.yml` skips PRs from forks, so
+<!-- review:begin -->
+- The configured review does not run on the PR itself: `claude-review.yml` skips PRs from forks, so
   that its token is never exposed to code from outside. To have it reviewed, the maintainer pushes
   its commits to a branch of this repository and opens a PR from that branch, which is reviewed as
   any other. The findings go back to the contributor, who pushes the fixes to the original PR.
@@ -240,8 +247,9 @@ On the board, the card moves to Done. <!-- board -->
   repository runs the workflow files of its own head with the repository's secrets, CI runs the
   contributor's code (install scripts, tests, configs), and the review reads the contributor's text
   as input. So the maintainer first reads the whole diff, and does not push a PR that changes
-  `.github/`, {{SENSITIVE_PATHS}}, `AGENTS.md`, `CLAUDE.md` or `docs/REVIEW.md`. Such a PR gets no
+  `.github/`, `.agent-workflow/`, `.claude/`, {{SENSITIVE_PATHS}}, `AGENTS.md`, `CLAUDE.md` or `docs/REVIEW.md`. Such a PR gets no
   automated review; the maintainer reviews it alone.
+<!-- review:end -->
 - Everything else is as above: one issue per PR, the same definition of done, and only the
   maintainer merges.
 
@@ -308,22 +316,12 @@ When the exit criteria in `ROADMAP.md` are met, the maintainer confirms, the mil
   is green, it cannot be force-pushed, and it cannot be deleted. The ruleset covers `main` only
   and is silent on who merges, so the rest is still written down: `AGENTS.md` states the rules
   (one working copy and one branch per agent, never another task's branch, only the maintainer
-  merges), and `.claude/settings.json` denies Claude Code agents pushes to `main`, force pushes
-  and merging PRs. Other agents rely on the written rules alone.
-- The deny rules match command text, not parsed git arguments, so they are a safety net with known
-  gaps: a force flag combined with others (`-uf`) is not caught, and a bare `git push` is not
-  checked against its upstream (branches are created with `--no-track`, so their upstream is never
-  `main`). Closing those gaps would take a hook that parses each push; the ruleset makes it
-  unnecessary, because GitHub rejects a push to `main` that skips a PR.
-<!-- PORT: Keep the two bullets above when setup/github.sh applied the ruleset. If the repository
-cannot have rulesets (PORTING.md §2), replace the first with: "GitHub enforces nothing on this
-repository: its plan has no rulesets. `AGENTS.md` states the rules (one working copy and one
-branch per agent, never another task's branch, never push to `main`, only the maintainer merges),
-and `.claude/settings.json` denies Claude Code agents pushes to `main`, force pushes and merging
-PRs. Other agents rely on the written rules alone." In the second, replace everything from
-"Closing those gaps" to the end with: "Closing those gaps would take a hook that parses each push.
-Without a ruleset nothing closes them, so the written rules carry the weight: agents always push
-with the branch named, and never force-push in any form." Then delete this note. -->
+  merges).
+<!-- PORT: If there is no ruleset, replace the preceding bullet with the actual protections. -->
+
+Check the selected harness and host before assigning work. Claude's optional denies match
+command text and can miss combined flags or implicit pushes. Assume no local guards for
+other harnesses. Require host enforcement for missing protections as AGENTS.md describes.
 <!-- board:begin -->
 
 ## The board
@@ -344,15 +342,15 @@ where each feature issue shows its sub-issue progress).
 
 | You want to know | Look at |
 |---|---|
-| Where are we overall? | `/progress`, or the milestone's progress |
+| Where are we overall? | The progress skill, or the milestone's progress |
 | What is being worked on? | Open PRs: a draft is a task in progress |
 | Both, on one page | The board's Roadmap and Now views | <!-- board -->
 | What needs the maintainer? | PRs ready for review, issues labelled `decision` |
 | What got done? | The milestone's closed issues |
 | Why is X built like this? | Its design doc, then the ADRs it links |
 
-In Claude Code, `/progress` prints the same picture: the current phase and its progress, work in
-flight, what is waiting on the maintainer, and what can start next. `/planner` starts a planning
-session (the "Claude, planning" role): it adds the dependency waves and critical path, finds
+The progress skill reports the current phase and its progress, work in
+flight, what is waiting on the maintainer, and what can start next. The planner skill starts a planning
+session: it adds the dependency waves and critical path, finds
 what needs fixing on the tracker, and slices accepted designs into assessed tasks. It changes
 GitHub only in one batch the maintainer confirms.

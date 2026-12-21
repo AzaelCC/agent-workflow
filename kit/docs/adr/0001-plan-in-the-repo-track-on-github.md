@@ -5,7 +5,7 @@
 
 ## Context
 
-{{PROJECT}} is built by one maintainer with Claude as planner and coding agents as builders. Agents start
+{{PROJECT}} is built by one maintainer with a planner and coding agents as builders. Agents start
 every task cold: they know only what the brief and the repo tell them. PRDs and ADRs in the repo
 are not enough on their own: when tasks are not well defined, the gap between "what we want" and
 "what to do next" is filled by conversation that agents never see.

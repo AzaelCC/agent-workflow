@@ -1,7 +1,7 @@
 # agent-workflow architecture
 
 agent-workflow is a kit of process files (agent instructions, a workflow, review rules, issue
-forms, two Claude Code skills and a review workflow) that a coding agent installs into another
+forms, two shared skills and optional review) that a coding agent installs into another
 repository and later updates. This document describes the kit as it is built today and the
 principles it rests on. Individual decisions and their reasons are ADRs in [adr/](adr/); how each
 feature is built is in [design/](design/); where the project is going is in
@@ -18,8 +18,9 @@ describes.
 
 - **GitHub**: issues, sub-issues, blocked-by links, milestones, Projects, rulesets.
 - **The GitHub CLI**, whose built-in jq formats the planning reports in a port.
-- **Claude Code** for the skills, and the Claude GitHub app with `claude-code-action` for the
-  review. Other agents can follow `AGENTS.md` without them.
+- **Claude Code, Codex or OpenCode** for planning. Follow the skill links in AGENTS.md.
+  Claude Code also provides slash shortcuts. The optional review uses the Claude GitHub
+  app, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - **bash and jq**, only for the scripts in `setup/` and `tools/`, which run from a clone of the
   kit and are never installed.
 
@@ -29,11 +30,13 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 
 ## Components
 
-- **The kit** (`kit/`): every file a port installs, at its path in the target. Project-specific
-  parts are `{{…}}` placeholders and PORT notes; the optional modules (`ui`, `board`) are marked inline.
+- **The kit** (`kit/`): source files selected by module. Project-specific
+  parts are `{{…}}` placeholders and PORT notes; `ui`, `board` and `review` have inline markers.
+  Select `claude`, `codex` or `opencode` entry points separately from the review workflow.
 - **The manifest** (`manifest.json`): for each kit file, its class, which says how it is installed
   and updated (`kit` replaced, `adapted` merged hunk by hunk, `project` left alone), and its
-  module; and what each placeholder means.
+  module. The optional `target` maps Claude shortcuts to `.claude/skills/`. Other paths
+  stay the same. The manifest also defines the placeholders.
 - **The runbook** (`PORTING.md`): what the porting agent does, install and update. An update is
   driven by the changelog and `git diff` between two release tags.
 - **The planning reports**: `tracker.graphql` reads the tracker in one request; `plan.jq` and
@@ -58,12 +61,12 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 - `tools/test.sh` runs the report filters on a fixed tracker (`tools/fixtures/`) and compares the
   output with the expected reports. It also checks example execution records and tests merge
   decisions offline against synthetic requests. These tests have no merge authority.
-- `tools/check-kit.sh` checks the kit: the manifest matches `kit/`, the markers of each optional
-  module (`ui`, `board`) are balanced and leave no doubled or missing blank line when cut, every
+- `tools/check-kit.sh` checks the kit: the manifest matches `kit/`, destinations are unique,
+  adapters and shortcut links exist, markers of each inline module are balanced and leave no doubled or missing blank line when cut, every
   placeholder is defined, and nothing names the project the kit came from. With
   `--target .` it checks this repository's port: every file present and nothing left to fill.
 - CI runs both, and `bash -n` on the scripts, on every PR.
-- The install and update flows themselves have no automated test; this repository's own port and
-  its updates are their test. It is updated at least every third release, and sooner when a
+- `tools/test-ports.sh` checks a clean install, a simulated update and a mixed selection
+  with both reports. This repository's own port exercises the full runbook. It is updated at least every third release, and sooner when a
   release changes what is used here day to day (AGENTS.md, Releasing), so the update flow runs
   often, across one to three versions at a time, as a port's update would.

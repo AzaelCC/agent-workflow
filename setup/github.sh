@@ -91,8 +91,8 @@ if existing=$(gh api "repos/$repo/rulesets" -q '.[] | select(.name == "main") | 
 elif grep -q 'HTTP 403' "$err" && grep -qi 'upgrade to GitHub Pro' "$err"; then
   # A private repository on GitHub Free: no rulesets, and no classic branch protection either.
   echo "  skipped: this repository's plan has no rulesets (GitHub: $(head -n 1 "$err" | sed 's/^gh: //'))."
-  echo "  GitHub enforces nothing on the default branch here: the written rules in AGENTS.md and"
-  echo "  .claude/settings.json are the only guard. See the PORT notes after the enforcement passages."
+  echo "  GitHub enforces nothing on the default branch here: check AGENTS.md and"
+  echo "  the selected harness and host guards. See the PORT notes after the enforcement passages."
 else
   cat "$err" >&2
   exit 1
@@ -101,7 +101,7 @@ fi
 cat <<'STEPS'
 
 Not done by this script (GitHub offers no API for some of it); do these by hand:
-  1. The CLAUDE_CODE_OAUTH_TOKEN secret, for the review: run `claude setup-token`, then
+  1. Only with the review module: the CLAUDE_CODE_OAUTH_TOKEN secret, for the review: run `claude setup-token`, then
      `gh secret set CLAUDE_CODE_OAUTH_TOKEN`. Install the Claude GitHub app on the repository
      (https://github.com/apps/claude).
   2. The project board, only with the board module: see setup/BOARD.md in the agent-workflow kit.

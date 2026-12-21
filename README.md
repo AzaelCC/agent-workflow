@@ -22,7 +22,7 @@ automated review that knows the project's rules.
 |---|---|
 | `AGENTS.md` | The contract every agent reads first: picking up work, tracking, git, done, rules |
 | `docs/WORKFLOW.md` | The full process: plan → shape → design → slice → build → review → wrap up |
-| `docs/REVIEW.md` + `claude-review.yml` | A Claude review on every ready PR, findings labelled `blocking` / `should-fix` / `nit`, re-reviewed on every push |
+| `docs/REVIEW.md` + `claude-review.yml` | A configured review on every ready PR, findings labelled `blocking` / `should-fix` / `nit`, re-reviewed on every push |
 | `/planner` skill | A planner: what agents can start now, dependency waves, the critical path, tracker triage, task sizing, slicing designs into briefs |
 | `/progress` skill | Where the project stands, in one screen |
 | Issue forms, PR template | Task briefs in a fixed shape the scripts can check |
@@ -50,8 +50,9 @@ To update later:
 ### What it assumes
 
 - **GitHub**, with the `gh` CLI signed in, and you as an admin of the repository.
-- **Claude Code** for the skills and the review (a `CLAUDE_CODE_OAUTH_TOKEN` secret and the
-  Claude GitHub app). Other agents can follow `AGENTS.md`; they just lack `/planner` and `/progress`.
+- **Claude Code, Codex or OpenCode** for planning. Follow the skill links in AGENTS.md.
+  Claude Code also provides slash shortcuts. The optional review uses the Claude GitHub
+  app, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - **Nothing about your stack.** The planning skills run one GraphQL query through `gh` and format
   it with `gh`'s built-in jq. No runtime, package or script is added to your repository, so it
   works for any language or framework.

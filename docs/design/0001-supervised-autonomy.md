@@ -88,8 +88,8 @@ host or permission rules out that assignment. Never silently skip the correspond
 
 One orchestrator coordinates a repository at a time. On each wake it reads the authorization,
 holds, decisions, claims, blockers and linked PRs. The existing
-[progress report](../../kit/.claude/skills/progress/progress.jq) suggests candidates. Its
-[bounded query](../../kit/.claude/skills/planner/tracker.graphql) cannot establish exclusive
+[progress report](../../kit/.agent-workflow/skills/progress/progress.jq) suggests candidates. Its
+[bounded query](../../kit/.agent-workflow/skills/planner/tracker.graphql) cannot establish exclusive
 ownership. Recheck the individual issue and all relevant pages before dispatch.
 
 - An issue must be open, in scope, `agent-ready`, unblocked and free of a hold, pending decision,

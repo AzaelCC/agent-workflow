@@ -73,6 +73,12 @@ One message, a proposed answer for each:
 1. The project's name, and the maintainer's GitHub login.
 2. Modules: `core` always; `ui` if the project has screens; `board` only if the maintainer asks
    for a project board. Propose it off: the planning reports read the tracker, not the board.
+   Choose one or more of `claude`, `codex`, `opencode`. Select `review` independently for
+   Claude GitHub review. Without it, adapt review instructions throughout the port to an
+   equivalent reviewer (same check and findings) or manual review and maintainer merges.
+   Remove inapplicable automation and waiting steps. Missing review never means approval.
+   With automated review, omit the "Without automated review" guidance in AGENTS.md and
+   WORKFLOW.md, including its continuation about feedback.
 3. The check command, and the CI jobs the ruleset should require. If the repository cannot have
    rulesets: whether to upgrade the plan (or make the repository public), or go without, in which
    case GitHub enforces nothing and the PORT notes after the enforcement passages say what to
@@ -95,10 +101,10 @@ One message, a proposed answer for each:
 
 ### 4. Install the files
 
-For each file in `manifest.json` whose module was chosen, copy it from `kit/` to the same path in
-the target, then:
+For each file in `manifest.json` whose module was chosen, copy it from `kit/` to its `target` path when given,
+otherwise to the same path in the target, then:
 
-1. **Modules.** Do this for each optional module, `ui` and `board`. Without the module, delete
+1. **Modules.** Do this for each inline module, `ui`, `board` and `review`. Without the module, delete
    every line that ends in its marker and everything between its block markers: for `ui`, lines
    ending in `<!-- ui -->` and everything from `<!-- ui:begin -->` to `<!-- ui:end -->`. With it,
    delete only the markers, keeping the text (a line ending in `<!-- ui -->` loses just that
@@ -129,11 +135,11 @@ From the target's root:
 
 ```shell
 <scratch>/agent-workflow/tools/check-kit.sh --target .   # no placeholder, PORT note or marker left
-gh api graphql -F query=@.claude/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
-  --jq "$(cat .claude/skills/progress/progress.jq)"      # the progress report runs
+gh api graphql -F query=@.agent-workflow/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
+  --jq "$(cat .agent-workflow/skills/progress/progress.jq)"      # the progress report runs
 AGENT_WORKFLOW="$(cat .github/agent-workflow.json)" \
-  gh api graphql -F query=@.claude/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
-  --jq "$(cat .claude/skills/planner/plan.jq)"           # the plan report runs
+  gh api graphql -F query=@.agent-workflow/skills/planner/tracker.graphql -F owner='{owner}' -F repo='{repo}' \
+  --jq "$(cat .agent-workflow/skills/planner/plan.jq)"           # the plan report runs
 <the check command>
 ```
 
@@ -152,7 +158,7 @@ listing: the kit version and modules; each conflict and how it was resolved; eve
 answer that the maintainer should check (rules, roadmap, architecture); and the GitHub changes
 still to apply (next step).
 
-The Claude review cannot run on this PR: it adds `.github/workflows/claude-review.yml`, and the
+With the review module, the configured review cannot run on this PR: it adds `.github/workflows/claude-review.yml`, and the
 review action only runs when that file matches the default branch. Say so in the PR. The first PR
 after this one merges is the first one reviewed.
 
@@ -170,7 +176,7 @@ It creates the labels, sets squash-only merges that delete the branch, and adds 
 default branch. On a plan without rulesets it says so, skips that step and finishes the rest.
 Then, with the maintainer:
 
-- the `CLAUDE_CODE_OAUTH_TOKEN` secret and the Claude GitHub app, as the script prints;
+- only with `review`, the `CLAUDE_CODE_OAUTH_TOKEN` secret and the Claude GitHub app, as the script prints;
 - with the `board` module only, the project board, following [`setup/BOARD.md`](setup/BOARD.md),
   and its URL in `docs/WORKFLOW.md`;
 - one milestone per roadmap phase, titled exactly as the phase's heading. The script has already
@@ -181,11 +187,18 @@ Apply the ruleset after the port's PR has run CI once, or merge the port's PR fi
 
 ### 8. Hand over
 
-Tell the maintainer what is next: merge the port, then start a planning session with `/planner` in
-Claude Code, which reads the tracker and proposes the first tasks. Existing open issues get type
+Tell the maintainer what is next: merge the port, then start a planning session by following the
+planner link in AGENTS.md. It reads the tracker and proposes the first tasks. Existing open issues get type
 and area labels and a milestone in that session's triage.
 
 ## Update
+
+For a legacy Claude installation add `claude` and `review` to the existing modules before
+filtering the new manifest. Compare with the installed tag. Carry local skill edits into
+`.agent-workflow/skills/`, merge settings and preserve denies before replacing the old skill
+bodies with shortcuts. Update callers and compare both reports on the same data before
+retiring old queries and filters. Keep accepted ADRs. Check the installed planner still
+resolves from the root after reading kit files.
 
 The target records the installed version in `.github/agent-workflow.json` (`kit.version`).
 

@@ -8,7 +8,7 @@
 #   tools/test.sh [--update]
 set -euo pipefail
 cd "$(dirname "$0")"
-skills=../kit/.claude/skills
+skills=../kit/.agent-workflow/skills
 export AGENT_WORKFLOW="$(cat fixtures/agent-workflow.json)" AGENT_WORKFLOW_NOW=2026-12-20T00:00:00Z
 status=0
 # Native jq on Windows ends lines with CRLF; drop the CR so output compares with, and is written
@@ -30,6 +30,7 @@ update=false
 [ "${1-}" = --update ] && update=true
 check plan "$skills/planner/plan.jq"
 check progress "$skills/progress/progress.jq"
+bash test-ports.sh
 if ! jq -nr -f fixtures/claims.jq; then
   echo "FAIL: claims" >&2
   status=1

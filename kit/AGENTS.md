@@ -3,6 +3,12 @@
 Read this before changing anything. It applies to people and coding agents alike. The full process
 behind it is in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
+For planning, follow [planner](.agent-workflow/skills/planner/SKILL.md) or
+[progress](.agent-workflow/skills/progress/SKILL.md) from the repository root.
+Read your harness notes in `.agent-workflow/harnesses/`. Verify guards against pushes to main, force pushes and merging.
+For each missing guard require equivalent host restrictions on writes and credentials
+or decline the assignment.
+
 <!-- PORT: One short paragraph: what the project is, what it is built with, and the ADR that chose
 the stack if there is one. Add any naming rule agents keep getting wrong (two things with the same
 name, a product name spelled a certain way). -->
@@ -58,10 +64,12 @@ The project board moves itself too: do not move its cards. <!-- board -->
    `docs/adr/README.md`).
 4. When you are stuck, or the task turns out to be wrong, leave the PR as a draft, explain on the
    issue and add the `decision` label, so the task can be re-sliced. Do not work around it.
-5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`). That starts the
-   Claude PR review (`.github/workflows/claude-review.yml`), which skips drafts.
+5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`). Wait for CI.
+   Without automated review, leave the green PR for the maintainer and finish the session.
+   When work resumes, address feedback per [REVIEW.md](docs/REVIEW.md#3-severity).
+<!-- review:begin -->
 6. **Wait for the review and act on it** before you finish:
-   - wait for CI and the `review` job. Right after a push the new commit has no review yet,
+   - Wait for the `review` job. Right after a push the new commit has no review yet,
      and right after `gh pr ready` the draft-time one still shows as skipped, so `--watch`
      alone would return at once. First wait, for at most ten minutes, until it shows
      something else:
@@ -90,9 +98,10 @@ The project board moves itself too: do not move its cards. <!-- board -->
      of that review you left and why, one line each ("not worth it: …", "out of scope, opened
      #…"). A concern outside the task goes into a new issue, as usual. Never leave a nit without
      saying so: if you would rather fix it, fix it;
-   - push the fixes together: every push to a ready PR starts a new review, so wait for it
-     and repeat until the latest review flags nothing new and CI is green. A finding that
+   - push the fixes together. Wait for re-review after each push until the latest review
+     flags nothing new and CI is green. A finding that
      comes back after you answered it is left for the maintainer.
+<!-- review:end -->
 
 ## Git
 
@@ -106,9 +115,7 @@ keep yourself.
 <!-- PORT: Keep the paragraph above when setup/github.sh applied the ruleset. If the repository
 cannot have rulesets (PORTING.md §2), replace it with: "GitHub enforces nothing on this
 repository: its plan has no rulesets. The rest of this section and the **Never** list below are
-rules you keep yourself, and `.claude/settings.json` denies Claude Code agents pushes to `main`,
-force pushes and merging, with the gaps `docs/WORKFLOW.md` names. Always push with the branch
-named." Then delete this note. -->
+rules you keep yourself. Always push with the branch named." Then delete this note. -->
 
 ### Claiming work
 
@@ -195,7 +202,7 @@ this note if nothing applies. -->
 - Every acceptance criterion in the issue is met and its verify command passes.
 - Tests come with the change.
 - CI is green.
-- Every finding of the Claude PR review is fixed or answered on the PR.
+- Every finding of the PR review is fixed or answered on the PR.
 - `docs/ARCHITECTURE.md` is updated in the same PR if the change alters how the system works.
 - Any Proposed ADR in the PR is accepted or removed before merge.
 - Nothing outside the task's scope.
@@ -243,12 +250,15 @@ reading a diff. Keep the rule below. -->
 - Do not merge your own PR. The maintainer reviews and squash-merges it; the PR title becomes the
   commit subject on `main`.
 - Outside contributors send PRs from forks ([CONTRIBUTING.md](CONTRIBUTING.md)). CI runs on one
-  once the maintainer approves the workflow run. The Claude review does not: `claude-review.yml`
+  once the maintainer approves the workflow run.
+<!-- review:begin -->
+- The configured review does not run on fork PRs. `claude-review.yml`
   skips forks. To have it reviewed, the maintainer reads its diff, then pushes its commits to a
   branch of this repository and opens a PR from there, which is reviewed like any other. A PR from
   such a branch runs its own workflow files with the repository's secrets, so the maintainer does
-  not push one that changes `.github/`, {{SENSITIVE_PATHS}} or the agent instructions
+  not push one that changes `.github/`, `.agent-workflow/`, `.claude/`, {{SENSITIVE_PATHS}} or the agent instructions
   ([WORKFLOW.md](docs/WORKFLOW.md#6-review-and-merge)).
+<!-- review:end -->
 
 ## Reference material
 

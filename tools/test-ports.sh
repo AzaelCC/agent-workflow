@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+jq() { command jq "$@" | tr -d '\r'; }
+export AGENT_WORKFLOW="$(cat fixtures/agent-workflow.json)" AGENT_WORKFLOW_NOW=2026-12-20T00:00:00Z
+check() { jq -r -f "$2" fixtures/tracker.json | diff -u "fixtures/$1.expected.md" -; }
+# Exercise the file map in disposable ports. Stand in for project-specific prose.
+ports=$(mktemp -d)
+trap 'rm -rf "$ports"' EXIT
+for selection in 'core codex' 'core claude review' 'core claude codex opencode'; do
+  port="$ports/$selection"
+  shared="$port/.agent-workflow/skills"
+  mkdir -p "$port/.github"
+  if [ "$selection" = 'core claude review' ]; then
+    # Upgrade an adapted planner before the shortcut takes its old path.
+    mkdir -p "$port/.claude/skills/planner" "$shared/planner"
+    echo "local instructions" > "$port/.claude/skills/planner/SKILL.md"
+    cp "$port/.claude/skills/planner/SKILL.md" "$port/local"
+    echo '{"permissions":{"deny":["local"]}}' > "$port/.claude/settings.json"
+  fi
+  jq -r --arg s "$selection" '
+    ($s | split(" ")) as $modules | .files[] |
+    select(.module as $m | $modules | index($m)) | [.path,.target // .path] | @tsv
+  ' ../manifest.json | while read -r src dest; do
+    if [[ $dest == */* ]]; then mkdir -p "$port/${dest%/*}"; fi
+    if [ "$dest" = .claude/settings.json ] && [ -f "$port/$dest" ]; then
+      jq -s '.[0].permissions.deny += .[1].permissions.deny | .[0]' "../kit/$src" "$port/$dest" > "$port/merged"
+      mv "$port/merged" "$port/$dest"
+      continue
+    fi
+    review_filter='/<!-- review:begin -->/,/<!-- review:end -->/d'
+    if [[ $selection == *review* ]]; then review_filter='/<!-- review:(begin|end) -->/d; /Without automated review,|When work resumes, address feedback/d'; fi
+    sed -E -e "$review_filter" -e 's/\{\{[A-Z_]+\}\}/example/g; s/PORT:/filled/g; s/<!-- (board|ui)/<!-- filled/g; s/# (board|ui)/# filled/g' "../kit/$src" > "$port/$dest"
+  done
+  jq --arg s "$selection" '.kit.modules=($s|split(" "))' ../kit/.github/agent-workflow.json |
+    sed 's/{{[A-Z_]*}}/example/g' > "$port/.github/agent-workflow.json"
+  if [ -f "$port/local" ]; then
+    cat "$port/local" >> "$shared/planner/SKILL.md"
+    grep -q 'local instructions' "$shared/planner/SKILL.md"
+    grep -q 'local' "$port/.claude/settings.json"
+  fi
+  ../tools/check-kit.sh --target "$port"
+  cmp ../kit/.agent-workflow/skills/planner/tracker.graphql "$shared/planner/tracker.graphql"
+  check plan "$shared/planner/plan.jq"
+  check progress "$shared/progress/progress.jq"
+  if [[ $selection == *review* ]]; then
+    grep -qF 'gh pr checks' "$port/AGENTS.md"
+  elif grep -E 'claude-review.yml|gh pr checks|Wait for (the review|re-review)' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then
+    exit 1
+  fi
+  if [[ $selection == *claude* ]]; then
+    grep -qF '.agent-workflow/skills/planner/SKILL.md' "$port/.claude/skills/planner/SKILL.md"
+    if [[ $selection != *review* ]]; then
+      cp "$shared/planner/SKILL.md" "$port/.claude/skills/planner/SKILL.md"
+    else
+      mv "$port/.github/workflows/claude-review.yml" "$port/removed"
+    fi
+  else
+    [ ! -e "$port/.claude" ] && [ ! -e "$port/CLAUDE.md" ] || exit 1
+    mv "$shared/progress/SKILL.md" "$port/removed"
+  fi
+  if ../tools/check-kit.sh --target "$port" 2>/dev/null; then echo "accepted incomplete port" >&2; exit 1; fi
+done

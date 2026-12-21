@@ -10,11 +10,14 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 problems=0
 problem() { echo "- $*" >&2; problems=$((problems + 1)); }
 
-# The manifest's file entries as "path module" lines, read with grep so a port needs no jq.
+# The manifest's file entries as "path module" lines, read without jq in target mode.
 manifest_files() {
-  tr -d '\n' < "$root/manifest.json" |
-    grep -oE '"path": *"[^"]*", *"class": *"[^"]*", *"module": *"[^"]*"' |
-    sed -E 's/"path": *"([^"]*)".*"module": *"([^"]*)"/\1 \2/'
+  awk -F'"' '
+    /"path":/   { path=$4 }
+    /"module":/ { module=$4 }
+    /"target":/ { path=$4 }
+    /^[[:space:]]*}/ && path { print path, module; path="" }
+  ' "$root/manifest.json"
 }
 
 # The optional modules (every module but core), from the manifest's "modules" object, read with sed.
@@ -26,17 +29,47 @@ if [ "${1-}" = --target ]; then
   config="$target/.github/agent-workflow.json"
   [ -f "$config" ] || { echo "- .github/agent-workflow.json is missing: the kit is not installed" >&2; exit 1; }
   modules=core
-  for m in $optional; do grep -q "\"$m\"" "$config" && modules="$modules $m"; done
+  selection=$(tr -d '\r\n' < "$config" | grep -oE '"modules": *\[[^]]*\]')
+  for m in $optional; do [[ $selection == *"\"$m\""* ]] && modules="$modules $m"; done
+  for m in $(grep -oE '"[^"]+"' <<< "$selection" | tr -d '"' | tail -n +2); do
+    [[ " $modules " == *" $m "* ]] || problem "unknown module: $m"
+  done
+  legacy=false
+  if [[ ! $modules =~ (claude|codex|opencode) ]]; then
+    # A pre-migration port still uses the original Claude files until its update PR.
+    if [ -f "$target/.claude/skills/planner/plan.jq" ] && [ ! -d "$target/.agent-workflow" ]; then
+      legacy=true
+      modules="$modules claude review"
+    else
+      problem "select at least one harness"
+    fi
+  fi
   grep -Eq '"maintainer": *"[^"{]+"' "$config" || problem ".github/agent-workflow.json: no maintainer"
+  entries=$(manifest_files)
+  [ -n "$entries" ] || problem "empty manifest file list"
   while read -r path module; do
     [[ " $modules " == *" $module "* ]] || continue
     # ADR 0001 may have taken another number in a project that already had ADRs.
     [[ $path == docs/adr/0001-* ]] && continue
+    if $legacy; then
+      [[ $path == .agent-workflow/harnesses/* ]] && continue
+      path=${path/.agent-workflow\/skills\//.claude\/skills\/}
+    fi
     file="$target/$path"
     if [ ! -f "$file" ]; then problem "$path: missing"; continue; fi
     while IFS= read -r hit; do problem "$path:$hit"; done < <(
       grep -nE "\\{\\{[A-Z_]+\\}\\}|\\bPORT:|<!-- ($names)(:begin|:end)? -->|#[[:space:]]*($names)(:begin|:end)?[[:space:]]*\$" "$file")
-  done < <(manifest_files)
+  done <<< "$entries"
+  if ! $legacy; then
+    for role in planner progress; do
+      skill=".agent-workflow/skills/$role/SKILL.md"
+      grep -qF "$skill" "$target/AGENTS.md" || problem "AGENTS.md: missing $skill"
+      entry="$target/.claude/skills/$role/SKILL.md"
+      if [ -f "$entry" ]; then
+        grep -qF "$skill" "$entry" || problem "$entry: duplicate role instead of shortcut"
+      fi
+    done
+  fi
   [ $problems -eq 0 ] && echo "The port is complete." || exit 1
   exit 0
 fi
@@ -54,6 +87,27 @@ while read -r path; do [ -n "$path" ] && problem "$path: in manifest.json but no
 while read -r bad; do problem "$bad"; done < <(jq -r '. as $m | .files[]
   | (select($m.classes[.class] == null) | "\(.path): unknown class \(.class)"),
     (select($m.modules[.module] == null) | "\(.path): unknown module \(.module)")' manifest.json)
+
+# Every entry point leads to the same installed role and report files.
+while read -r duplicate; do problem "$duplicate: duplicate destination"; done < <(
+  jq -r '.files[] | .target // .path' manifest.json | sort | uniq -d)
+for harness in claude codex opencode; do
+  jq -e --arg h "$harness" 'any(.files[]; .module == $h and
+    .path == (".agent-workflow/harnesses/" + $h + ".md"))' manifest.json >/dev/null ||
+    problem "$harness: missing adapter"
+done
+for role in planner progress; do
+  skill=".agent-workflow/skills/$role/SKILL.md"
+  shortcut=".agent-workflow/shortcuts/claude/$role/SKILL.md"
+  jq -e --arg s "$skill" --arg c "$shortcut" --arg t ".claude/skills/$role/SKILL.md" '
+    any(.files[]; .path == $s and .module == "core" and .target == null) and
+    any(.files[]; .path == $c and .module == "claude" and .target == $t)' manifest.json >/dev/null ||
+    problem "$role: missing shared skill or shortcut"
+  for f in kit/AGENTS.md "kit/$shortcut"; do
+    grep -qF "$skill" "$f" || problem "$f: missing $skill"
+  done
+done
+if grep -rEn '\.claude/skills/|kit/\.agent-workflow/skills/' kit; then problem "stale skill path"; fi
 
 # Module markers: blocks balanced and not nested, in the files a port installs.
 for m in $optional; do

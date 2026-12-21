@@ -31,6 +31,7 @@ update=false
 check plan "$skills/planner/plan.jq"
 check progress "$skills/progress/progress.jq"
 bash test-ports.sh
+jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/claude.md -f fixtures/claude.jq || status=1
 if ! jq -nr -f fixtures/claims.jq; then
   echo "FAIL: claims" >&2
   status=1

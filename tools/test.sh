@@ -45,4 +45,5 @@ if ! jq -r -f fixtures/merge.jq fixtures/merge-cases.json; then
   echo "FAIL: merge decisions" >&2
   status=1
 fi
+jq -nr -f fixtures/limits.jq || status=1
 exit $status

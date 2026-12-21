@@ -66,7 +66,7 @@ The project board moves itself too: do not move its cards. <!-- board -->
    issue and add the `decision` label, so the task can be re-sliced. Do not work around it.
 5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`). Wait for CI.
    Without automated review, leave the green PR for the maintainer and finish the session.
-   Address any later feedback when work resumes.
+   When work resumes, address feedback per [REVIEW.md](docs/REVIEW.md#3-severity).
 <!-- review:begin -->
 6. **Wait for the review and act on it** before you finish:
    - Wait for the `review` job. Right after a push the new commit has no review yet,

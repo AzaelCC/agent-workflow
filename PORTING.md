@@ -77,6 +77,8 @@ One message, a proposed answer for each:
    Claude GitHub review. Without it, adapt review instructions throughout the port to an
    equivalent reviewer (same check and findings) or manual review and maintainer merges.
    Remove inapplicable automation and waiting steps. Missing review never means approval.
+   With automated review, omit the “Without automated review” guidance in AGENTS.md and
+   WORKFLOW.md, including its continuation about feedback.
 3. The check command, and the CI jobs the ruleset should require. If the repository cannot have
    rulesets: whether to upgrade the plan (or make the repository public), or go without, in which
    case GitHub enforces nothing and the PORT notes after the enforcement passages say what to

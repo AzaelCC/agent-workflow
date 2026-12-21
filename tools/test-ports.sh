@@ -29,7 +29,7 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode r
       continue
     fi
     review_filter='/<!-- review:begin -->/,/<!-- review:end -->/d'
-    if [[ $selection == *review* ]]; then review_filter='/<!-- review:(begin|end) -->/d'; fi
+    if [[ $selection == *review* ]]; then review_filter='/<!-- review:(begin|end) -->/d; /Without automated review,|When work resumes, address feedback/d'; fi
     sed -E -e "$review_filter" -e 's/\{\{[A-Z_]+\}\}/example/g; s/PORT:/filled/g; s/<!-- (board|ui)/<!-- filled/g; s/# (board|ui)/# filled/g' "../kit/$src" > "$port/$dest"
   done
   jq --arg s "$selection" '.kit.modules=($s|split(" "))' ../kit/.github/agent-workflow.json |
@@ -44,6 +44,7 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode r
   check plan "$shared/planner/plan.jq"
   check progress "$shared/progress/progress.jq"
   if [[ $selection == *claude* ]]; then
+    if grep -F 'Without automated review,' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then exit 1; fi
     grep -qF 'gh pr checks' "$port/AGENTS.md"
     grep -qF '.agent-workflow/skills/planner/SKILL.md' "$port/.claude/skills/planner/SKILL.md"
     if [[ $selection == *codex* ]]; then

@@ -1,6 +1,6 @@
 # ADR 0007: Dispatch with the session's own access; the maintainer merges
 
-- **Status:** Accepted
+- **Status:** Accepted, partly superseded by [0008](0008-agents-merge-what-does-not-need-the-maintainer.md)
 - **Date:** 2026-12-22
 
 Supersedes [ADR 0004](0004-coordinate-bounded-runs.md) and

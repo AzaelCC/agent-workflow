@@ -5,6 +5,7 @@
     "modules": ["core"]
   },
   "maintainer": "{{MAINTAINER}}",
+  "agent_merges": false,
   "hotspots": [],
   "flags": {}
 }

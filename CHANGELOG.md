@@ -7,6 +7,8 @@ maintainer.
 
 ## Unreleased
 
+## 0.8.0 (2026-12-22)
+
 - **Agents can merge what does not need the maintainer** (#98, ADR 0008). `docs/REVIEW.md` §6 says who
   merges each PR: its author when it is low risk or well proven, the dispatch coordinator for other
   low or medium risk, the maintainer for the rest. It is off until `agent_merges` is `true` in

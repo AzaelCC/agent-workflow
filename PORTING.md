@@ -342,7 +342,8 @@ Keep the grant outside agent control. Never put credentials or transcripts in th
    pass and the maintainer opts in, exercise the eligible squash. Verify the next wake
    starts the caller without another instruction, after the blocker clears and from
    the merged main SHA. If the parent stays open, leave the caller blocked and recheck
-   on the next normal wake. A closing link does not clear a blocker. If still blocked, ask
+   on the next normal wake. Check the issue and dependency on GitHub even when both the
+   PR and squash commit contain a closing keyword. If still blocked, ask
    the maintainer to verify the merged change and resolve the issue. If anyone
    intervenes, record it and count the uninterrupted wake as unproven. Always escalate
    the protected task. If the merge checks fail or the maintainer does not opt in, keep

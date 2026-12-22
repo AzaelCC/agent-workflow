@@ -61,10 +61,11 @@ Manual and dispatched starts compete to create the same `<issue>-work` branch fr
 through the next wake, ask the maintainer to reconcile it.
 
 Merges stay manual unless the port proves its [protections and actor permissions](../PORTING.md#before-enabling-delegated-merges)
-and authorizes the assignment. Ports without enforceable rules can still dispatch within
-host limits. For low or medium risk, strong proof lets the author request a squash. With
-partial or weak proof the orchestrator records why it suffices or escalates. High risk,
-protected changes and disputes go to the maintainer.
+and authorizes the assignment. Ports without enforceable rules can dispatch only if the host
+confines workers to their assigned branches and enforces run limits. For low or medium
+risk, strong proof lets the author request a squash. With partial or weak proof the
+orchestrator records why it suffices or escalates. High risk, protected changes and
+disputes go to the maintainer.
 
 The host uses `observe.jq` to check fresh evidence, independent review and CI against the
 current head and protected branch tip. An observation grants no authority. Only the trusted

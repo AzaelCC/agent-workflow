@@ -1,6 +1,6 @@
 # ADR 0008: Agents merge what does not need the maintainer
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
 
 Supersedes the part of [ADR 0007](0007-dispatch-with-the-sessions-own-access.md) that leaves every

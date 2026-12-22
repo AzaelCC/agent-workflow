@@ -12,4 +12,4 @@ that supersedes the old one. Start from [TEMPLATE.md](TEMPLATE.md). Add a line h
 | [0005](0005-delegate-merges-by-risk-and-evidence.md) | Delegate merges by risk and evidence | Superseded by 0007 |
 | [0006](0006-record-execution-on-github.md) | Record execution on issues and pull requests | Accepted, partly superseded by 0007 |
 | [0007](0007-dispatch-with-the-sessions-own-access.md) | Dispatch with the session's own access; the maintainer merges | Accepted, partly superseded by 0008 |
-| [0008](0008-agents-merge-what-does-not-need-the-maintainer.md) | Agents merge what does not need the maintainer | Proposed |
+| [0008](0008-agents-merge-what-does-not-need-the-maintainer.md) | Agents merge what does not need the maintainer | Accepted |

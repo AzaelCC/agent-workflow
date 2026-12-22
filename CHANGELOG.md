@@ -7,6 +7,8 @@ maintainer.
 
 ## Unreleased
 
+## 0.5.0 (2026-12-21)
+
 - **Check delegated merge protections** (#57). Keep merges manual unless the trusted
   host passes [the separate rollout checks](PORTING.md#before-enabling-delegated-merges).
   Ports without rulesets keep manual merges. Installing dispatch grants no merge permission.

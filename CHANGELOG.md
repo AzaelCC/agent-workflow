@@ -7,6 +7,8 @@ maintainer.
 
 ## Unreleased
 
+## 0.7.0 (2026-12-22)
+
 Dispatch now takes work off the maintainer (#94, ADR 0007). One skill replaces the supervised and
 unattended modes, the claim procedure, the merge tiers and delegated merges.
 

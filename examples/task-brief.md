@@ -1,6 +1,6 @@
 # Example: a task brief
 
-A model brief for the planner (`.claude/skills/planner/SKILL.md`, Slicing). It is written in the
+A model brief for the planner (`.agent-workflow/skills/planner/SKILL.md`, Slicing). It is written in the
 sections of the task form (`.github/ISSUE_TEMPLATE/task.yml`), which is how an issue created from
 the form reads. Once a project has a few good briefs of its own, point `{{EXAMPLE_BRIEF}}` at one of
 those instead.

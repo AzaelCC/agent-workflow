@@ -4,7 +4,10 @@ Closes #
 
 ## How it was verified
 
-<!-- Commands run and their result, plus anything checked by hand. -->
+<!-- For each acceptance criterion: what you ran or looked at, and the result. Name what is not
+proved. -->
+
+Built with: <!-- agent and model; link earlier attempts, if any -->
 
 ## Definition of done
 

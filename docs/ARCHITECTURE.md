@@ -1,7 +1,7 @@
 # agent-workflow architecture
 
 agent-workflow is a kit of process files (agent instructions, a workflow, review rules, issue
-forms, two shared skills and optional review) that a coding agent installs into another
+forms, shared skills and optional review) that a coding agent installs into another
 repository and later updates. This document describes the kit as it is built today and the
 principles it rests on. Individual decisions and their reasons are ADRs in [adr/](adr/); how each
 feature is built is in [design/](design/); where the project is going is in
@@ -18,7 +18,7 @@ describes.
 
 - **GitHub**: issues, sub-issues, blocked-by links, milestones, Projects, rulesets.
 - **The GitHub CLI**, whose built-in jq formats the planning reports in a port.
-- **Claude Code, Codex or OpenCode** for planning. Follow the skill links in AGENTS.md.
+- **Claude Code, Codex or OpenCode** for planning and optional dispatch. Follow the skill links in AGENTS.md.
   Claude Code also provides slash shortcuts. The optional review uses the Claude GitHub
   app, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - **bash and jq**, only for the scripts in `setup/` and `tools/`, which run from a clone of the
@@ -41,17 +41,40 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
   driven by the changelog and `git diff` between two release tags.
 - **The planning reports**: `tracker.graphql` reads the tracker in one request; `plan.jq` and
   `progress.jq` format it. They run through `gh api graphql --jq`, so a port needs nothing else.
-- **The optional dispatcher** uses the host loop, existing claims and installed harness
-  adapters for one approved run. The host enforces limits and stops jobs. Merges default to manual.
-  The trusted host uses `observe.jq` to compare requests with fresh inputs and the PR.
-  After separate enablement it can build a SHA-bound squash body for the integration.
-  Only the integration sends it. The kit ships no runtime.
+- **The optional dispatcher** is a skill for one bounded run on the port's host loop.
+  The kit ships no runtime. Dispatch and delegated merges are separate opt-ins, both off
+  by default.
 - **The GitHub setup** (`setup/`): labels, merge settings and the ruleset (`github.sh`), and the
   board for ports with the `board` module (`BOARD.md`). Use `--check-merges` for a read-only inspection.
 - **This repository's own port**: the root `AGENTS.md`, `docs/`, `.claude/` and `.github/` are an
   install of the kit, updated from it by the rule in AGENTS.md (Releasing, step 4).
 - **Releases**: `VERSION` and `CHANGELOG.md`. Merging a change to `VERSION` on `main` tags it
   `v<version>` (`.github/workflows/tag-release.yml`), the tag a port installs.
+
+## Supervised autonomy
+
+With dispatch enabled, the host protects the maintainer's grant, enforces shared subscription
+and API limits, isolates jobs and can stop them independently. Without those controls, keep
+work supervised. One orchestrator assigns fresh Claude Code, Codex or OpenCode workers.
+Manual and dispatched starts compete to create the same `<issue>-work` branch from fresh
+`main`. A dependent waits for both the merge and a cleared blocker. If the issue stays open
+through the next wake, ask the maintainer to reconcile it.
+
+Merges stay manual unless the port proves its [protections and actor permissions](../PORTING.md#before-enabling-delegated-merges)
+and authorizes the assignment. Ports without enforceable rules can dispatch only if the host
+confines workers to their assigned branches and enforces run limits. For low or medium
+risk, strong proof lets the author request a squash. With partial or weak proof the
+orchestrator records why it suffices or escalates. High risk, protected changes and
+disputes go to the maintainer.
+
+The host uses `observe.jq` to check fresh evidence, independent review and CI against the
+current head and protected branch tip. An observation grants no authority. Only the trusted
+integration can submit a delegated squash. It rechecks authority under the same lock used
+for stops and sends once for the reviewed head. A stop prevents new submissions. Reconcile
+any request already sent before trying again.
+
+Issues and PRs retain decisions, evidence and attempts, including failures, so the
+[feature retrospective](../kit/docs/WORKFLOW.md#7-wrap-up-the-feature) needs no session history.
 
 ## Principles
 
@@ -64,7 +87,7 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 ## Testing
 
 - `tools/test.sh` runs the report filters on a fixed tracker (`tools/fixtures/`) and compares the
-  output with the expected reports. It also checks example execution records and tests merge
+  output with the expected reports. It also checks example execution records and tests dispatch and merge
   decisions offline against synthetic requests. These tests have no merge authority.
 - `tools/check-kit.sh` checks the kit: the manifest matches `kit/`, destinations are unique,
   adapters and shortcut links exist, markers of each inline module are balanced and leave no doubled or missing blank line when cut, every

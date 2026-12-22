@@ -83,8 +83,7 @@ Status lives on GitHub and follows from what you do there. Do not edit labels ot
 4. When you are stuck, or the task turns out to be wrong, leave the PR as a draft, explain on the
    issue and add the `decision` label, so the task can be re-sliced. Do not work around it.
 5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`) and wait
-   for CI to pass. The maintainer merges it, or sends feedback: treat it by severity
-   ([REVIEW.md](docs/REVIEW.md#3-severity)).
+   for CI to pass. Treat any feedback by severity ([REVIEW.md](docs/REVIEW.md#3-severity)).
 6. **Wait for the review and act on it** before you finish:
    - Wait for the `review` job. Right after a push the new commit has no review yet,
      and right after `gh pr ready` the draft-time one still shows as skipped, so `--watch`
@@ -117,6 +116,9 @@ Status lives on GitHub and follows from what you do there. Do not edit labels ot
    - push the fixes together. Wait for re-review after each push until the latest review
      flags nothing new and CI is green. A finding that
      comes back after you answered it is left for the maintainer.
+
+**Then see who merges it**, in [REVIEW.md](docs/REVIEW.md#6-who-merges). If that is you, merge it the
+way that section says. If not, stop there and say who it waits for.
 
 ## Git
 
@@ -161,8 +163,8 @@ A fresh worktree needs nothing installed. Nothing in it is shared between workin
 
 - push to `main`, force-push (`--force`, `-f`, `--force-with-lease`), or push to another task's
   branch;
-- merge a PR (`gh pr merge`, the API or the web button): the maintainer merges, and PRs are
-  squash-merged, so your branch history does not need tidying;
+- merge a PR that [REVIEW.md](docs/REVIEW.md#6-who-merges) does not give to you, or merge in any
+  other way than the one it describes;
 - commit generated code, dependencies, signing material or any secret.
 
 **After the merge** GitHub deletes the branch. Remove your worktree:
@@ -234,8 +236,8 @@ job `Check`, on `ubuntu-latest`) runs the first command on every PR and every pu
 - Title: imperative, under 70 characters. Body (the template asks for it): what changed, why, how
   it was verified, and `Closes #<issue>`.
 - Keep commits focused; do not reformat unrelated code.
-- Do not merge your own PR. The maintainer reviews and squash-merges it; the PR title becomes the
-  commit subject on `main`.
+- PRs are squash-merged by whoever [REVIEW.md](docs/REVIEW.md#6-who-merges) names. The PR title
+  becomes the commit subject on `main`, and your branch history does not need tidying.
 - Outside contributors send PRs from forks ([CONTRIBUTING.md](CONTRIBUTING.md)). CI runs on one
   once the maintainer approves the workflow run.
 - The configured review does not run on fork PRs. `claude-review.yml`

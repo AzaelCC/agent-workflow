@@ -25,10 +25,11 @@ follows the project's rules.
 | `docs/REVIEW.md` | Review by hand or choose `review` for Claude comments on ready PRs and subsequent pushes |
 | `/planner` skill | A planner: what agents can start now, dependency waves, the critical path, tracker triage, task sizing, slicing designs into briefs |
 | `/progress` skill | Where the project stands, in one screen |
-| `/dispatch` skill | Hand a batch of issues to several workers at once; each delivers a reviewed PR, and you merge |
+| `/dispatch` skill | Hand a batch of issues to several workers at once; each delivers a reviewed PR |
+| Agent merges (optional, off by default) | Agents merge low-risk and well-proven PRs; you get the ones that need judgement |
 | Issue forms, PR template | Task briefs in a fixed shape the scripts can check |
 | PRD, design and ADR templates | Numbered, status-lined documents tasks can cite by section |
-| `.claude/settings.json` | Denies Claude Code agents pushes to `main`, force pushes and merges |
+| `.claude/settings.json` | Denies Claude Code agents pushes to `main`, force pushes and, unless you allow them, merges |
 | `setup/github.sh` | Labels, squash-only merges, a ruleset that keeps `main` behind green PRs |
 | `ui` module (optional) | Mockup rounds with the maintainer before code, `DESIGN.md`, screenshot checks |
 | `board` module (optional, off by default) | A GitHub project board that moves itself, with Now and Roadmap views |
@@ -55,10 +56,21 @@ In a session of your coding agent, say:
 > Dispatch #12, #13 and #14.
 
 It starts a worker per issue, each in its own worktree. The workers push, open the PRs and answer the
-reviews with the `gh` login you already have. An issue that waits for another starts once you have
-merged its blocker. You get a list of PRs ready to merge, and you merge them. There is nothing to
-enable. The rules are in the
+reviews with the `gh` login you already have. An issue that waits for another starts once
+its blocker is merged. The rules are in the
 [dispatch skill](kit/.agent-workflow/skills/dispatch/SKILL.md).
+
+You merge the PRs, or let agents merge the ones that do not need you:
+
+| The PR | Who merges it |
+|---|---|
+| Low risk, or medium risk proved by tests | The agent that wrote it |
+| Other low or medium risk | The dispatching session, after checking it |
+| High risk, a decision, a change to the checks or the agents' own rules, a dispute | You |
+
+An independent review sets the rating, never the author. This is off until you say yes. The agents use
+your login, so these limits are rules they follow, not locks. The full rule is in
+[REVIEW.md](kit/docs/REVIEW.md#6-who-merges).
 
 ### What it assumes
 
@@ -69,7 +81,7 @@ enable. The rules are in the
 - **Nothing about your stack.** The planning skills run one GraphQL query through `gh` and format
   it with `gh`'s built-in jq. No runtime, package or script is added to your repository, so it
   works for any language or framework.
-- **One maintainer who merges.** Several maintainers work too, but the rules say "the maintainer".
+- **One maintainer who decides.** Several maintainers work too, but the rules say "the maintainer".
 
 ## How it is organised
 

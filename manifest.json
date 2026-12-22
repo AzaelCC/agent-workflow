@@ -15,7 +15,7 @@
     "{{PROJECT}}": "The project's name, as people write it.",
     "{{OWNER}}": "The GitHub owner of the repository.",
     "{{REPO}}": "The repository's name.",
-    "{{MAINTAINER}}": "The GitHub login of the maintainer, who answers decisions and merges.",
+    "{{MAINTAINER}}": "The GitHub login of the maintainer, who answers decisions and merges what needs their judgement.",
     "{{CHECK_COMMAND}}": "The one command CI runs on every PR to check a change (for example `npm test`, `make check`, `cargo test`).",
     "{{HOTSPOTS}}": "The files most tasks touch, as inline code, comma-separated (for example `package.json`, `docs/ARCHITECTURE.md`). The same names go in hotspots in .github/agent-workflow.json.",
     "{{SENSITIVE_PATHS}}": "Besides .github/, the paths whose change runs code with the repository's secrets when pushed to a branch: package manifests, build files, scripts. As inline code, comma-separated.",
@@ -97,7 +97,7 @@
       "path": ".claude/settings.json",
       "class": "adapted",
       "module": "claude",
-      "note": "Merge the deny rules into an existing file; never drop the project's own settings."
+      "note": "Merge the deny rules into an existing file; never drop the project's own settings. The gh pr merge rules depend on agent_merges (PORTING.md, Agent merges)."
     },
     {
       "path": ".agent-workflow/skills/dispatch/SKILL.md",

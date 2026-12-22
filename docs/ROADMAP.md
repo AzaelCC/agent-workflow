@@ -41,12 +41,15 @@ to a newer version is routine.
 ## Phase 2: Supervised autonomy
 
 **Goal.** One maintainer can name a batch of issues and get back reviewed PRs, doing less than when
-starting each agent by hand. The maintainer sets direction, answers questions and merges.
+starting each agent by hand. The maintainer sets direction, answers questions and merges only what
+needs their judgement.
 
 **Exit criteria.**
 
 - In a port with one shared `gh` login, a dispatched batch reaches green, reviewed PRs. The maintainer
-  only names it, answers questions and merges.
+  only names it, answers questions and merges what needs them.
+- In a port that allows it, a worker has merged its own PR, the coordinator has merged one, and one was
+  left to the maintainer, each for the reason `docs/REVIEW.md` §6 gives.
 - In that batch, an issue that was blocked starts from fresh `main` after its blocker is merged.
 - Claude Code, Codex and OpenCode have each worked on a dispatched task.
 
@@ -54,12 +57,12 @@ starting each agent by hand. The maintainer sets direction, answers questions an
 
 | Feature | PRD | Design | Issue |
 |---|---|---|---|
-| Dispatch a batch of issues | n/a | n/a ([ADR 0007](adr/0007-dispatch-with-the-sessions-own-access.md)) | [#44](https://github.com/AzaelCC/agent-workflow/issues/44) |
+| Dispatch a batch of issues | n/a | n/a ([ADR 0007](adr/0007-dispatch-with-the-sessions-own-access.md), [ADR 0008](adr/0008-agents-merge-what-does-not-need-the-maintainer.md)) | [#44](https://github.com/AzaelCC/agent-workflow/issues/44) |
 
 ## Later
 
 Nothing here is planned.
 
-Let experience in ports decide what to add. Letting agents merge low-risk work, or run without the
-maintainer present, are the candidates if waiting for merges proves to be the bottleneck. Both need
-GitHub to tell agents from the maintainer, so separate accounts come first.
+Let experience in ports decide what to add. Running without the maintainer present is a candidate. So
+are separate accounts for agents, which would let GitHub enforce who merges, if the written rule in
+[ADR 0008](adr/0008-agents-merge-what-does-not-need-the-maintainer.md) proves too weak.

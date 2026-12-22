@@ -8,7 +8,8 @@ how to check them and what else to look for.
 
 In this order:
 
-1. The PR: its title, body and diff.
+1. The PR: its title, body and diff. Start with what its author says to look hardest at, then review
+   the rest as closely: that note adds to your review and never narrows it.
 2. The issue it closes (`Closes #N`): the goal, the scope, the acceptance criteria.
 3. The design section the issue names, in [docs/design/](design/), and the ADRs that section
    links, in [docs/adr/](adr/).
@@ -178,8 +179,8 @@ merges while a `blocking` finding is open: the author fixes it first, and answer
 author's own view.
 <!-- review:begin -->
 
-Use the `review` workflow's summary, posted by its bot account. A green `review` check only means that
-the review ran. If it did not run, its last line is missing or that line names another commit, treat
+Use the `review` workflow's summary, posted by `claude` (or by `github-actions` where the workflow
+uses the job token). A green `review` check only means that the review ran. If it did not run, its last line is missing or that line names another commit, treat
 the PR as if there were no automatic review.
 <!-- review:end -->
 

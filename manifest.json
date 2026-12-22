@@ -167,9 +167,9 @@
     },
     {
       "path": ".github/workflows/claude-review.yml",
-      "class": "kit",
+      "class": "adapted",
       "module": "review",
-      "note": "The review does not run on the PR that adds or changes this file; the first PR after the port merges is the first one reviewed."
+      "note": "An update keeps the project's review model, and its job token only if the maintainer cannot install the Claude App. The review does not run on the PR that adds or changes this file; the first PR after the port merges is the first one reviewed."
     },
     {
       "path": ".agent-workflow/shortcuts/claude/dispatch/SKILL.md",

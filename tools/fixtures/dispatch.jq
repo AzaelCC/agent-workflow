@@ -73,7 +73,8 @@ initial | .slots=4 | wake
    | .merged=[1] | .main="B" | .now=3 | wake
    | wake | check("unresolved blocker"; .claims==[1] and .jobs==[] and .reserved==0)
    | .tracker[1].blocked=false | tojson | fromjson | wake
-   | wake | check("delayed closure launches once"; .claims==[1,2] and .calls==["launch","launch"])
+   | .slots=2 | .tasks=3 | .budget=6 | wake
+   | check("delayed closure launches once"; .claims==[1,2] and .calls==["launch","launch"])
    | check("restart accounting"; .spent==2 and .reserved==2 and .deadline==8)
    | check("fresh main"; .attempts[1]=={id:2,harness:"opencode",base:"B"})
    | .jobs=[] | .prs+=[2] | .spent=4 | .reserved=0 | .now=5 | wake

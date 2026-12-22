@@ -1,6 +1,6 @@
 # Reviewing a pull request
 
-How the Claude PR review (`.github/workflows/claude-review.yml`) reviews a PR, and how anyone can
+How the configured reviewer checks a PR, and how anyone can
 review one by hand. The rules a change must follow are in [AGENTS.md](../AGENTS.md); this file says
 how to check them and what else to look for.
 
@@ -16,8 +16,8 @@ In this order:
    it that does something similar. Most duplication and inconsistency is only visible from there.
 5. Earlier reviews on this PR and the replies to them (see [§5](#5-re-reviews)).
 
-A PR with no issue (a process or docs change the maintainer asked for directly) is judged against
-its own description.
+Check even a direct maintainer request against the design, ADRs and security requirements.
+If there is no issue, use the stated goal and call out missing context or contradictions.
 
 ## 2. What to look for
 
@@ -45,7 +45,8 @@ In order of importance.
 
 ### The issue and the design
 
-- Every acceptance criterion is met, and the verify command would pass.
+- Every acceptance criterion is met, and the PR shows the result that proves it. Check what the
+  command actually proves instead of taking the author's word. Missing proof is `blocking`.
 - Nothing outside the issue's scope.
 - The change does what the design says, the way the design says. A departure the design did not
   cover needs a Proposed ADR in the PR; one that contradicts the design or an ADR is `blocking`.
@@ -113,8 +114,8 @@ a finding.
   wrong, why it matters here, and what to do instead, and cites the rule, design section or ADR
   it rests on when there is one.
 - `nit`s go in the summary only, as a short list, never inline.
-- Then one short summary comment: the overall verdict, the count of findings by label, and the
-  nits. If there is nothing to flag, say so in one sentence.
+- Then one short summary comment: the overall verdict, the risk of merging it (low, medium or high,
+  and why), the count of findings by label, and the nits. If there is nothing to flag, say so in one sentence.
 - Prefer few findings you are sure of over many you are not. Do not comment on formatting.
 
 ## 5. Re-reviews

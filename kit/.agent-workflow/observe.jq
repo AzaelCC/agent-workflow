@@ -8,16 +8,31 @@ def bound:
     and all(["repository","pr_number","head_sha","base_sha","brief_revision","evidence_refs"][];
             . as $key | $v[$key] == $c[$key]);
 
+# Select one protected source. An invalid or mixed source has no fallback.
+def review_verdict:
+  if has("reviewer") or has("reviews") or has("review_session") then
+    .reviews[0] as $review
+    | if (has("reviewer_app") or has("checks") | not)
+        and (.reviews | type == "array" and length == 1)
+        and all(.reviewer,.review_session,.integration; present)
+        and ([.author,.orchestrator,.reviewer,.integration] | unique | length == 4)
+        and $review.principal == .reviewer and $review.session == .review_session
+        and $review.status == "completed" and $review.conclusion == "success"
+      then $review.verdict else null end
+  else
+    .checks[0] as $check
+    | if (.reviewer_app | type == "number" and . > 0 and floor == .)
+        and (.checks | type == "array" and length == 1)
+        and $check.app.id == .reviewer_app and $check.name == "Independent review"
+        and $check.status == "completed" and $check.conclusion == "success"
+        and $check.head_sha == .current.head_sha
+      then ($check.output.text | fromjson) else null end
+  end;
+
 def authenticated:
-  .checks[0] as $check
-  | all(.requester,.author,.orchestrator,.grant.run_id,.grant.revision; present)
+  all(.requester,.author,.orchestrator,.grant.run_id,.grant.revision; present)
     and .author != .orchestrator
     and .requester == (if .actor == "author" then .author else .orchestrator end)
-    and (.reviewer_app | type == "number" and . > 0 and floor == .)
-    and (.checks | type == "array" and length == 1)
-    and $check.app.id == .reviewer_app and $check.name == "Independent review"
-    and $check.status == "completed" and $check.conclusion == "success"
-    and $check.head_sha == .current.head_sha
     and .tested_head == .current.head_sha and .tested_base == .current.base_sha
     and .up_to_date == true;
 
@@ -64,7 +79,7 @@ def observe($input_record):
       elif $pr.head.repo.full_name != $pr.base.repo.full_name then "maintainer"
       else .fresh
         | .now = $input_record.now
-        | .verdict = (.checks[0].output.text | fromjson)
+        | .verdict = review_verdict
         | decide
       end
     ) catch "deny") as $result

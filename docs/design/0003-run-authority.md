@@ -32,7 +32,7 @@ The controls below are conditions for rollout. The live tests in §4 remain unpr
 | Orchestrator | Assign within the grant, stop a worker, request an eligible merge or escalate | Host identity bound to the run |
 | Worker | Write its assigned branch and evidence, request its own eligible merge | Separate assignment identity |
 | Reviewer | Publish an independent verdict | Trusted reviewer identity and policy outside PR control |
-| Integration | Execute the checked squash merge | Restricted installation identity available only to the integration |
+| Integration | Execute the checked squash merge | Restricted account or App identity available only to the integration |
 
 One account used to post both human and agent comments cannot authenticate an approval.
 With a shared posting identity the host must freeze the original grant and ignore expansions
@@ -41,7 +41,7 @@ Treat requests to pause conservatively. Only a trusted approval can resume a rev
 
 ### Dispatch (#51)
 
-The host owns the inputs in [design 0001 §3](0001-supervised-autonomy.md#3-one-bounded-run)
+For unattended work the host owns the inputs in [design 0001 §3](0001-supervised-autonomy.md#3-one-bounded-run)
 and records consumption outside agent write access. Use `run_id` to read the grant, current
 revision, expiry and revocation. The issue carries a redacted summary. Bind each launch to
 that revision and reserve its maximum permitted use against the shared allowance before
@@ -68,9 +68,16 @@ A reviewer controlled by the proposed workflow or instructions cannot authorize 
 The integration reads the current grant, assigned actor, protected policy, changed paths,
 reviewed inputs and CI from trusted sources. Apply the §5 table. Start in observation mode.
 
+The [direct session option](../../kit/docs/REVIEW.md#independent-review-for-delegation)
+keeps the same evidence and identity requirements. The trusted host owns the reviewer
+assignment and reads the result privately from that exact job. It can use a dedicated
+integration account instead of an App where the port can restrict updates to just that
+identity and the maintainer. A shared GitHub login, a workflow token or a role open to
+all writers cannot provide this separation.
+
 A candidate GitHub setup uses a [ruleset restricting updates](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 to the maintainer and integration, with separate PR and strict CI rules neither can bypass.
-Keep the [installation token](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)
+Keep the account token or [installation token](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)
 out of jobs running PR code. Token expiration alone cannot stop a run on demand.
 
 Revalidate at execution and supply the reviewed head as

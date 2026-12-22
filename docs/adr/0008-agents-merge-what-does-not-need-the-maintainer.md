@@ -28,7 +28,8 @@ There is no gate, host or separate account.
   its green CI, and a merge by an agent looks like the maintainer's. A comment on each PR records who
   merged and why.
 - A wrong low rating reaches `main` unseen. What limits the damage is that low and medium risk can be
-  undone by a revert, that anything uncertain counts as high, and that a red `main` stops agent merges.
+  undone by a revert, that anything uncertain counts as high, and that a red `main` stops agent
+  merges, except a clean revert.
 - With Claude Code, a port that turns this on gives up its deny rule on `gh pr merge`.
 - Without an automatic review, only a coordinator can merge, after reviewing the PR itself.
 

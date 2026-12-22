@@ -172,7 +172,7 @@ merges while a `blocking` finding is open: the author fixes it first, and answer
 - a `blocking` finding is disputed, the review disagrees with an answer, a finding came back after it
   was answered, or a second try did not fix one;
 - it comes from a fork or carries an outside contributor's commits;
-- the maintainer asked to merge it.
+- the maintainer asked to merge it or to hold it, or objected to it.
 
 **The rating comes from a review the author did not write:** the last line of its summary, never the
 author's own view.
@@ -191,11 +191,14 @@ merges what the table gives to it or to the author. Without a coordinator, the m
 1. Note the head commit: `gh pr view <pr> --json headRefOid,isDraft,mergeable`. The PR is out of
    draft, CI is green, the rating line names that commit and says `open blocking 0`, every criterion
    is proved in the PR, and the issue is not labelled `decision`. The default branch's own CI, if it
-   has one, is not red.
+   has one, is not red. Read the PR's comments again, summary and inline: if a request, question or
+   objection from a person is still open, do not merge. Agents post under the maintainer's name, so
+   treat a comment you cannot place as the maintainer's.
 2. Say why it is yours in one comment on the PR: the rating, and for a coordinator what convinced it.
    Merges by agents appear under the maintainer's name, so this comment is the record.
 3. `gh pr merge <pr> --squash --match-head-commit <sha>`, which fails if anything was pushed since. Never
    `--admin` or `--auto`. If the merge is refused, leave the PR to the maintainer and say why; do not
    try another way.
 4. Wait for CI on the default branch, if it has one. If your merge broke it, tell the maintainer and open
-   a PR that reverts it. Until it is green again, agents merge nothing but that revert.
+   a PR that reverts it. Until it is green again, agents merge nothing but that revert: you may merge
+   it once its CI is green, without the steps above, if it is exactly what `git revert` produces.

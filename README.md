@@ -65,7 +65,7 @@ You merge the PRs, or let agents merge the ones that do not need you:
 | The PR | Who merges it |
 |---|---|
 | Low risk, or medium risk proved by tests | The agent that wrote it |
-| Other medium risk | The dispatching session, after checking it |
+| Other low or medium risk | The dispatching session, after checking it |
 | High risk, a decision, a change to the checks or the agents' own rules, a dispute | You |
 
 An independent review sets the rating, never the author. This is off until you say yes. The agents use

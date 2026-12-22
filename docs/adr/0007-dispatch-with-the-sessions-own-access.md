@@ -4,7 +4,9 @@
 - **Date:** 2026-12-22
 
 Supersedes [ADR 0004](0004-coordinate-bounded-runs.md) and
-[ADR 0005](0005-delegate-merges-by-risk-and-evidence.md).
+[ADR 0005](0005-delegate-merges-by-risk-and-evidence.md), and parts of
+[ADR 0003](0003-share-skills-across-harnesses.md) and
+[ADR 0006](0006-record-execution-on-github.md).
 
 ## Context
 
@@ -21,6 +23,12 @@ We ship dispatch as one core skill. The maintainer names a batch in a live sessi
 each issue to a reviewed pull request with the access that session already has, exactly like an
 agent started by hand. Only the maintainer merges. There are no modes, grants, claim protocol or
 merge tiers.
+
+- **From ADR 0003** we keep one shared set of instructions per role, for any harness. The adapter
+  files go: the dispatch skill holds one launch command per harness. So does the duty to decline work
+  when a harness cannot enforce a permission.
+- **From ADR 0006** we keep work, evidence, decisions and outcomes on GitHub. The per-attempt record
+  (role, tokens, time, cost) goes: a PR names the agent and model and links earlier attempts.
 
 ## Consequences
 

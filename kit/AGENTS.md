@@ -69,7 +69,8 @@ The project board moves itself too: do not move its cards. <!-- board -->
 4. When you are stuck, or the task turns out to be wrong, leave the PR as a draft, explain on the
    issue and add the `decision` label, so the task can be re-sliced. Do not work around it.
 5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`) and wait
-   for CI to pass. The maintainer merges it.
+   for CI to pass. The maintainer merges it, or sends feedback: treat it by severity
+   ([REVIEW.md](docs/REVIEW.md#3-severity)).
 <!-- review:begin -->
 6. **Wait for the review and act on it** before you finish:
    - Wait for the `review` job. Right after a push the new commit has no review yet,

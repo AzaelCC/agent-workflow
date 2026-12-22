@@ -70,4 +70,10 @@ for selection in core 'core claude' 'core review' 'core claude review'; do
   fi
   if ../tools/check-kit.sh --target "$port" 2>/dev/null; then echo "accepted incomplete port" >&2; exit 1; fi
 done
+# A port of a version this clone has no tag for is reported as that, not as a broken port.
+sed 's/"unreleased"/"0.0.0"/' "$ports/core/.github/agent-workflow.json" > "$ports/config"
+mv "$ports/config" "$ports/core/.github/agent-workflow.json"
+if out=$(../tools/check-kit.sh --target "$ports/core" 2>&1); then echo "accepted unknown version" >&2; exit 1; fi
+grep -q 'cannot check a port of v0.0.0' <<< "$out"
+if grep -q missing <<< "$out"; then exit 1; fi
 echo "ok: installed ports"

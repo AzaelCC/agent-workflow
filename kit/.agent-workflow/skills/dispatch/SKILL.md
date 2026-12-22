@@ -16,9 +16,11 @@ batch and merges. Nothing has to be set up or enabled first.
 
 1. Read each issue the maintainer named. For a feature, take its open sub-issues.
 2. Leave out, and say why, any issue that is closed, is not `agent-ready`, is labelled `decision`,
-   is blocked by an issue outside the batch, or already has a branch
-   (`git ls-remote --heads origin "<issue>-*"`) or an open PR.
-3. Show the list in one short message: what starts now, what waits for what. If the maintainer
+   or is blocked by an issue outside the batch.
+3. An issue that already has a branch (`git ls-remote --heads origin "<issue>-*"`) or an open PR may
+   be left from an interrupted batch. Show what exists and ask whether to continue it. On a yes, once
+   the maintainer confirms no one else is on it, its worker continues on that branch and PR.
+4. Show the list in one short message: what starts now, what waits for what. If the maintainer
    named the issues, start. If you worked the list out, from a feature for example, wait for a yes.
 
 Run two workers at once unless told otherwise, on this session's model and account. Tasks that
@@ -26,13 +28,14 @@ restructure the same hotspot file run one after the other.
 
 ## 2. Start the workers
 
-Just before each start, check again that the issue is open, unblocked and free. Then create
-its worktree and branch (AGENTS.md, Git) and start a fresh worker there with this prompt:
+Just before each start, check again that the issue is open, unblocked and free, or
+yours to continue. Then create its worktree and branch, or a worktree on the existing branch
+(AGENTS.md, Git), and start a fresh worker there with this prompt:
 
 > Work on issue #N in <worktree>, on branch <branch>. Follow AGENTS.md to the end: draft PR, build,
-> verify, mark it ready, act on the review. Nobody is in your session: ask on the issue as AGENTS.md
-> says, and stop. Do not merge. Finish by reporting the PR, how each criterion was proved, and
-> anything the maintainer should know.
+> verify, mark it ready, act on the review if there is an automatic one. Nobody is in your session:
+> ask on the issue as AGENTS.md says, and stop. Do not merge. Finish by reporting the PR, how each
+> criterion was proved, and anything the maintainer should know.
 
 Use this session's own subagents when it has them. If it has none, or the maintainer asks for another
 agent, run its CLI from the worktree as a background job of this session:

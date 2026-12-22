@@ -140,8 +140,7 @@ cat <<'STEPS'
 
 Not done by this script (GitHub offers no API for some of it); do these by hand:
   1. Only with the review module: the CLAUDE_CODE_OAUTH_TOKEN secret, for the review: run `claude setup-token`, then
-     `gh secret set CLAUDE_CODE_OAUTH_TOKEN`. Install the Claude GitHub app on the repository
-     (https://github.com/apps/claude).
+     `gh secret set CLAUDE_CODE_OAUTH_TOKEN`. GitHub supplies the job token automatically.
   2. The project board, only with the board module: see setup/BOARD.md in the agent-workflow kit.
   3. Milestones, one per phase of docs/ROADMAP.md, titled exactly as the phase's heading
      (Maintenance, for work outside the phases, was created above):

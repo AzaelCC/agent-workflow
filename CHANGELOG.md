@@ -7,6 +7,10 @@ maintainer.
 
 ## Unreleased
 
+- **Comment with the GitHub job token** (#90). With `review`, keep `CLAUDE_CODE_OAUTH_TOKEN`.
+  No Claude App installation is needed. Check any filters for the new `github-actions[bot]`
+  author and verify comments after the workflow update merges. Leave other App uses intact.
+
 - **Dispatch in a supervised session** (#90). Offer `dispatch` with one or more
   harnesses, even without GitHub Apps. Keep existing enablement and merge settings.
   Follow [Before enabling dispatch](PORTING.md#before-enabling-dispatch) to opt in.

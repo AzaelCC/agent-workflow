@@ -9,6 +9,7 @@
     ]
   },
   "maintainer": "AzaelCC",
+  "agent_merges": true,
   "hotspots": [
     "CHANGELOG.md",
     "PORTING.md",

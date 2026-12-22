@@ -199,6 +199,8 @@ merges what the table gives to it or to the author. Without a coordinator, the m
 3. `gh pr merge <pr> --squash --match-head-commit <sha>`, which fails if anything was pushed since. Never
    `--admin` or `--auto`. If the merge is refused, leave the PR to the maintainer and say why; do not
    try another way.
-4. Wait for CI on the default branch, if it has one. If your merge broke it, tell the maintainer and open
-   a PR that reverts it. Until it is green again, agents merge nothing but that revert: you may merge
-   it once its CI is green, without the steps above, if it is exactly what `git revert` produces.
+4. Wait for CI on the default branch, if it has one. If your merge broke it, tell the maintainer, reopen
+   the issue so nothing starts on top of it, and open a PR that reverts the merge. Until the branch is
+   green again, agents merge nothing but that revert. You may merge it yourself, whatever the table
+   says, if it is exactly what `git revert` of your merge produces: it needs no rating, and the red
+   branch does not stop it. The rest of steps 1 to 3 still applies.

@@ -189,8 +189,9 @@ merges what the table gives to it or to the author. Without a coordinator, the m
 **To merge**, when the table names you:
 
 1. Note the head commit: `gh pr view <pr> --json headRefOid,isDraft,mergeable`. The PR is out of
-   draft, CI is green, the rating line names that commit and says `open blocking 0`, every criterion is proved in the PR, and the
-   issue is not labelled `decision`. The default branch's own CI, if it has one, is not red.
+   draft, CI is green, the rating line names that commit and says `open blocking 0`, every criterion
+   is proved in the PR, and the issue is not labelled `decision`. The default branch's own CI, if it
+   has one, is not red.
 2. Say why it is yours in one comment on the PR: the rating, and for a coordinator what convinced it.
    Merges by agents appear under the maintainer's name, so this comment is the record.
 3. `gh pr merge <pr> --squash --match-head-commit <sha>`, which fails if anything was pushed since. Never

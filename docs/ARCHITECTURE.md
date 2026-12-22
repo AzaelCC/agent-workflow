@@ -19,8 +19,8 @@ describes.
 - **GitHub**: issues, sub-issues, blocked-by links, milestones, Projects, rulesets.
 - **The GitHub CLI**, whose built-in jq formats the planning reports in a port.
 - **Claude Code, Codex or OpenCode** for planning and optional dispatch. Follow the skill links in AGENTS.md.
-  Claude Code also provides slash shortcuts. The optional review uses the Claude GitHub
-  app, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
+  Claude Code also provides slash shortcuts. The optional review uses the GitHub job
+  token, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - **bash and jq**, only for the scripts in `setup/` and `tools/`, which run from a clone of the
   kit and are never installed.
 
@@ -41,7 +41,7 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
   driven by the changelog and `git diff` between two release tags.
 - **The planning reports**: `tracker.graphql` reads the tracker in one request; `plan.jq` and
   `progress.jq` format it. They run through `gh api graphql --jq`, so a port needs nothing else.
-- **The optional dispatcher** is a skill for one bounded run on the port's host loop.
+- **The optional dispatcher** is a skill for one approved run in a live session or on a trusted host.
   The kit ships no runtime. Dispatch and delegated merges are separate opt-ins, both off
   by default.
 - **The GitHub setup** (`setup/`): labels, merge settings and the ruleset (`github.sh`), and the
@@ -53,22 +53,26 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 
 ## Supervised autonomy
 
-With dispatch enabled, the host protects the maintainer's grant, enforces shared subscription
-and API limits, isolates jobs and can stop them independently. Without those controls, keep
-work supervised. One orchestrator assigns fresh Claude Code, Codex or OpenCode workers.
+The port records enabled modes in AGENTS.md. A supervised run uses the current session
+and fresh isolated workers the maintainer can stop. Where agents lack confined access
+the maintainer handles GitHub writes. Unattended execution additionally needs a host
+that protects the grant, wakes the orchestrator, enforces shared allowances and can
+stop jobs independently. One orchestrator assigns Claude Code, Codex or OpenCode workers.
 Manual and dispatched starts compete to create the same `<issue>-work` branch from fresh
 `main`. A dependent waits for both the merge and a cleared blocker. If the issue stays open
 through the next wake, ask the maintainer to reconcile it.
 
 Merges stay manual unless the port proves its [protections and actor permissions](../PORTING.md#before-enabling-delegated-merges)
-and authorizes the assignment. Ports without enforceable rules can dispatch only if the host
-confines workers to their assigned branches and enforces run limits. For low or medium
+and authorizes the assignment. Either mode can report the tier. For low or medium
 risk, strong proof lets the author request a squash. With partial or weak proof the
 orchestrator records why it suffices or escalates. High risk, protected changes and
 disputes go to the maintainer.
 
 The host uses `observe.jq` to check fresh evidence, independent review and CI against the
-current head and protected branch tip. An observation grants no authority. Only the trusted
+current head and protected branch tip. It accepts a verdict from a private authenticated
+review session or a dedicated App check. Both use the same policy. The integration
+can use an isolated account or an App where GitHub enforces the required separation.
+The ordinary review workflow posts comments only. An observation grants no authority. Only the trusted
 integration can submit a delegated squash. It rechecks authority under the same lock used
 for stops and sends once for the reviewed head. A stop prevents new submissions. Reconcile
 any request already sent before trying again.

@@ -13,8 +13,8 @@ as diffs: a roadmap, PRDs, numbered design docs, ADRs, an architecture page. Liv
 being done, by whom, what is blocked) lives on GitHub: milestones, feature issues with task
 sub-issues, native blocked-by links, and, if you want one, a board that moves itself. Agents start every task cold,
 so every task is a self-contained brief that names the design section it implements, its scope,
-its acceptance criteria and the command that proves it. Nothing is merged without CI and an
-automated review that knows the project's rules.
+its acceptance criteria and the command that proves it. Every merge needs CI and a review that
+follows the project's rules.
 
 ## What you get
 
@@ -22,9 +22,10 @@ automated review that knows the project's rules.
 |---|---|
 | `AGENTS.md` | The contract every agent reads first: picking up work, tracking, git, done, rules |
 | `docs/WORKFLOW.md` | The full process: plan → shape → design → slice → build → review → wrap up |
-| `docs/REVIEW.md` + `claude-review.yml` | A configured review on every ready PR, findings labelled `blocking` / `should-fix` / `nit`, re-reviewed on every push |
+| `docs/REVIEW.md` | Review by hand or choose `review` for Claude comments on ready PRs and subsequent pushes |
 | `/planner` skill | A planner: what agents can start now, dependency waves, the critical path, tracker triage, task sizing, slicing designs into briefs |
 | `/progress` skill | Where the project stands, in one screen |
+| `dispatch` (optional) | Coordinate workers in the current session and recommend who should act on each PR |
 | Issue forms, PR template | Task briefs in a fixed shape the scripts can check |
 | PRD, design and ADR templates | Numbered, status-lined documents tasks can cite by section |
 | `.claude/settings.json` | Denies Claude Code agents pushes to `main`, force pushes and merges |
@@ -47,12 +48,23 @@ To update later:
 > Update the agent workflow to the latest version. Follow PORTING.md in
 > https://github.com/AzaelCC/agent-workflow.
 
+### Dispatch a batch
+
+Ask the porting agent to install `dispatch` and [enable supervised runs](PORTING.md#before-enabling-dispatch).
+Then try “Dispatch #12 and #13 in this session with up to two workers. Use my current
+subscription only. Leave merges to me.” The session needs isolated workers you can stop.
+
+No scheduler or GitHub App installation is required. The [merge tiers](kit/docs/REVIEW.md#merge-tiers)
+show who can recommend a squash and when to escalate. [Unattended work](PORTING.md#run-limits)
+and [delegated merges](PORTING.md#before-enabling-delegated-merges) each require separate
+controls. Either can stay off.
+
 ### What it assumes
 
 - **GitHub**, with the `gh` CLI signed in, and you as an admin of the repository.
 - **Claude Code, Codex or OpenCode** for planning. Follow the skill links in AGENTS.md.
-  Claude Code also provides slash shortcuts. The optional review uses the Claude GitHub
-  app, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
+  Claude Code also provides slash shortcuts. The optional review uses the GitHub job
+  token, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - **Nothing about your stack.** The planning skills run one GraphQL query through `gh` and format
   it with `gh`'s built-in jq. No runtime, package or script is added to your repository, so it
   works for any language or framework.
@@ -70,7 +82,7 @@ tools/          check-kit.sh checks the kit, or a finished port (--target); test
 ```
 
 The kit marks what each target fills in: placeholders in double braces, `PORT:` notes for prose only the
-project can write, and `ui` and `board` markers around the optional modules.
+project can write, and markers around optional `ui`, `board`, `dispatch` and `review` text.
 
 ## Versions
 

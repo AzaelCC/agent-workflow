@@ -7,6 +7,17 @@ maintainer.
 
 ## Unreleased
 
+- **Comment with the GitHub job token** (#90). With `review`, keep `CLAUDE_CODE_OAUTH_TOKEN`.
+  No Claude App installation is needed. Check any filters for the new `github-actions[bot]`
+  author and verify comments after the workflow update merges. Leave other App uses intact.
+
+- **Dispatch in a supervised session** (#90). Offer `dispatch` with one or more
+  harnesses, even without GitHub Apps. Carry any approved modes into the new
+  **Enabled dispatch modes** line in AGENTS.md. Keep existing merge settings.
+  Follow [Before enabling dispatch](PORTING.md#before-enabling-dispatch) to opt in.
+  Existing review Apps keep working. Changing the trusted review source or merge
+  identity requires repeating the [delegation checks](PORTING.md#before-enabling-delegated-merges).
+
 ## 0.5.0 (2026-12-21)
 
 - **Check delegated merge protections** (#57). Keep merges manual unless the trusted

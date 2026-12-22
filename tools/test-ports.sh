@@ -7,7 +7,7 @@ check() { jq -r -f "$2" fixtures/tracker.json | diff -u "fixtures/$1.expected.md
 # Exercise the file map in disposable ports. Stand in for project-specific prose.
 ports=$(mktemp -d)
 trap 'rm -rf "$ports"' EXIT
-for selection in 'core codex' 'core claude review' 'core claude codex opencode dispatch'; do
+for selection in 'core codex' 'core codex dispatch' 'core claude review' 'core claude dispatch review' 'core claude codex opencode dispatch'; do
   port="$ports/$selection"
   shared="$port/.agent-workflow/skills"
   mkdir -p "$port/.github"
@@ -45,6 +45,9 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode d
   if [[ $selection == *dispatch* ]]; then
     test -f "$shared/dispatcher/SKILL.md"
     grep -qF '.agent-workflow/skills/dispatcher/SKILL.md' "$port/AGENTS.md"
+    grep -qF 'Enabled dispatch modes** — none' "$port/AGENTS.md"
+    grep -qF '### Merge tiers' "$port/docs/REVIEW.md"
+    grep -qF 'Direct session, no App' "$port/docs/REVIEW.md"
   elif [ -e "$shared/dispatcher" ] || grep -qF 'skills/dispatcher/' "$port/AGENTS.md"; then
     echo "FAIL: unexpected dispatcher in $selection" >&2
     exit 1
@@ -54,7 +57,16 @@ for selection in 'core codex' 'core claude review' 'core claude codex opencode d
   check progress "$shared/progress/progress.jq"
   if [[ $selection == *review* ]]; then
     grep -qF 'gh pr checks' "$port/AGENTS.md"
-  elif grep -E 'claude-review.yml|gh pr checks|Wait for (the review|re-review)' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then
+    workflow="$port/.github/workflows/claude-review.yml"
+    grep -qF 'github_token: ${{ github.token }}' "$workflow"
+    grep -qF 'claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}' "$workflow"
+    grep -qF 'pull-requests: write' "$workflow"
+    grep -qF 'contents: read' "$workflow"
+    grep -qF 'checks: read' "$workflow"
+    grep -qF 'Fail when this PR changes this workflow file' "$workflow"
+    if grep -Eq 'id-token:|contents: write|checks: write' "$workflow"; then exit 1; fi
+  elif [ -f "$port/.github/workflows/claude-review.yml" ] ||
+       grep -E 'claude-review.yml|gh pr checks|Wait for (the review|re-review)' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then
     exit 1
   fi
   if [[ $selection == *claude* ]]; then

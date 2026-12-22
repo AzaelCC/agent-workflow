@@ -34,6 +34,7 @@
     ["sibling directory",{"files":[".github/workflows-guide/readme.md"]},"author"],
     ["fork",{"fork":true},"maintainer"],
     ["dispute",{"disputed":true},"maintainer"],
+    ["disputed open finding",{"disputed":true,"verdict":{"open_blocking":1}},"maintainer"],
     ["no reason",{"actor":"orchestrator","grant":{"role":"orchestrator"},"decision":{"action":"merge"},"verdict":{"verification":"partial"}},"maintainer"],
     ["escalate",{"actor":"orchestrator","grant":{"role":"orchestrator"},"decision":{"action":"escalate"},"verdict":{"verification":"weak"}},"maintainer"],
     ["missing decision",{"actor":"orchestrator","grant":{"role":"orchestrator"},"verdict":{"verification":"weak"}},"maintainer"],

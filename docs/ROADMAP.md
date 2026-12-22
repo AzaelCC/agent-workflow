@@ -40,43 +40,26 @@ to a newer version is routine.
 
 ## Phase 2: Supervised autonomy
 
-**Goal.** One maintainer can approve a feature and leave agents to work through its dependencies.
-The maintainer sets direction, decides what is safe to delegate and reviews exceptions. Each time
-the same judgment comes up, look for a check that would let the next run proceed safely.
-
-The first capability pairs bounded dispatch with permission to merge well verified work. Either
-alone leaves a wait between a prerequisite and the task it unlocks. A port can try dispatch with
-maintainer-only merges first.
+**Goal.** One maintainer can name a batch of issues and get back reviewed PRs, doing less than when
+starting each agent by hand. The maintainer sets direction, answers questions and merges.
 
 **Exit criteria.**
 
-- In a port, one authorized run completes a prerequisite, merges it under the port's rules and
-  starts the newly unblocked task from fresh `main` without another instruction. It leaves a
-  high-risk change for the maintainer and reports what needs a decision.
-- Claude Code, Codex and OpenCode can each coordinate a run and work on a task, including across
-  harnesses. A run respects its scope and resource limits with subscription and API access.
-- A port can keep its current workflow. Agent merges stay disabled wherever GitHub cannot enforce
-  the safeguards. Tests show that missing or stale evidence cannot authorize a merge.
-- From issues and PRs alone, the maintainer can compare outcomes by model and harness, account
-  for failed attempts and explain what would make each weak or partial verification stronger.
+- In a port with one shared `gh` login, a dispatched batch reaches green, reviewed PRs. The maintainer
+  only names it, answers questions and merges.
+- In that batch, an issue that was blocked starts from fresh `main` after its blocker is merged.
+- Claude Code, Codex and OpenCode have each worked on a dispatched task.
 
 **Features.**
 
 | Feature | PRD | Design | Issue |
 |---|---|---|---|
-| Bounded dispatch and verification-based merging | n/a | [0001](design/0001-supervised-autonomy.md) | [#44](https://github.com/AzaelCC/agent-workflow/issues/44) |
-
-The [harness portability spike](https://github.com/AzaelCC/agent-workflow/issues/21) informs the
-adapters and migration. Early improvements also help manual ports. Record evidence and model use
-in PRs, let reviewers challenge direct requests, and include task maps and roadmap links in the
-work that establishes them where possible.
+| Dispatch a batch of issues | n/a | n/a ([ADR 0007](adr/0007-dispatch-with-the-sessions-own-access.md)) | [#44](https://github.com/AzaelCC/agent-workflow/issues/44) |
 
 ## Later
 
 Nothing here is planned.
 
-Let experience in ports decide what to add. Automate retrospectives and refine model selection
-when there are enough comparable runs. Add independent behavioral verification where reviews
-miss defects. Consider stacking if dependencies still dominate waiting time, continuous dispatch
-if bounded runs prove reliable, and a dedicated runtime only if skills and host loops repeatedly
-lose work or exceed their limits.
+Let experience in ports decide what to add. Letting agents merge low-risk work, or run without the
+maintainer present, are the candidates if waiting for merges proves to be the bottleneck. Both need
+GitHub to tell agents from the maintainer, so separate accounts come first.

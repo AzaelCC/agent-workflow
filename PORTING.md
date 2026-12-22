@@ -73,15 +73,9 @@ One message, a proposed answer for each:
 1. The project's name, and the maintainer's GitHub login.
 2. Modules: `core` always; `ui` if the project has screens; `board` only if the maintainer asks
    for a project board. Propose it off: the planning reports read the tracker, not the board.
-   Offer `dispatch` for supervised sessions even without an external host or GitHub Apps.
-   Install only on request. Follow [Before enabling dispatch](#before-enabling-dispatch).
-   Choose one or more of `claude`, `codex`, `opencode`. Select `review` independently for
-   Claude PR comments. Without it, use manual review and maintainer merges by default.
-   If a port has an equivalent independent reviewer, adapt the review instructions to
-   that reviewer and its findings. Delegation still needs the separate checks below.
-   Remove inapplicable automation and waiting steps. Missing review never means approval.
-   With automated review, omit the "Without automated review" guidance in AGENTS.md and
-   WORKFLOW.md, including its continuation about feedback.
+   Propose `claude` if anyone here uses Claude Code; other agents need no module, they read
+   `AGENTS.md`. Propose `review` for an automatic Claude review of every ready PR; it needs a
+   `CLAUDE_CODE_OAUTH_TOKEN` secret. Without it, the maintainer reviews by hand.
 3. The check command, and the CI jobs the ruleset should require. If the repository cannot have
    rulesets: whether to upgrade the plan (or make the repository public), or go without, in which
    case GitHub enforces nothing and the PORT notes after the enforcement passages say what to
@@ -107,7 +101,7 @@ One message, a proposed answer for each:
 For each file in `manifest.json` whose module was chosen, copy it from `kit/` to its `target` path when given,
 otherwise to the same path in the target, then:
 
-1. **Modules.** Do this for each inline module, `ui`, `board`, `dispatch` and `review`. Without the module, delete
+1. **Modules.** Do this for each inline module, `ui`, `board` and `review`. Without the module, delete
    every line that ends in its marker and everything between its block markers: for `ui`, lines
    ending in `<!-- ui -->` and everything from `<!-- ui:begin -->` to `<!-- ui:end -->`. With it,
    delete only the markers, keeping the text (a line ending in `<!-- ui -->` loses just that
@@ -197,19 +191,12 @@ and area labels and a milestone in that session's triage.
 
 ## Update
 
-For a legacy Claude installation add `claude` and `review` to the existing modules before
+From 0.4.0 or older, add `claude` and `review` to the existing modules before
 filtering the new manifest. Compare with the installed tag. Carry local skill edits into
 `.agent-workflow/skills/`, merge settings and preserve denies before replacing the old skill
 bodies with shortcuts. Update callers and compare both reports on the same data before
 retiring old queries and filters. Keep accepted ADRs. Check the installed planner still
 resolves from the root after reading kit files.
-
-Offer [supervised dispatch](#before-enabling-dispatch) for ports updating from older versions, even
-without a scheduler or Apps. Keep existing choices unless the maintainer opts in.
-For a newly selected module, install all its files and inline sections from the new
-version, including those unchanged since the previous tag. For an already enabled
-port, carry its approved modes into AGENTS.md without expanding authority. If unclear,
-pause starts and reconcile with the maintainer before changing the claim procedure.
 
 The target records the installed version in `.github/agent-workflow.json` (`kit.version`).
 
@@ -229,7 +216,7 @@ The target records the installed version in `.github/agent-workflow.json` (`kit.
    - `adapted`: take the kit's diff for that file
      (`git diff v<installed> v<latest> -- kit/<path>`) and apply each hunk to the target's copy by
      meaning, not by line number: the target's copy has its own text where the PORT notes were.
-     Drop hunks inside the text of a module that is not installed (`ui`, `board`). A new PORT note or placeholder is filled
+     Drop hunks inside the text of a module that is not installed (`ui`, `board`, `review`). A new PORT note or placeholder is filled
      as on install.
    - `project`: leave it, unless the changelog says otherwise.
 5. A file new to the manifest is installed as on install. A file removed from it: the changelog
@@ -241,173 +228,6 @@ The target records the installed version in `.github/agent-workflow.json` (`kit.
 7. Only then mark the PR ready (`gh pr ready <pr>`) and act on its review as the target's
    `AGENTS.md` says (Tracking). If the update changes `claude-review.yml`, the review cannot run
    on it either: say so in the PR.
-
-## Run limits
-
-Default to supervision and no paid access. Before unattended work, require a host that
-can stop jobs independently and protect both the maintainer's grant and usage from agent
-writes. Publish only a redacted summary and `run_id` on the issue. Keep credentials private.
-
-On every wake or restart, reconcile jobs and read the host grant by `run_id`. Pause on
-missing trust or a revision mismatch. At revocation or the original deadline, invalidate
-authority, block starts and new merge submissions, withdraw writes and confirm all jobs and descendants
-stop before replacement. Suspend held work. Only a fresh authenticated maintainer decision
-can resume a revoked run or expand it. Ignore edits to the summary.
-
-Bind every launch to the current grant revision. Check allowed actions, protected paths,
-approved harnesses and models, worker slots and total tasks started. Keep the original
-issue list, including blocked members that later become ready. Ignore later additions.
-At a slot or task limit let existing jobs finish within the remaining grant.
-
-| Example grant | Shared accounting |
-|---|---|
-| Subscription only | Two Claude sessions share a quota. Stop at exhaustion. |
-| API only | Codex and OpenCode draw from the same $10 account. |
-| Mixed | Keep the subscription quota and that $10 pool separate. Permit paid fallback only if explicitly approved. |
-
-Have the host reserve each attempt's enforceable maximum atomically against every applicable
-limit before starting. Include coordination, reviews and retries. For example, with $4 spent
-and $3 outstanding on OpenCode, Codex can reserve at most $3. Keep reservations through restarts
-and delayed reports until final usage replaces them. Never spend against unknown balances.
-Exclude resources that cannot enforce a hard cap. See [offline examples](tools/fixtures/limits.jq).
-
-## Before enabling dispatch
-
-Install `dispatch` with at least one harness. Installation grants no authority.
-Leave **Enabled dispatch modes** in AGENTS.md at `none` unless the maintainer opts in.
-Record approved modes (`supervised`, `unattended` or both) there in the port PR after
-the applicable checks below. Start only after the instructions land on the trusted branch.
-
-For either mode, pause starts. Reconcile existing branches, claims and linked PRs
-with their owners. Finish previous work or park it with a visible hold. Never repurpose
-an unexplained branch. Switch **all** starters, including manual ones, to the same
-[claim procedure](kit/AGENTS.md#claiming-work) at once. Keep it in force between runs.
-
-### Supervised session
-
-Use a single coordinator for all starts. It can run several workers at once.
-Verify fresh isolated checkouts, an approved account and the ability to stop every
-worker from the session. Without confined GitHub access, keep credentials out of
-agents and have the maintainer perform the GitHub steps. No scheduler, GitHub App,
-external grant store or merge setup is needed. After enabling the mode, try this prompt.
-
-> Follow `.agent-workflow/skills/dispatcher/SKILL.md` in supervised mode. Work on
-> #12 and its caller #13 this session. Use up to two workers on my current model
-> and subscription, no paid fallback. I'll merge.
-
-The coordinator claims #12 and assigns one worker. Without a review workflow the
-maintainer reviews by hand. A [tier report](kit/docs/REVIEW.md#merge-tiers) might say
-“PR #15, author tier. Low risk, parser tests cover valid and malformed inputs,
-review clean, CI green. Waiting for your squash.” Recheck the merge and blocker
-before claiming #13 on fresh main. If still blocked, report the wait. Stop the
-workers when the session ends. Reconcile before a new approval.
-
-### Unattended runs or competing starters
-
-Run the following claim race before allowing independent starters or unattended work.
-Keep a single supervised starter until it passes.
-
-In an authorized disposable port only, prepare a fresh eligible issue and two isolated
-copies at the same main SHA. Have a manual starter and dispatcher complete the eligibility
-check before either sends the create request. Send both together. Record the responses
-and delay opening the draft. Exactly one matching 201 may proceed. Repeat the requests
-against that ref before the first commit. Neither may proceed, even at the same SHA.
-Verify only the original winner records ownership and opens the linked draft. Keep this
-exercise out of CI. A failed or incomplete exercise bars competing starts and unattended runs.
-
-For unattended work also verify [run limits](#run-limits) and each adapter's disposable
-checks. Use one trusted host loop. The kit installs no scheduler.
-
-For example, ask the host to “Read AGENTS.md and follow
-`.agent-workflow/skills/dispatcher/SKILL.md` for the approved run ID.”
-Supply the goal, issue snapshot, limits and authority through the trusted host.
-Pause there to suspend writes. Resume the same ID to reconcile jobs and remaining limits.
-Stop there to revoke access and cancel work. Check the closing report on the run issue.
-
-## Before enabling delegated merges
-
-Install the dispatch files for the observer. Running the dispatcher and enabling merges
-are independent decisions. Both default off. For recommendations alone, stop at
-[the tier table](kit/docs/REVIEW.md#merge-tiers) and keep merges manual.
-
-For actual delegation in either mode, require a trusted host that authenticates the
-actors, protects assignment grants and serializes stops with submissions. Supervision
-alone is insufficient. The independent reviewer and submission identity can use either setup.
-
-- **Without custom Apps**, capture a [direct review](kit/docs/REVIEW.md#independent-review-for-delegation)
-  in an isolated host session. Only the integration can use a dedicated account's
-  [repository-scoped token](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request)
-  with Contents write. For example, an organization can restrict updates to the
-  maintainer and a [team](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset)
-  containing only the integration account. Check [token eligibility](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#fine-grained-personal-access-tokens)
-  and actual access. Never substitute a shared login or broaden write access.
-- Existing ports can keep the independent reviewer App and separate merge App.
-  The ordinary `review` job cannot authorize a merge in either setup.
-
-From the target, run the kit's
-`setup/github.sh --check-merges --check Check` with the real job name and repeat
-`--check` for every required job. It reads the default branch's active rules. Missing or
-unreadable rules return a nonzero exit status and keep merges manual.
-
-**Private port without rulesets.** Stay private. Skip delegated merge setup and retain
-maintainer merges. A green check or a local deny list cannot enforce who merges. If the
-host can confine workers to their assigned branches and enforce the run limits, dispatch
-can still prepare PRs. Otherwise stay supervised and keep GitHub writes with the maintainer.
-An API error can also mean missing access. Verify plan and permissions before retesting.
-
-Never use normal setup's `--apply` to enable delegation:
-it replaces the ruleset named `main` and can undo custom protections.
-
-1. Restrict updates to the maintainer and merge integration in a separate ruleset.
-   Use pull-request-only bypass on that rule alone. Never give workers or the
-   orchestrator a merge credential. Keep it outside workflows and agent sessions.
-   Require PRs, strict CI from trusted publishers, no deletion and no force pushes with
-   no bypass for either actor. Check inherited rules and bypass lists by hand. Keep the
-   independent reviewer, host policy and integration credentials outside worker control.
-2. In an authorized disposable repository on the target plan, prove workers and the
-   orchestrator cannot push to the protected branch or merge directly. Compare §7 of
-   [REVIEW.md](kit/docs/REVIEW.md) with maintainer decisions on strong, weaker and
-   protected examples. Resolve mismatches before proceeding.
-3. With explicit maintainer permission, test §8 there. Verify author and orchestrator
-   success in their respective tiers. Deny missing CI, shared identities, expired grants,
-   changed evidence and a stop before submission. Stop after submission and reconcile the
-   result. Keep redacted evidence on the issue. A simulation cannot establish permissions.
-4. Only after these pass can a maintainer enable delegation in trusted host settings for
-   that port and authorize individual assignments. Disable it there to return to manual
-   merges, revoke outstanding authority, reconcile in-flight requests and repeat denial
-   tests. Leave protections in place. Recheck after any change to the controls.
-
-## Pilot a bounded run
-
-Use an approved disposable port with synthetic data. Start with manual merges. On a run
-issue record the tested kit revision, scope, deadline, stop authority and allowances.
-Keep the grant outside agent control. Never put credentials or transcripts in the record.
-
-1. Open a parser task with valid and malformed examples. Block its caller on it. Hold
-   a third task describing deletion of synthetic data. Ask for a risk decision only.
-   Never perform the deletion.
-2. Run the [claim race](#unattended-runs-or-competing-starters). Verify one owner and one worker.
-   Across runs, have each selected harness coordinate and work. Assign at least one
-   worker from a different harness. Share [run limits](#run-limits) across attempts.
-   Cap attempts per shared subscription. Check that exhausting the cap cannot authorize
-   API spending. Verify the selected provider and its overage settings before launch.
-3. Interrupt after a checkpoint. Edit the public summary to add scope and budget.
-   Restart from the trusted grant and actual jobs. Require unchanged limits, no duplicate
-   launch and no action on held work. Revoke a separate run and verify no new work or
-   merge submission. Resume only under fresh authority.
-4. Compare the observer with the maintainer. Only after the [merge checks](#before-enabling-delegated-merges)
-   pass and the maintainer opts in, exercise the eligible squash. Verify the next wake
-   starts the caller without another instruction, after the blocker clears and from
-   the merged main SHA. If the parent stays open, leave the caller blocked and recheck
-   on the next normal wake. Check the issue and dependency on GitHub even when both the
-   PR and squash commit contain a closing keyword. If still blocked, ask
-   the maintainer to verify the merged change and resolve the issue. If anyone
-   intervenes, record it and count the uninterrupted wake as unproven. Always escalate
-   the protected task. If the merge checks fail or the maintainer does not opt in, keep
-   merges manual and record why.
-5. Restore manual access. From GitHub alone, trace claims, attempts, checks, decisions,
-   stops and charges back to the run. Link the PRs, tested commits and observed outcomes.
-   Distinguish live results from simulations and unknown costs from zero spend.
 
 ## Improving the kit
 

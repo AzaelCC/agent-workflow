@@ -1,6 +1,6 @@
 # Design 0002: Harness portability
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0007](../adr/0007-dispatch-with-the-sessions-own-access.md) (the shared skills stay)
 - **Feature issue:** [#44](https://github.com/AzaelCC/agent-workflow/issues/44), spike #21
 - **PRD:** n/a
 - **Decisions:** [ADR 0003](../adr/0003-share-skills-across-harnesses.md)

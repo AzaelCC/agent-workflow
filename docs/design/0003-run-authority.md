@@ -1,6 +1,6 @@
 # Design 0003: Authority during a bounded run
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0007](../adr/0007-dispatch-with-the-sessions-own-access.md)
 - **Feature issue:** [#44](https://github.com/AzaelCC/agent-workflow/issues/44), spike #45
 - **PRD:** n/a
 - **Decisions:** [Bounded runs](../adr/0004-coordinate-bounded-runs.md) and
@@ -68,7 +68,7 @@ A reviewer controlled by the proposed workflow or instructions cannot authorize 
 The integration reads the current grant, assigned actor, protected policy, changed paths,
 reviewed inputs and CI from trusted sources. Apply the §5 table. Start in observation mode.
 
-The [direct session option](../../kit/docs/REVIEW.md#independent-review-for-delegation)
+The [direct session option](https://github.com/AzaelCC/agent-workflow/blob/v0.6.0/kit/docs/REVIEW.md#independent-review-for-delegation)
 keeps the same evidence and identity requirements. The trusted host owns the reviewer
 assignment and reads the result privately from that exact job. It can use a dedicated
 integration account instead of an App where the port can restrict updates to just that

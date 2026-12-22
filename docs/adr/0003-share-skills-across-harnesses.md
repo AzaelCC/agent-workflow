@@ -1,6 +1,6 @@
 # ADR 0003: Share skills across harnesses
 
-- **Status:** Accepted
+- **Status:** Accepted, partly superseded by [0007](0007-dispatch-with-the-sessions-own-access.md)
 - **Date:** 2026-12-20
 
 ## Context

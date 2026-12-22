@@ -175,7 +175,7 @@ job `Check`, on `ubuntu-latest`) runs the first command on every PR and every pu
 
 | Command | What it does | Needs |
 |---|---|---|
-| `tools/test.sh && tools/check-kit.sh && tools/check-kit.sh --target .` | The report filters match their fixtures, the kit is consistent (manifest, markers, placeholders), and this repository's port is complete | bash, jq |
+| `tools/test.sh && tools/check-kit.sh && tools/check-kit.sh --target .` | The report filters match their fixtures, the kit is consistent (manifest, markers, placeholders), and this repository's port is complete | bash, jq, the release tags (`git fetch --tags`) |
 | `bash -n setup/github.sh tools/check-kit.sh tools/test.sh` | The scripts parse (CI runs it too) | bash |
 | `tools/test.sh --update` | Regenerates `tools/fixtures/*.expected.md` after an intended change to a filter; review the diff | bash, jq |
 | `setup/github.sh --check Check` | Dry run of the GitHub setup against this repository: says what it would change | bash, `gh` |

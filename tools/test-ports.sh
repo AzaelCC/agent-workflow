@@ -7,7 +7,7 @@ check() { jq -r -f "$2" fixtures/tracker.json | diff -u "fixtures/$1.expected.md
 # Exercise the file map in disposable ports. Stand in for project-specific prose.
 ports=$(mktemp -d)
 trap 'rm -rf "$ports"' EXIT
-for selection in 'core codex' 'core codex dispatch' 'core claude review' 'core claude dispatch review' 'core claude codex opencode dispatch'; do
+for selection in core 'core claude' 'core review' 'core claude review'; do
   port="$ports/$selection"
   shared="$port/.agent-workflow/skills"
   mkdir -p "$port/.github"
@@ -29,12 +29,10 @@ for selection in 'core codex' 'core codex dispatch' 'core claude review' 'core c
       continue
     fi
     review_filter='/<!-- review:begin -->/,/<!-- review:end -->/d'
-    if [[ $selection == *review* ]]; then review_filter='/<!-- review:(begin|end) -->/d; /Without automated review,|When work resumes, address feedback/d'; fi
-    dispatch_filter='/<!-- dispatch:begin -->/,/<!-- dispatch:end -->/d'
-    if [[ $selection == *dispatch* ]]; then dispatch_filter='/<!-- dispatch:(begin|end) -->/d'; fi
-    sed -E -e "$dispatch_filter" -e "$review_filter" -e 's/\{\{[A-Z_]+\}\}/example/g; s/PORT:/filled/g; s/<!-- (board|ui)/<!-- filled/g; s/# (board|ui)/# filled/g' "../kit/$src" > "$port/$dest"
+    if [[ $selection == *review* ]]; then review_filter='/<!-- review:(begin|end) -->/d'; fi
+    sed -E -e "$review_filter" -e 's/\{\{[A-Z_]+\}\}/example/g; s/PORT:/filled/g; s/<!-- (board|ui)/<!-- filled/g; s/# (board|ui)/# filled/g' "../kit/$src" > "$port/$dest"
   done
-  jq --arg s "$selection" '.kit.modules=($s|split(" "))' ../kit/.github/agent-workflow.json |
+  jq --arg s "$selection" '.kit.modules=($s|split(" ")) | .kit.version="unreleased"' ../kit/.github/agent-workflow.json |
     sed 's/{{[A-Z_]*}}/example/g' > "$port/.github/agent-workflow.json"
   if [ -f "$port/local" ]; then
     cat "$port/local" >> "$shared/planner/SKILL.md"
@@ -42,16 +40,6 @@ for selection in 'core codex' 'core codex dispatch' 'core claude review' 'core c
     grep -q 'local' "$port/.claude/settings.json"
   fi
   ../tools/check-kit.sh --target "$port"
-  if [[ $selection == *dispatch* ]]; then
-    test -f "$shared/dispatcher/SKILL.md"
-    grep -qF '.agent-workflow/skills/dispatcher/SKILL.md' "$port/AGENTS.md"
-    grep -qF 'Enabled dispatch modes** — none' "$port/AGENTS.md"
-    grep -qF '### Merge tiers' "$port/docs/REVIEW.md"
-    grep -qF 'Direct session, no App' "$port/docs/REVIEW.md"
-  elif [ -e "$shared/dispatcher" ] || grep -qF 'skills/dispatcher/' "$port/AGENTS.md"; then
-    echo "FAIL: unexpected dispatcher in $selection" >&2
-    exit 1
-  fi
   cmp ../kit/.agent-workflow/skills/planner/tracker.graphql "$shared/planner/tracker.graphql"
   check plan "$shared/planner/plan.jq"
   check progress "$shared/progress/progress.jq"
@@ -81,17 +69,11 @@ for selection in 'core codex' 'core codex dispatch' 'core claude review' 'core c
     mv "$shared/progress/SKILL.md" "$port/removed"
   fi
   if ../tools/check-kit.sh --target "$port" 2>/dev/null; then echo "accepted incomplete port" >&2; exit 1; fi
-  if [[ $selection == *dispatch* ]]; then
-    # Both sides of a rename must reach the installed observer.
-    (
-      cd "$port"
-      git init -q
-      git add AGENTS.md
-      git -c user.name=test -c user.email=test@example.org -c commit.gpgsign=false commit -qm base
-      git mv AGENTS.md guide.md
-      git diff --cached --no-renames --name-only -z HEAD | jq -Rs 'split("\u0000") | map(select(length > 0))' > files.json
-    )
-    jq -L "$port/.agent-workflow" --argjson files "$(cat "$port/files.json")" \
-      -r -f fixtures/merge.jq fixtures/merge-cases.json
-  fi
 done
+# A port of a version this clone has no tag for is reported as that, not as a broken port.
+sed 's/"unreleased"/"0.0.0"/' "$ports/core/.github/agent-workflow.json" > "$ports/config"
+mv "$ports/config" "$ports/core/.github/agent-workflow.json"
+if out=$(../tools/check-kit.sh --target "$ports/core" 2>&1); then echo "accepted unknown version" >&2; exit 1; fi
+grep -q 'cannot check a port of v0.0.0' <<< "$out"
+if grep -q missing <<< "$out"; then exit 1; fi
+echo "ok: installed ports"

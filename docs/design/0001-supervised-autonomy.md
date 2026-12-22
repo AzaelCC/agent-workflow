@@ -1,6 +1,6 @@
 # Design 0001: Supervised autonomy
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0007](../adr/0007-dispatch-with-the-sessions-own-access.md)
 - **Feature issue:** [#44](https://github.com/AzaelCC/agent-workflow/issues/44)
 - **Origin:** [Retrospective #42](https://github.com/AzaelCC/agent-workflow/issues/42)
 - **PRD:** n/a (workflow infrastructure)

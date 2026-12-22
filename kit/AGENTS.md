@@ -3,11 +3,14 @@
 Read this before changing anything. It applies to people and coding agents alike. The full process
 behind it is in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
-For planning, follow [planner](.agent-workflow/skills/planner/SKILL.md) or
-[progress](.agent-workflow/skills/progress/SKILL.md) from the repository root.
-Read your harness notes in `.agent-workflow/harnesses/`. Verify guards against pushes to main, force pushes and merging.
-For each missing guard require equivalent host restrictions on writes and credentials
-or decline the assignment.
+Three skills run the process, in any coding agent: read the file and follow it from the repository
+root.
+
+- [progress](.agent-workflow/skills/progress/SKILL.md): where the project stands.
+- [planner](.agent-workflow/skills/planner/SKILL.md): decide what comes next, write and slice the
+  work.
+- [dispatch](.agent-workflow/skills/dispatch/SKILL.md): run a batch of ready issues with several
+  workers at once.
 
 <!-- PORT: One short paragraph: what the project is, what it is built with, and the ADR that chose
 the stack if there is one. Add any naming rule agents keep getting wrong (two things with the same
@@ -30,26 +33,17 @@ PR that acts on it, as a Proposed ADR or an edit to the design. If your change c
 or an ADR, stop and raise it on the issue instead of working around it.
 
 ## Picking up work
-<!-- dispatch:begin -->
-
-**Enabled dispatch modes** — none.
-
-For an approved run follow the [dispatcher](.agent-workflow/skills/dispatcher/SKILL.md).
-Workers use only their assigned claim. A local-only worker returns commits and evidence
-to the maintainer for all GitHub writes. This handoff replaces the worker's push, draft
-and tracking steps below. The maintainer merges by default.
-With separate port and assignment permission on a trusted host, an author with strong
-proof may request a squash through [REVIEW §8](docs/REVIEW.md#8-request-a-delegated-squash).
-Never merge directly.
-<!-- dispatch:end -->
 
 - Take an open issue labelled `agent-ready` that no other issue blocks (GitHub shows "blocked by"
   on the issue). Its brief has the goal, the design section, the scope, acceptance criteria and the
   command that proves it is done.
 - A `spike` is different: it is time-boxed, and its output is a design section or an ADR, not
   production code.
-- One issue, one branch, one pull request. Default branch name: `<issue number>-<short-slug>`; how to
+- One issue, one branch, one pull request. Branch name: `<issue number>-<short-slug>`; how to
   branch is under [Git](#git).
+- Check that nobody has it: no open PR linked to the issue, and nothing printed by
+  `git ls-remote --heads origin "<issue>-*"`. If there is something, leave it alone unless you were
+  asked to continue it.
 - Stay inside the issue's scope. Anything else you notice goes into a new issue, not into the PR.
 
 ## Tracking
@@ -58,8 +52,7 @@ Status lives on GitHub and follows from what you do there. Do not edit labels ot
 `decision`, and do not write task lists or status into repo files.
 The project board moves itself too: do not move its cards. <!-- board -->
 
-1. With dispatch enabled, [claim first](#claiming-work), even for manual work. Otherwise
-   push your branch as soon as you start. **Open a draft PR** whose body contains
+1. As soon as you start, push your branch and **open a draft PR** whose body contains
    `Closes #<issue>`. That links the PR to the issue and shows the task is taken.
    On the board, the card moves to In Progress. <!-- board -->
 2. When you need a decision only the maintainer can make, ask in one place only:
@@ -67,18 +60,17 @@ The project board moves itself too: do not move its cards. <!-- board -->
    - if you run unattended, or the work cannot continue and nobody answers in the session, ask on
      the issue and add the `decision` label.
 
-   Stop if the work needs the answer. Summarize the question and who decided what in one
-   issue comment. Include the reason if known. Link it when explaining the change in the PR.
-   Identify agent-written entries. Omit transcripts and private details. Put durable changes
-   in the design or an ADR.
+   Stop if the work cannot continue without the answer. Once you have it, record it in one comment
+   on the issue: the question, the answer and the reason, without private details. Any design edit
+   or ADR the answer calls for goes in your PR, as usual.
 3. When you take a decision the design did not cover and that would be costly to reverse, add an
    ADR with status **Proposed** to your PR (template in `docs/adr/TEMPLATE.md`, plus a line in
    `docs/adr/README.md`).
 4. When you are stuck, or the task turns out to be wrong, leave the PR as a draft, explain on the
    issue and add the `decision` label, so the task can be re-sliced. Do not work around it.
-5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`). Wait for CI.
-   Without automated review, leave the green PR for the maintainer and finish the session.
-   When work resumes, address feedback per [REVIEW.md](docs/REVIEW.md#3-severity).
+5. When you are done, **mark the PR ready for review** (`gh pr ready <pr>`) and wait
+   for CI to pass. The maintainer merges it, or sends feedback: treat it by severity
+   ([REVIEW.md](docs/REVIEW.md#3-severity)).
 <!-- review:begin -->
 6. **Wait for the review and act on it** before you finish:
    - Wait for the `review` job. Right after a push the new commit has no review yet,
@@ -128,41 +120,7 @@ cannot have rulesets (PORTING.md §2), replace it with: "GitHub enforces nothing
 repository: its plan has no rulesets. The rest of this section and the **Never** list below are
 rules you keep yourself. Always push with the branch named." Then delete this note. -->
 
-### Claiming work
-
-Dispatch is off by default. With any mode enabled, **every starter**, manual or automated,
-uses this procedure instead of the slug and first push, even between runs. Coordinate all
-starts through one session unless the port has verified competing starters. The orchestrator
-claims before launch. For local-only work the maintainer performs the GitHub steps.
-
-1. Read the individual issue and every relevant page of blockers, links and comments.
-   Require an open, in-scope, unblocked `agent-ready` issue, current authority and no
-   hold, pending decision, owner or linked PR. A progress report alone is insufficient.
-   Stop on missing or uncertain data.
-2. Fetch origin. Set `N` to the issue number and `sha` to the fresh `git rev-parse origin/main`
-   result. Create the branch once from the target repository:
-
-   ```shell
-   gh api --include -X POST repos/{owner}/{repo}/git/refs -f ref="refs/heads/$N-work" -f sha="$sha"
-   ```
-
-   Only HTTP 201 with exactly that `ref` and `object.sha` wins. On an existing ref, error,
-   mismatch or lost reply, stop and reconcile the issue, branch and PR with the maintainer.
-   Never infer ownership from a matching tip, retry by pushing or switch slugs.
-3. The winner records the owner and attempt on the issue. Fetch the claimed branch in an
-   isolated copy. Repeat step 1 allowing only that claim, and confirm the remote tip still
-   equals the claimed SHA before assignment and again before writing. Use this branch
-   throughout. Push by name and open a draft with `Closes #N` at the first commit.
-   Keep the claim visible until the draft takes over. A delayed draft never frees a claim.
-
-For handoff, read the issue, PR and branch again. Require proof from the supervising maintainer or host
-that the previous writer stopped and can no longer write. Record any pre-PR attempt on the issue.
-Only an explicit transfer by the current authority permits a replacement. Record the new
-owner and attempt, recheck eligibility allowing only the transferred claim and its own PR,
-and verify the agreed checkpoint at the branch tip. Resume on the same branch and PR.
-If any check fails, park the issue. Never take over on timeout alone.
-
-**Start with dispatch off** from a fresh `main`, in a working copy nobody else is using:
+**Start** from a fresh `main`, in a working copy nobody else is using:
 
 ```shell
 git fetch origin
@@ -203,7 +161,8 @@ this note if nothing applies. -->
 
 - push to `main`, force-push (`--force`, `-f`, `--force-with-lease`), or push to another task's
   branch;
-- merge a PR directly with `gh pr merge` or the web button;
+- merge a PR (`gh pr merge`, the API or the web button): the maintainer merges, and PRs are
+  squash-merged, so your branch history does not need tidying;
 - commit generated code, dependencies, signing material or any secret.
 
 **After the merge** GitHub deletes the branch. Remove your worktree:
@@ -255,13 +214,10 @@ reading a diff. Keep the rule below. -->
 ## Pull requests
 
 - Title: imperative, under 70 characters. Body (the template asks for it): what changed, why, how
-  it was verified, and `Closes #<issue>`. Use the template’s Execution array even for manual
-  work. Record each attempt that ends before a PR on the issue in the same format. Link it
-  from the PR. Keep earlier attempts when recording a retry or handoff.
+  it was verified, and `Closes #<issue>`.
 - Keep commits focused; do not reformat unrelated code.
-- Do not merge your own PR. The maintainer squash-merges it unless the port has explicitly
-  delegated the merge to its trusted integration. The PR title becomes the commit subject
-  on `main`, so your branch history does not need tidying.
+- Do not merge your own PR. The maintainer reviews and squash-merges it; the PR title becomes the
+  commit subject on `main`.
 - Outside contributors send PRs from forks ([CONTRIBUTING.md](CONTRIBUTING.md)). CI runs on one
   once the maintainer approves the workflow run.
 <!-- review:begin -->

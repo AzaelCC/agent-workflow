@@ -7,6 +7,12 @@ maintainer.
 
 ## Unreleased
 
+- **Dispatch in a supervised session** (#90). Offer `dispatch` with one or more
+  harnesses, even without GitHub Apps. Keep existing enablement and merge settings.
+  Follow [Before enabling dispatch](PORTING.md#before-enabling-dispatch) to opt in.
+  Existing review Apps keep working. Changing the trusted review source or merge
+  identity requires repeating the [delegation checks](PORTING.md#before-enabling-delegated-merges).
+
 ## 0.5.0 (2026-12-21)
 
 - **Check delegated merge protections** (#57). Keep merges manual unless the trusted

@@ -66,7 +66,7 @@ You merge the PRs, or let agents merge the ones that do not need you:
 |---|---|
 | Low risk, or medium risk proved by tests | The agent that wrote it |
 | Other medium risk | The dispatching session, after checking it |
-| High risk, a decision, a change to the agents' own rules, a dispute | You |
+| High risk, a decision, a change to the checks or the agents' own rules, a dispute | You |
 
 An independent review sets the rating, never the author. This is off until you say yes. The agents use
 your login, so these limits are rules they follow, not locks. The full rule is in

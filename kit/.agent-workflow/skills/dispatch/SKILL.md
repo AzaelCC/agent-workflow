@@ -60,8 +60,8 @@ If the first worker cannot commit, push or use `gh`, stop and say so before you 
 
 ## 3. Follow each one through
 
-- **Check the PR yourself** when a worker finishes: it is out of draft, CI is green, every review
-  finding is fixed or answered, and the diff stays in scope. Send the worker back for what is
+- **Check the PR yourself** when a worker finishes: it is out of draft, CI is green, every
+  `blocking` finding is fixed and every other one fixed or answered, and the diff stays in scope. Send the worker back for what is
   missing. If a second try does not fix it, leave the PR for the maintainer and say what is wrong.
 - **Merge what is yours** under REVIEW.md §6. A PR reaches you because its tests or its rating left a
   doubt, so settle it first: read the whole diff against the brief, run the verify command yourself,

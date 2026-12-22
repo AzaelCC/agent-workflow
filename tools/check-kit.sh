@@ -54,7 +54,8 @@ if [ "${1-}" = --target ]; then
   grep -Eq '"maintainer": *"[^"{]+"' "$config" || problem ".github/agent-workflow.json: no maintainer"
   # Claude Code's deny rule would block every merge the port allows.
   if grep -Eq '"agent_merges": *true' "$config" &&
-     grep -qsF -e '"Bash(gh pr merge)"' -e '"Bash(gh pr merge *)"' "$target/.claude/settings.json"; then
+     cat "$target/.claude/settings.json" 2> /dev/null | tr -d '\r\n' | grep -oE '"deny": *\[[^]]*\]' |
+       grep -qF -e '"Bash(gh pr merge)"' -e '"Bash(gh pr merge *)"'; then
     problem ".claude/settings.json: denies gh pr merge, but agent_merges is on (PORTING.md, Agent merges)"
   fi
   entries=$(manifest_files)

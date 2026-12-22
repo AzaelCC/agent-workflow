@@ -49,7 +49,8 @@ for selection in core 'core claude' 'core review' 'core claude review'; do
     if out=$(../tools/check-kit.sh --target "$port" 2>&1); then echo "accepted a merge deny with agent merges on" >&2; exit 1; fi
     grep -q 'denies gh pr merge' <<< "$out"
     cp "$port/.claude/settings.json" "$port/settings"
-    jq '.permissions.deny |= map(select(. != "Bash(gh pr merge)" and . != "Bash(gh pr merge *)")) + ["Bash(gh pr merge *--admin*)", "Bash(gh pr merge *--auto*)"]' \
+    jq '.permissions.deny |= map(select(. != "Bash(gh pr merge)" and . != "Bash(gh pr merge *)")) + ["Bash(gh pr merge *--admin*)", "Bash(gh pr merge *--auto*)"] |
+      .permissions.allow = ["Bash(gh pr merge *)"]' \
       "$port/settings" > "$port/.claude/settings.json"
     ../tools/check-kit.sh --target "$port"
     mv "$port/settings" "$port/.claude/settings.json"

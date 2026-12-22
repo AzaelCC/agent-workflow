@@ -17,8 +17,8 @@ port could run it.
 
 We let a port turn on agent merges with one setting, off by default. The rating line of a review the
 author did not write picks who merges: the author for low risk or for medium risk with strong proof, the
-dispatch coordinator for other medium risk once it has checked the doubt, and the maintainer for high
-risk, decisions, disputes and changes to the agents' own rules. `docs/REVIEW.md` §6 holds the rule.
+dispatch coordinator for other low or medium risk once it has checked the doubt, and the maintainer for
+high risk, decisions, disputes and changes to the checks or the agents' own rules. `docs/REVIEW.md` §6 holds the rule.
 There is no gate, host or separate account.
 
 ## Consequences

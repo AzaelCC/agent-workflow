@@ -122,9 +122,10 @@ a finding.
   [who merges](#6-who-merges):
 
   ```
-  Risk low · verification strong · open blocking 0, should-fix 0
+  Reviewed <sha> · risk low · verification strong · open blocking 0, should-fix 0
   ```
 
+  - The sha is the head commit you reviewed (`gh pr view <pr> --json headRefOid`).
   - Risk is `low` (local, and a revert undoes it), `medium` (crosses components, with a known way
     back) or `high` (hard to undo, or about security: data loss or migration, access, secrets, money,
     a release, a contract others depend on). Not sure is `high`.
@@ -154,19 +155,22 @@ branch. If you cannot read it, it is off. When it is on, the first row that fits
 | The PR | Who merges it |
 |---|---|
 | Needs the maintainer (below) | Maintainer |
-| Low risk, or medium risk with strong verification; every `blocking` and `should-fix` is fixed | Its author |
-| Any other medium risk, or a `should-fix` that was answered instead of fixed | The coordinator of its batch, if it is convinced; otherwise the maintainer |
+| Low risk, or medium risk with strong verification, and every `should-fix` is fixed | Its author |
+| Any other low or medium risk | The coordinator of its batch, if it is convinced; otherwise the maintainer |
 
-An agent started by hand has no coordinator: there, the last row goes to the maintainer.
+An agent started by hand has no coordinator: there, the last row goes to the maintainer. No agent
+merges while a `blocking` finding is open: the author fixes it first, and answering it is not enough.
 
 **Needs the maintainer:**
 
 - high or unknown risk, in the review or in the brief;
 - it changes what governs the agents: `.github/`, `.agent-workflow/`, `.claude/`, `AGENTS.md`,
   `CLAUDE.md`, `docs/REVIEW.md` or `docs/WORKFLOW.md`;
+- it changes what CI runs, or removes or loosens a check or a test;
 - merging it is a decision: a PRD, a design, an ADR or `ROADMAP.md`;
 - a screen looks different and no approved mockup shows it; <!-- ui -->
-- a finding came back after it was answered, or a second try did not fix it;
+- a `blocking` finding is disputed, the review disagrees with an answer, a finding came back after it
+  was answered, or a second try did not fix one;
 - it comes from a fork or carries an outside contributor's commits;
 - the maintainer asked to merge it.
 
@@ -175,8 +179,8 @@ author's own view.
 <!-- review:begin -->
 
 Use the `review` workflow's summary, posted by its bot account. A green `review` check only means that
-the review ran. If it did not run or its last line is missing, treat the PR as if there were no
-automatic review.
+the review ran. If it did not run, its last line is missing or that line names another commit, treat
+the PR as if there were no automatic review.
 <!-- review:end -->
 
 Without an automatic review, the coordinator reviews the PR as this file says, posts the summary, and
@@ -185,7 +189,7 @@ merges what the table gives to it or to the author. Without a coordinator, the m
 **To merge**, when the table names you:
 
 1. Note the head commit: `gh pr view <pr> --json headRefOid,isDraft,mergeable`. The PR is out of
-   draft, CI is green and the review is of that commit, every criterion is proved in the PR, and the
+   draft, CI is green, the rating line names that commit and says `open blocking 0`, every criterion is proved in the PR, and the
    issue is not labelled `decision`. The default branch's own CI, if it has one, is not red.
 2. Say why it is yours in one comment on the PR: the rating, and for a coordinator what convinced it.
    Merges by agents appear under the maintainer's name, so this comment is the record.

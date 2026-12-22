@@ -40,6 +40,24 @@ for selection in core 'core claude' 'core review' 'core claude review'; do
     grep -q 'local' "$port/.claude/settings.json"
   fi
   ../tools/check-kit.sh --target "$port"
+  # Agent merges are off as installed. Turned on, the merge deny has to go.
+  config="$port/.github/agent-workflow.json"
+  grep -qF '"agent_merges": false' "$config"
+  cp "$config" "$port/config-off"
+  sed 's/"agent_merges": false/"agent_merges": true/' "$port/config-off" > "$config"
+  if [[ $selection == *claude* ]]; then
+    if out=$(../tools/check-kit.sh --target "$port" 2>&1); then echo "accepted a merge deny with agent merges on" >&2; exit 1; fi
+    grep -q 'denies gh pr merge' <<< "$out"
+    cp "$port/.claude/settings.json" "$port/settings"
+    jq '.permissions.deny |= map(select(. != "Bash(gh pr merge)" and . != "Bash(gh pr merge *)")) + ["Bash(gh pr merge *--admin*)", "Bash(gh pr merge *--auto*)"] |
+      .permissions.allow = ["Bash(gh pr merge *)"]' \
+      "$port/settings" > "$port/.claude/settings.json"
+    ../tools/check-kit.sh --target "$port"
+    mv "$port/settings" "$port/.claude/settings.json"
+  else
+    ../tools/check-kit.sh --target "$port"
+  fi
+  mv "$port/config-off" "$config"
   cmp ../kit/.agent-workflow/skills/planner/tracker.graphql "$shared/planner/tracker.graphql"
   check plan "$shared/planner/plan.jq"
   check progress "$shared/progress/progress.jq"

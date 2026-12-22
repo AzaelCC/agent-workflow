@@ -54,9 +54,15 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 A maintainer names a batch of issues in a live session. That session starts one worker per issue, in
 separate worktrees, and each worker follows the port's `AGENTS.md` from branch to reviewed PR with the
 `gh` login the session has. The coordinator checks the PRs, passes questions on and starts blocked
-issues after the maintainer merges their blockers. It never merges. There is no state beyond the
+issues once their blockers are merged. There is no state beyond the
 issues, branches and PRs on GitHub, so an interrupted batch is picked up from there
 ([ADR 0007](adr/0007-dispatch-with-the-sessions-own-access.md)).
+
+The maintainer merges, unless the port sets `agent_merges` in `.github/agent-workflow.json`. Then the
+rating at the end of the independent review decides between the author, the coordinator and the
+maintainer (`docs/REVIEW.md` §6). It is a written rule: the agents share the maintainer's login, so
+GitHub enforces only the PR and its green CI
+([ADR 0008](adr/0008-agents-merge-what-does-not-need-the-maintainer.md)).
 
 ## Principles
 

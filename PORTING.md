@@ -96,6 +96,8 @@ One message, a proposed answer for each:
     change goes live, and how a task that needs it live (or must wait after a deploy) says so.
     Also any shared resource only one working copy may use at a time. If the project is not
     deployed, propose deleting the section.
+11. Agent merges: whether agents may merge low-risk and well-proven PRs themselves, leaving the
+    maintainer the rest. See [Agent merges](#agent-merges) for what to say.
 
 ### 4. Install the files
 
@@ -122,7 +124,7 @@ otherwise to the same path in the target, then:
    - `project`: install as a starting point and fill it in. Follow the file's `note` in the
      manifest.
 5. **`.github/agent-workflow.json`.** Set `kit.version` to the kit's `VERSION`, `kit.modules`,
-   `maintainer`, `hotspots` (file names as the briefs write them) and `flags`.
+   `maintainer`, `agent_merges`, `hotspots` (file names as the briefs write them) and `flags`.
 6. **ADR 0001** takes the next free number if the project already has ADRs; add its line to
    `docs/adr/README.md`. If the project's ADRs live elsewhere, either move them into `docs/adr/`
    (renumbering their links) or ask the maintainer.
@@ -232,6 +234,25 @@ The target records the installed version in `.github/agent-workflow.json` (`kit.
 7. Only then mark the PR ready (`gh pr ready <pr>`) and act on its review as the target's
    `AGENTS.md` says (Tracking). If the update changes `claude-review.yml`, the review cannot run
    on it either: say so in the PR.
+
+## Agent merges
+
+Off unless the maintainer says yes, on install or on an update. Ask in plain words: agents would merge
+what `docs/REVIEW.md` §6 gives them, under the maintainer's login, and GitHub cannot tell those merges
+from the maintainer's. The limits are written rules, not locks. Recommend it only when CI runs real
+tests and is required by the ruleset, and the `review` module is installed. If a merge deploys by
+itself, say so: a mistake would go live before the maintainer sees it.
+
+On a yes:
+
+1. Set `"agent_merges": true` in `.github/agent-workflow.json`.
+2. With `claude`, replace `Bash(gh pr merge)` and `Bash(gh pr merge *)` under `deny` in
+   `.claude/settings.json` with `Bash(gh pr merge *--admin*)` and `Bash(gh pr merge *--auto*)`. Keep
+   every other rule. Left in place, the first two block the merges; `check-kit.sh --target` reports it.
+   The same rules in the maintainer's own `~/.claude/settings.json` block them too: tell the
+   maintainer, and leave that file to them.
+
+To turn it off, reverse both.
 
 ## Improving the kit
 

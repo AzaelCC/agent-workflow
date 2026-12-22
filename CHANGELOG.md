@@ -7,6 +7,12 @@ maintainer.
 
 ## Unreleased
 
+- **Agents can merge what does not need the maintainer** (#98, ADR 0008). `docs/REVIEW.md` §6 says who
+  merges each PR: its author when it is low risk or well proven, the dispatch coordinator for other
+  low or medium risk, the maintainer for the rest. It is off until `agent_merges` is `true` in
+  `.github/agent-workflow.json`, and a config without the key means off. Ask the maintainer, then
+  follow [Agent merges](PORTING.md#agent-merges). Either way the review summary now ends with a
+  rating line.
 - **The review posts as the Claude App again** (#100). Before merging the update, check that the
   [Claude GitHub App](https://github.com/apps/claude) is installed on the repository: without it the
   `review` job fails. A port that cannot install it keeps the job token, as the comment in

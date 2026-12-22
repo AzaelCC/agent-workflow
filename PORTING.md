@@ -341,9 +341,10 @@ Keep the grant outside agent control. Never put credentials or transcripts in th
 4. Compare the observer with the maintainer. Only after the [merge checks](#before-enabling-delegated-merges)
    pass and the maintainer opts in, exercise the eligible squash. Verify the next wake
    starts the caller without another instruction, after the blocker clears and from
-   the merged main SHA. If a closing link leaves the parent open, stop before claiming
-   the caller. Verify the merge and reconcile the issue under maintainer authority.
-   Record the intervention and count the uninterrupted wake as unproven. Always escalate
+   the merged main SHA. If the parent stays open, leave the caller blocked and recheck
+   on the next normal wake. A closing link does not clear a blocker. If still blocked, ask
+   the maintainer to verify the merged change and resolve the issue. If anyone
+   intervenes, record it and count the uninterrupted wake as unproven. Always escalate
    the protected task. If the merge checks fail or the maintainer does not opt in, keep
    merges manual and record why.
 5. Restore manual access. From GitHub alone, trace claims, attempts, checks, decisions,

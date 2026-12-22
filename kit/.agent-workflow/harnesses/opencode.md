@@ -4,6 +4,9 @@ Read AGENTS.md and follow its planner or progress link from the repository root.
 Check shell and external directory permissions. Assume no local push or merge guards.
 Use the shared files directly even if Claude shortcuts are visible.
 
+For supervised dispatch, use the live session's worker controls as the dispatcher
+describes. The process group and wake instructions below apply to unattended runs.
+
 ## One assignment
 
 Check `opencode --version`, `opencode run --help` and `opencode models`. Set
@@ -29,7 +32,7 @@ account, model or variant changes or cannot be verified, stop. Never fall back t
 
 On a job event or timer the host starts a fresh coordinator with the dispatcher skill
 when installed. Pass the existing job record on every wake to prevent a second launch.
-Without a proven host and dispatcher, stay supervised.
+Without these controls, decline unattended work.
 
 For each run, issue and attempt the host retains a handle to
 the `opencode run` process group and its private server. Track session events

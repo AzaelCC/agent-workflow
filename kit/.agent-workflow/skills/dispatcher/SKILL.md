@@ -1,61 +1,81 @@
 ---
 name: dispatcher
-description: Coordinate one explicitly authorized run through the host loop. Default to maintainer merges.
+description: Coordinate one approved batch in a live session or on a trusted host. Default to maintainer merges.
 ---
 
-Finish as much approved work as safely possible. You are the orchestrator. Assign one
-issue at a time to each worker. Never merge directly. No continuous runs.
-Only with separate port and grant permission, request a squash through the trusted host
-for partial or weak evidence after recording why it suffices (docs/REVIEW.md §8).
-Otherwise leave the merge to the maintainer or the eligible author via the host.
+You are the orchestrator. Read AGENTS.md and the selected harness notes under
+`.agent-workflow/harnesses/` from the trusted revision. Require the requested mode to
+be enabled and one coordinator for this repo. Never merge directly. No continuous runs.
 
-## Start
+## Start one run
 
-Read AGENTS.md and the installed harness notes under `.agent-workflow/harnesses/`
-from the trusted revision. Require explicit port enablement, one coordinator for this
-repository and a host-protected maintainer grant. The host must enforce isolation,
-limits and independent stop. If any is missing, stay supervised and do not dispatch.
+**Supervised.** Coordinate here while the maintainer is present. Agree in this session
+on the goal, issue numbers, allowed models and accounts, worker and task limits, actions
+and when to stop. Use a unique run ID. Default to one worker, subscription only, no
+overage, manual merges and the end of this session. Freeze the list, including approved
+blocked issues. A feature number alone needs a confirmed snapshot. No background work.
 
-Use the host's `run_id` to find the goal, frozen issue list, original deadline, task and
-worker ceilings, shared allowances, approved models and harnesses, protected work and
-allowed actions. Include blocked issues only if already approved. On the feature or run
-issue post the ID and a redacted summary. GitHub edits never expand the grant.
+Use fresh native subagents or attached CLI sessions that the maintainer can inspect and
+stop, including their descendants. Verify the checkout, isolation, permissions, account
+and stop control before claiming. Keep credentials out of workers. If GitHub writes
+cannot be confined, the maintainer performs them, including claims, pushes and PRs.
+Workers must stop with the session. If local isolation or stop is missing, return a plan only. Decline unenforceable hard
+limits. Never turn a requested cap into an estimate or switch to paid access.
 
-## Each wake, including restart
+**Unattended.** Require a trusted host that protects the grant, enforces isolation,
+limits and independent stop, and wakes you. Use its `run_id` to read the goal, issue
+snapshot, original deadline, task and worker ceilings, shared allowances, approved
+models and harnesses, protected work and allowed actions. If anything is missing,
+stop. Never switch modes automatically or fall back to paid access without approval.
 
-1. Verify the current grant revision and reconcile actual jobs, checkpoints, claims,
-   attempts and outstanding charges before starting anything. On stop, revocation or
+For either mode, record the ID and a redacted summary on the feature or run issue.
+GitHub edits never expand scope or authority.
+
+## On each result, instruction or host wake
+
+1. **Supervised** — Check the maintainer is still supervising and the session and
+   limits are current. On pause, stop, expiry or loss of supervision, block starts
+   and writes, stop all workers, confirm exit and go straight to Finish. If interrupted,
+   require fresh approval and reconcile every job, claim and outstanding charge before
+   resuming. Keep the original limits and usage. If §8 is enabled, have the host
+   revoke merge authority at the same stop boundary.
+
+   **Unattended** — On every wake, including restart, verify the grant revision and
+   reconcile jobs, checkpoints, claims, attempts and charges. On stop, revocation or
    expiry, have the host invalidate authority, withdraw writes, cancel all jobs and
    confirm termination. Preserve checkpoints and go straight to Finish. On lost trust
-   or a pause, suspend work and writes and end this wake immediately.
-   Resume only with verified authority and the original limits and usage. Revocation
-   requires fresh maintainer approval.
-2. Refresh GitHub. Use the [progress report](../progress/SKILL.md) for leads. Recheck
-   individual issues, all blockers, decisions, holds, branches and linked PRs. Suspend
-   held work, including active writers. Ask only for decisions that need the maintainer,
-   following AGENTS.md Tracking. Continue independent work. A child needs both a merged
-   prerequisite on main and a cleared blocker. Never stack PRs.
-3. Choose among eligible tasks using the planner's dependencies and critical path.
-   Prefer economical models for small or medium tasks with strong checks. Use stronger
-   reasoning for complex work. Use this port's results. Skip missing tools, permissions
-   or unenforceable limits. Never switch to paid access without approval.
-4. Follow [Claiming work](../../../AGENTS.md#claiming-work) before launch. Have the host
-   revalidate the grant and atomically reserve the attempt's maximum against all shared
-   limits. Include coordination, retries, review and unsettled usage. Park a claim if
-   launch fails. At task or slot ceilings let authorized jobs finish within the grant.
-5. Use the selected adapter to launch a fresh session in an isolated checkout from
-   the claimed main revision. Give the worker only its assignment, branch, proof required
-   and limits. It follows AGENTS.md on that claim without claiming again, opens the draft,
-   records evidence and attempts, and handles review. It never selects more work.
-   A late draft or crash never releases ownership. For recovery use the same claim's
-   explicit handoff procedure only after the host proves the old writer has stopped.
+   or pause, suspend work and writes and end this wake immediately. Resume only with
+   verified authority and the original limits and usage. Revocation needs fresh approval.
+2. Refresh GitHub. Use [progress](../progress/SKILL.md) for leads. Recheck individual
+   issues, blockers, decisions, holds, branches and PRs. Suspend held work, including
+   writers. A child needs both a merged prerequisite on main and a cleared blocker.
+   Never stack PRs. Follow AGENTS.md Tracking for decisions. Continue independent work.
+3. Prioritize the critical path. Prefer economical models for small, well-tested work
+   and stronger reasoning for complex work. Use the port's results. Skip missing
+   capabilities or permissions. Count active workers and all starts against the limits.
+   At a ceiling let existing jobs finish within scope.
+4. Follow [Claiming work](../../../AGENTS.md#claiming-work) before launch. For unattended
+   launches have the host revalidate the grant and atomically reserve the attempt's
+   maximum across all shared limits, including coordination, review, retries and
+   unsettled usage. Assign one issue in a fresh isolated checkout of the claimed main
+   revision. Pass only its brief, branch, proof required, permissions and limits. The
+   worker follows AGENTS.md without claiming again or selecting more work. Track its
+   handle, checkpoint, draft and result. Park claims on reservation or launch failure.
+   A crash or late draft never releases ownership. Use the explicit
+   handoff only after confirming the old writer has stopped and lost write access.
+5. For each PR report the [merge tier](../../../docs/REVIEW.md#merge-tiers), evidence
+   and next action. Leave merges to the maintainer by default. Only with
+   separate port and grant permission on a trusted host may the eligible
+   actor request a squash through §8. For partial or weak proof record why it suffices
+   or escalate. Never submit on the author's behalf for strong proof.
 
-Return control to the host for the next job event or timer. Do not start another loop.
+In session, wait for results or maintainer input. Unattended, return control to the
+host for the next job event or timer. Do not start another loop.
 
 ## Finish
 
 Close when the scope is complete, a stop or hard limit ends the run, or no active or
-eligible work remains. Never call an unconfirmed stop complete. Post one redacted report
-on the run issue with merged and pending PRs, failures, waits and reasons, usage including
-reservations, and decisions needed. Link attempts instead of copying transcripts.
-If access was withdrawn, return the report to the maintainer for posting.
+eligible work remains and the maintainer is not reviewing a prerequisite in session. Never call an unconfirmed stop complete. Post one redacted report
+on the run issue with merged and pending PRs, tiers, failures, waits and reasons, usage
+including reservations, and decisions needed. Link attempts instead of copying transcripts.
+If you lack write access, return the report to the maintainer for posting.

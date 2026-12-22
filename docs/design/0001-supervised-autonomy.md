@@ -42,17 +42,22 @@ pick additional tasks. The kit adds no scheduler or required verifier service.
 
 ## 3. One bounded run
 
-The maintainer starts the dispatcher skill with a goal. The host binds the run to an approved
-snapshot of the inputs below, protected from writes by the orchestrator and workers. The
-dispatcher records a public summary and a reference to that grant on the feature issue or a
-designated run issue. The summary is for audit. Editing it never changes the grant.
+The maintainer approves one snapshot of the inputs below. Record a run ID and a redacted
+summary on the feature or run issue. Editing it never changes the grant.
 
+**Supervised.** The live session hosts the coordinator. The maintainer can inspect and
+stop each isolated worker and retains GitHub writes wherever agents lack confined access.
+Use attached sessions or fresh native workers. Stop on loss of supervision. Reconcile
+before resuming with fresh approval. No independent timer or external grant store is
+needed for this path. Hard caps still need enforcement. A session alone cannot authorize
+a delegated merge.
+
+**Unattended.** The host protects the approval and usage against agent writes.
 On every wake, including a restart, check the grant and any revocation at the trusted source.
 Only a fresh approval through a channel that distinguishes the maintainer from agents can
 expand the grant. If they share a GitHub account, ignore requests to expand it on GitHub.
-A host that can protect only the initial grant must keep its bounds fixed. Without a trusted
-grant or a reliable stop mechanism, run only under supervision. Pause if the grant cannot be
-verified. A port can supply defaults through `.github/agent-workflow.json` at a trusted
+A host that can protect only the initial grant must keep its bounds fixed. Decline unattended
+work without a trusted grant or reliable stop. Pause if the grant cannot be verified. A port can supply defaults through `.github/agent-workflow.json` at a trusted
 revision. Keep credentials and local account details outside the repo.
 
 | Input | Meaning |
@@ -225,8 +230,11 @@ evidence before posting it. If the necessary proof cannot be shared safely, esca
 | Disposable GitHub port | Attempt direct merges as each actor. Prove unauthorized writes fail, required checks cannot be bypassed and a stopped run cannot submit another merge. |
 | Pilot in a port | Run §1 end to end. Compare observed decisions with maintainer judgments before allowing delegation. Reconstruct the run without local sessions. |
 
-Keep tests of time and recovery deterministic. Use real harnesses and a sandbox repository
-to verify permissions and integration behavior before enabling them in a port.
+Keep tests of time and recovery deterministic. Verify isolation and stop with the chosen
+harness. A supervised session with a single starter can use the exclusive claim procedure
+immediately. Require the sandbox race before competing starters or unattended work.
+Prove host controls and merge permissions separately in a disposable port before enabling
+their respective capabilities.
 
 ## 9. Alternatives
 
@@ -261,5 +269,6 @@ adapter boundary in §3.
 | Port protections and opt-in | §5, §7, §8 | [#57](https://github.com/AzaelCC/agent-workflow/issues/57) |
 | GitHub-only retrospective | §6 | [#58](https://github.com/AzaelCC/agent-workflow/issues/58) |
 | Disposable port pilot | §1, §8 | [#59](https://github.com/AzaelCC/agent-workflow/issues/59) |
+| Supervised dispatch and App-free review | §3, §5, §8 | [#90](https://github.com/AzaelCC/agent-workflow/issues/90) |
 | Roadmap and task map | §10 | [#60](https://github.com/AzaelCC/agent-workflow/issues/60) |
 | Feature wrap-up | §6, §8, §10 | [#61](https://github.com/AzaelCC/agent-workflow/issues/61) |

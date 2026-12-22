@@ -3,6 +3,9 @@
 Read AGENTS.md and follow its planner or progress link from the repository root.
 Check sandbox, approval policy and writable root. Assume no local push or merge guards.
 
+For supervised dispatch, use the live session's worker controls as the dispatcher
+describes. The process group and wake instructions below apply to unattended runs.
+
 ## One assignment
 
 Check `codex --version`, `codex exec --help`, account, model availability and effort.
@@ -25,7 +28,7 @@ checkout with separate credentials. Never relax approvals to recover a failed la
 
 On a job event or timer the host starts a fresh coordinator with the dispatcher skill
 when installed. Pass the existing job record on every wake to prevent a second launch.
-Without a proven host and dispatcher, stay supervised.
+Without these controls, decline unattended work.
 
 For each run, issue and attempt the host retains a handle to the `codex exec`
 process group. Track its thread ID and JSON item events.

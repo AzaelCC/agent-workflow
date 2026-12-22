@@ -14,15 +14,23 @@ def eligible($host):
   and (.parent == null or ($host.merged | index($issue.parent) != null))
   and ($host.claims + $host.prs | index($issue.id) == null);
 
+# A live session has no protected host grant or timer to fall back to.
+def supervised:
+  .mode="supervised" | .trusted=false | .present=true | .isolated=true
+  | .stoppable=true | .hard_cap=false | .approved=[1,2] | .slots=2;
 def wake:
-  if .stop or .now >= .deadline then .jobs=[] | .ended=true
-  elif .paused or .trusted != true then .jobs |= map(.paused=true)
+  if .ended then .
+  elif .mode == "supervised" and (.present != true or .paused or .isolated != true
+      or .stoppable != true or .hard_cap != false) then .jobs=[] | .ended=true
+  elif .stop or .now >= .deadline then .jobs=[] | .ended=true
+  elif .mode != "supervised" and (.paused or .trusted != true) then .jobs |= map(.paused=true)
   else
     . as $host |
     .jobs |= map(. as $j | .paused=any($host.tracker[]; .id==$j.id and .held)) |
     reduce .tracker[] as $issue (.;
       . as $state |
       if ($issue | eligible($state)) and (.jobs|length) < .slots
+         and (.mode != "supervised" or (.approved | index($issue.id) != null))
          and (.attempts|length) < .tasks and .spent + .reserved + 2 <= .budget
       then .claims += [$issue.id] | .reserved += 2 |
         .jobs += [{id:$issue.id, paused:false}] |
@@ -44,7 +52,24 @@ check("dispatcher safeguards"; all(["Never merge directly", "separate port and g
   "go straight to Finish", "end this wake immediately",
   "atomically reserve", "Suspend held work", "explicit handoff", "redacted report"][];
   . as $rule | $guide | contains($rule))) |
-initial | .slots=4 | wake
+check("supervised safeguards"; all(["while the maintainer is present", "fresh native subagents",
+  "No background work", "Decline unenforceable hard limits", "loss of supervision",
+  "require fresh approval", "Never switch modes automatically", "merge tier"][];
+  . as $rule | $guide | contains($rule))) |
+(initial | supervised | .tracker[2].held=false | wake
+ | check("live worker and frozen scope"; .claims==[1] and .calls==["launch"])
+ | ((.present=false),(.paused=true),(.stop=true),(.now=8)) | wake
+ | .present=true | .paused=false | .stop=false | .tracker[1].blocked=false
+ | .merged=[1] | wake
+ | check("no automatic restart"; .ended and .jobs==[] and .claims==[1]) | empty),
+(initial | supervised | ((.isolated=false),(.stoppable=false),(.hard_cap=true),(.present=false))
+ | wake | check("plan only"; .ended and .calls==[]) | empty),
+(initial | supervised | wake | .jobs=[] | .prs=[1] | .merged=[1] | .main="B" | wake
+ | check("manual squash still blocked"; .claims==[1])
+ | .tracker[1].blocked=false | wake
+ | check("fresh after manual merge"; .claims==[1,2] and .attempts[-1].base=="B"
+     and .calls==["launch","launch"]) | empty),
+(initial | .slots=4 | wake
 | check("held or missing capability"; .claims==[1])
 | .slots=1 | .now=1 | wake
 | check("delayed draft"; .claims==[1] and .reserved==2 and .jobs[0].paused==false)
@@ -82,4 +107,4 @@ initial | .slots=4 | wake
    | report
    | check("run issue"; .merged==[1] and .pending==[2] and .held==[3] and .unavailable==[4]
       and .usage=={spent:4,reserved:0} and .attempts[0].harness=="codex"
-      and .decisions==["maintainer review of PR 2"]))
+      and .decisions==["maintainer review of PR 2"])))

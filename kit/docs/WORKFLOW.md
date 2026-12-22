@@ -212,11 +212,16 @@ The agent's loop:
 ### 6. Review and merge
 
 CI must be green. Without automation the maintainer reviews by hand.
+<!-- dispatch:begin -->
+
+Use the [merge tiers](REVIEW.md#merge-tiers) to report who should act. By default the
+maintainer makes the final decision. Only an explicitly authorized integration
+may carry out a delegated squash after the independent review and checks in REVIEW §8.
+<!-- dispatch:end -->
 <!-- review:begin -->
 
 The PR review skips drafts. It starts automatically when the PR leaves draft and on every
-push after that, following [REVIEW.md](REVIEW.md); the maintainer reviews once the agent has dealt
-with its findings.
+push after that, following [REVIEW.md](REVIEW.md). Resolve findings before a merge decision.
 <!-- review:end -->
 
 **Definition of done:**
@@ -229,7 +234,7 @@ with its findings.
 - a Proposed ADR in the PR is accepted or removed;
 - nothing outside the task's scope.
 
-The maintainer squash-merges: one commit per issue on `main`, titled with the PR title. GitHub
+By default the maintainer squash-merges one commit per issue on `main`, titled with the PR title. GitHub
 deletes the branch and the issue closes.
 On the board, the card moves to Done. <!-- board -->
 
@@ -315,8 +320,8 @@ When the exit criteria in `ROADMAP.md` are met, the maintainer confirms, the mil
 - GitHub enforces three rules on `main`, through a ruleset: it changes only through a PR whose CI
   is green, it cannot be force-pushed, and it cannot be deleted. The ruleset covers `main` only
   and is silent on who merges, so the rest is still written down: `AGENTS.md` states the rules
-  (one working copy and one branch per agent, never another task's branch, only the maintainer
-  merges).
+  (one working copy and one branch per agent, never another task's branch, maintainer
+  merges by default).
 <!-- PORT: If there is no ruleset, replace the preceding bullet with the actual protections. -->
 
 Check the selected harness and host before assigning work. Claude's optional denies match

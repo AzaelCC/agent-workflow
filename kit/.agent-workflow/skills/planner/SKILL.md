@@ -84,7 +84,8 @@ findings worth acting on, and what waits on the maintainer. Then do what was ask
   may not have (a device, an SDK, a running service, credentials). Say which tasks a cloud agent
   can do alone.
 - For each recommended task, give the prompt that starts an agent on it, e.g.
-  `Work on issue #36. Follow AGENTS.md.`
+  `Work on issue #36. Follow AGENTS.md.` For several at once, offer to run them with the
+  [dispatch skill](../dispatch/SKILL.md) instead.
 
 ## Sizing and assessing an issue
 

@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 # Runs the kit's report filters on a fixed tracker and compares their output with the expected
-# reports. Checks the example execution records against the PR template. Needs bash and jq.
-# Checks harness launch instructions and synthetic outcomes offline.
-# Exercises run limits with a fake clock and shared balances.
-# test-ports.sh checks merge decisions through the installed dispatch module.
+# reports, then installs the kit into disposable ports (test-ports.sh). Needs bash and jq.
 # After an intended change to a filter, regenerate with --update and review the diff.
 #
 #   tools/test.sh [--update]
@@ -32,41 +29,4 @@ update=false
 check plan "$skills/planner/plan.jq"
 check progress "$skills/progress/progress.jq"
 bash test-ports.sh
-bash test-protections.sh
-if ! jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/claude.md -f fixtures/claude.jq; then
-  echo "FAIL: claude adapter" >&2
-  status=1
-fi
-if ! jq -nr -f fixtures/claims.jq; then
-  echo "FAIL: claims" >&2
-  status=1
-fi
-if ! jq -L ../kit/.agent-workflow -nr --rawfile guide ../kit/docs/REVIEW.md -f fixtures/verdict.jq; then
-  echo "FAIL: verdict" >&2
-  status=1
-fi
-if ! jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/codex.md -f fixtures/codex.jq; then
-  echo "FAIL: codex adapter" >&2
-  status=1
-fi
-# The worked issue and PR double as the execution record fixture.
-if jq -e -Rs --rawfile template ../kit/.github/pull_request_template.md \
-    -f fixtures/execution.jq ../examples/execution.md >/dev/null; then
-  echo "ok: execution records"
-else
-  echo "FAIL: execution records" >&2
-  status=1
-fi
-if ! jq -nr --rawfile guide ../kit/.agent-workflow/harnesses/opencode.md -f fixtures/opencode.jq; then
-  echo "FAIL: opencode adapter" >&2
-  status=1
-fi
-if ! jq -nr -f fixtures/limits.jq; then
-  echo "FAIL: run limits" >&2
-  status=1
-fi
-if ! jq -nc --rawfile skill "$skills/dispatcher/SKILL.md" -f fixtures/dispatch.jq; then
-  echo "FAIL: dispatch" >&2
-  status=1
-fi
 exit $status

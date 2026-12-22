@@ -7,6 +7,26 @@ maintainer.
 
 ## Unreleased
 
+Dispatch now takes work off the maintainer (#94, ADR 0007). One skill replaces the supervised and
+unattended modes, the claim procedure, the merge tiers and delegated merges.
+
+- **`dispatch` is a core skill with nothing to enable.** Workers push, open PRs and answer reviews
+  with the session's own `gh` login, as agents started by hand do. The maintainer names the issues
+  and merges. Install `.agent-workflow/skills/dispatch/SKILL.md` and, with `claude`, its shortcut.
+- **The `dispatch`, `codex` and `opencode` modules are gone.** Remove them from `kit.modules`. Delete
+  `.agent-workflow/harnesses/`, `.agent-workflow/observe.jq` and
+  `.agent-workflow/skills/dispatcher/`. The rule to decline work when a harness lacks push or merge
+  guards is gone too: in Codex and OpenCode it ruled out every task.
+- **In `AGENTS.md`**, delete "Enabled dispatch modes" and "Claiming work". Every start uses a
+  `<issue>-<slug>` branch and a draft PR, after a check that nobody has the issue. An existing
+  `<issue>-work` branch can be finished as it is.
+- **`docs/REVIEW.md` ends at §5.** Delete §6 to §8. The review summary now rates the risk of merging.
+  `claude-review.yml` changes with it, so the review cannot run on the update PR.
+- **The PR template's Execution JSON becomes one "Built with" line**, and the retrospective is a
+  short note on the feature issue. No backfill.
+- **A port that gave a merge identity, a reviewer App or a host access for delegated merges** should
+  revoke that access. The kit no longer uses it, and `setup/github.sh --check-merges` is gone.
+
 ## 0.6.0 (2026-12-22)
 
 - **Comment with the GitHub job token** (#90). With `review`, keep `CLAUDE_CODE_OAUTH_TOKEN`.
@@ -16,28 +36,28 @@ maintainer.
 - **Dispatch in a supervised session** (#90). Offer `dispatch` with one or more
   harnesses, even without GitHub Apps. Carry any approved modes into the new
   **Enabled dispatch modes** line in AGENTS.md. Keep existing merge settings.
-  Follow [Before enabling dispatch](PORTING.md#before-enabling-dispatch) to opt in.
+  Follow [Before enabling dispatch](https://github.com/AzaelCC/agent-workflow/blob/v0.6.0/PORTING.md#before-enabling-dispatch) to opt in.
   Existing review Apps keep working. Changing the trusted review source or merge
-  identity requires repeating the [delegation checks](PORTING.md#before-enabling-delegated-merges).
+  identity requires repeating the [delegation checks](https://github.com/AzaelCC/agent-workflow/blob/v0.6.0/PORTING.md#before-enabling-delegated-merges).
 
 ## 0.5.0 (2026-12-21)
 
 - **Check delegated merge protections** (#57). Keep merges manual unless the trusted
-  host passes [the separate rollout checks](PORTING.md#before-enabling-delegated-merges).
+  host passes [the separate rollout checks](https://github.com/AzaelCC/agent-workflow/blob/v0.6.0/PORTING.md#before-enabling-delegated-merges).
   Ports without rulesets keep manual merges. Installing dispatch grants no merge permission.
 
 - **Claim work before dispatch** (#52). Manual ports keep their current branch and push.
   Before opting in, reconcile existing branches and test both starters as described in
-  [PORTING.md](PORTING.md#before-enabling-dispatch).
+  [PORTING.md](https://github.com/AzaelCC/agent-workflow/blob/v0.6.0/PORTING.md#before-enabling-dispatch).
 
 - **Coordinate with Claude Code** (#48). Keep local denies and verify the installed
   skill path, host stop and model before unattended use.
 
 - **Dispatch one bounded run** (#53). No action by default. To opt in, install `dispatch`
-  and follow [Before enabling dispatch](PORTING.md#before-enabling-dispatch). Merges stay manual.
+  and follow [Before enabling dispatch](https://github.com/AzaelCC/agent-workflow/blob/v0.6.0/PORTING.md#before-enabling-dispatch). Merges stay manual.
 
 - **Keep run limits across restarts** (#51). Stay supervised until the host can protect
-  the grant, stop jobs and enforce [shared limits](PORTING.md#run-limits). No configuration change by default.
+  the grant, stop jobs and enforce [shared limits](https://github.com/AzaelCC/agent-workflow/blob/v0.6.0/PORTING.md#run-limits). No configuration change by default.
 
 - **Launch fresh Codex sessions** (#49). Verify the actual checkout, sandbox and host
   cancellation before unattended use. Never resume a prior assignment.

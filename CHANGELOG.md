@@ -7,6 +7,8 @@ maintainer.
 
 ## Unreleased
 
+## 0.6.0 (2026-12-22)
+
 - **Comment with the GitHub job token** (#90). With `review`, keep `CLAUDE_CODE_OAUTH_TOKEN`.
   No Claude App installation is needed. Check any filters for the new `github-actions[bot]`
   author and verify comments after the workflow update merges. Leave other App uses intact.

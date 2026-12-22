@@ -146,7 +146,8 @@ from the brief, review and policy when deciding who can merge.
 Report a recommendation even with manual merges. Start with the current diff, brief,
 independent assessment, required CI and proof for every criterion. Missing or stale
 inputs, failing checks, unmet criteria or open blocking or should-fix findings mean
-**wait**. Reassess after changes. Never infer approval from a green review job.
+**wait**. Escalate disputes to the maintainer first, even while the finding is open.
+Reassess after resolution. Never infer approval from a green review job.
 
 | Highest risk and evidence | Who acts |
 |---|---|

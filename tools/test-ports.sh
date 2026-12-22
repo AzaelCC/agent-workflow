@@ -7,7 +7,7 @@ check() { jq -r -f "$2" fixtures/tracker.json | diff -u "fixtures/$1.expected.md
 # Exercise the file map in disposable ports. Stand in for project-specific prose.
 ports=$(mktemp -d)
 trap 'rm -rf "$ports"' EXIT
-for selection in 'core codex' 'core codex dispatch' 'core claude review' 'core claude codex opencode dispatch'; do
+for selection in 'core codex' 'core codex dispatch' 'core claude review' 'core claude dispatch review' 'core claude codex opencode dispatch'; do
   port="$ports/$selection"
   shared="$port/.agent-workflow/skills"
   mkdir -p "$port/.github"

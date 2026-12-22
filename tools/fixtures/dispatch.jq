@@ -53,6 +53,7 @@ check("dispatcher safeguards"; all(["Never merge directly", "separate port and g
   "atomically reserve", "Suspend held work", "explicit handoff", "redacted report"][];
   . as $rule | $guide | contains($rule))) |
 check("supervised safeguards"; all(["while the maintainer is present", "fresh native subagents",
+  "confined to its assigned branch and PR", "inherited credentials", "return a plan only",
   "No background work", "Decline unenforceable hard limits", "loss of supervision",
   "require fresh approval", "Never switch modes automatically", "merge tier"][];
   . as $rule | $guide | contains($rule))) |

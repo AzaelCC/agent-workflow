@@ -17,10 +17,13 @@ blocked issues. A feature number alone needs a confirmed snapshot. No background
 
 Use fresh native subagents or attached CLI sessions that the maintainer can inspect and
 stop, including their descendants. Verify the checkout, isolation, permissions, account
-and stop control before claiming. Keep credentials out of workers. If GitHub writes
-cannot be confined, the maintainer performs them, including claims, pushes and PRs.
-Workers must stop with the session. If local isolation or stop is missing, return a plan only. Decline unenforceable hard
-limits. Never turn a requested cap into an estimate or switch to paid access.
+and stop control before claiming. Give a worker GitHub access only when confined to
+its assigned branch and PR. Check for inherited credentials, including the session's
+`gh` login. Without confinement, isolate agents from those credentials and have the
+maintainer handle all GitHub writes, including claims, pushes and PRs. If you cannot
+isolate a worker or ensure it stops with the session, return a plan only. Decline
+unenforceable hard limits. Never turn a requested cap into an estimate or switch to
+paid access.
 
 **Unattended.** Require a trusted host that protects the grant, enforces isolation,
 limits and independent stop, and wakes you. Use its `run_id` to read the goal, issue
@@ -75,7 +78,8 @@ host for the next job event or timer. Do not start another loop.
 ## Finish
 
 Close when the scope is complete, a stop or hard limit ends the run, or no active or
-eligible work remains and the maintainer is not reviewing a prerequisite in session. Never call an unconfirmed stop complete. Post one redacted report
-on the run issue with merged and pending PRs, tiers, failures, waits and reasons, usage
+eligible work remains and the maintainer is not reviewing a prerequisite in session.
+Never call an unconfirmed stop complete. Post one redacted report on the run issue
+with merged and pending PRs, tiers, failures, waits and reasons, usage
 including reservations, and decisions needed. Link attempts instead of copying transcripts.
 If you lack write access, return the report to the maintainer for posting.

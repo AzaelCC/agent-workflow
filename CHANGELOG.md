@@ -12,7 +12,8 @@ maintainer.
   author and verify comments after the workflow update merges. Leave other App uses intact.
 
 - **Dispatch in a supervised session** (#90). Offer `dispatch` with one or more
-  harnesses, even without GitHub Apps. Keep existing enablement and merge settings.
+  harnesses, even without GitHub Apps. Carry any approved modes into the new
+  **Enabled dispatch modes** line in AGENTS.md. Keep existing merge settings.
   Follow [Before enabling dispatch](PORTING.md#before-enabling-dispatch) to opt in.
   Existing review Apps keep working. Changing the trusted review source or merge
   identity requires repeating the [delegation checks](PORTING.md#before-enabling-delegated-merges).

@@ -343,8 +343,9 @@ Keep the grant outside agent control. Never put credentials or transcripts in th
    starts the caller without another instruction, after the blocker clears and from
    the merged main SHA. If a closing link leaves the parent open, stop before claiming
    the caller. Verify the merge and reconcile the issue under maintainer authority.
-   Record the intervention. Escalate the protected task. Otherwise keep merges manual and
-   record which proof is missing.
+   Record the intervention and count the uninterrupted wake as unproven. Always escalate
+   the protected task. If the merge checks fail or the maintainer does not opt in, keep
+   merges manual and record why.
 5. Restore manual access. From GitHub alone, trace claims, attempts, checks, decisions,
    stops and charges back to the run. Link the PRs, tested commits and observed outcomes.
    Distinguish live results from simulations and unknown costs from zero spend.

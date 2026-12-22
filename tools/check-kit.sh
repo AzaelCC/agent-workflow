@@ -40,7 +40,7 @@ if [ "${1-}" = --target ]; then
   if installed=$(git -C "$root" show "v$version:manifest.json" 2> /dev/null); then
     manifest=$installed
     read_modules
-  elif [ "$version" != unreleased ] && [ "$version" != "$(tr -d '\r\n' < "$root/VERSION")" ]; then
+  elif [ "$version" != unreleased ]; then
     # test-ports.sh installs the working copy as "unreleased".
     echo "- cannot check a port of v$version: its tag is not in this clone of the kit. Run: git -C \"$root\" fetch --tags" >&2
     exit 1

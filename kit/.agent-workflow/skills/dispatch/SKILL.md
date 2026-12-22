@@ -17,8 +17,9 @@ batch and merges. Nothing has to be set up or enabled first.
 1. Read each issue the maintainer named. For a feature, take its open sub-issues.
 2. Leave out, and say why, any issue that is closed, is not `agent-ready`, is labelled `decision`,
    or is blocked by an issue outside the batch.
-3. An issue that already has a branch (`git ls-remote --heads origin "<issue>-*"`) or an open PR may
-   be left from an interrupted batch. Show what exists and ask whether to continue it. On a yes, once
+3. An issue that already has a branch (`git ls-remote --heads origin "<issue>-*"`,
+   `git branch --list "<issue>-*"`), a worktree (`git worktree list`) or an open PR may be left from
+   an interrupted batch. Show what exists and ask whether to continue it. On a yes, once
    the maintainer confirms no one else is on it, its worker continues on that branch and PR.
 4. Show the list in one short message: what starts now, what waits for what. If the maintainer
    named the issues, start. If you worked the list out, from a feature for example, wait for a yes.
@@ -29,8 +30,11 @@ restructure the same hotspot file run one after the other.
 ## 2. Start the workers
 
 Just before each start, check again that the issue is open, unblocked and free, or
-yours to continue. Then create its worktree and branch, or a worktree on the existing branch
-(AGENTS.md, Git), and start a fresh worker there with this prompt:
+yours to continue. Then create its worktree and branch (AGENTS.md, Git), and start a fresh worker there
+with the prompt below. To continue an issue, use the worktree its branch already has, and create one
+on that branch only if there is none. Never remove or force a worktree to get past an error: it may
+hold the only copy of some work. Add to the prompt: "Continue earlier work: first look at the
+uncommitted and unpushed changes here."
 
 > Work on issue #N in <worktree>, on branch <branch>. Follow AGENTS.md to the end: draft PR, build,
 > verify, mark it ready, act on the review if there is an automatic one. Nobody is in your session:
@@ -62,7 +66,7 @@ If the first worker cannot commit, push or use `gh`, stop and say so before you 
   fresh `main`. Never build one PR on another. When only merges are left to wait for, say which merge
   unlocks what.
 - **A stopped or crashed worker** leaves its branch and draft PR. Make sure it is no longer running,
-  then start another on the same branch.
+  then continue the issue as in §2.
 - **If the maintainer says stop**, stop every worker and report where each one was.
 
 ## 4. Report

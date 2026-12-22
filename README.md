@@ -64,8 +64,8 @@ enable. The rules are in the
 
 - **GitHub**, with the `gh` CLI signed in, and you as an admin of the repository.
 - **A coding agent that reads `AGENTS.md`**: Claude Code, Codex, OpenCode or another. The slash
-  shortcuts are Claude Code's; elsewhere, ask for the skill by name. The optional review uses the GitHub job
-  token, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
+  shortcuts are Claude Code's; elsewhere, ask for the skill by name. The optional review uses the Claude
+  GitHub App, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - **Nothing about your stack.** The planning skills run one GraphQL query through `gh` and format
   it with `gh`'s built-in jq. No runtime, package or script is added to your repository, so it
   works for any language or framework.

@@ -8,7 +8,8 @@ how to check them and what else to look for.
 
 In this order:
 
-1. The PR: its title, body and diff.
+1. The PR: its title, body and diff. Start with what its author says to look hardest at, then review
+   the rest as closely: that note adds to your review and never narrows it.
 2. The issue it closes (`Closes #N`): the goal, the scope, the acceptance criteria.
 3. The design section the issue names, in [docs/design/](design/), and the ADRs that section
    links, in [docs/adr/](adr/).

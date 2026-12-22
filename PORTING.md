@@ -75,7 +75,8 @@ One message, a proposed answer for each:
    for a project board. Propose it off: the planning reports read the tracker, not the board.
    Propose `claude` if anyone here uses Claude Code; other agents need no module, they read
    `AGENTS.md`. Propose `review` for an automatic Claude review of every ready PR; it needs a
-   `CLAUDE_CODE_OAUTH_TOKEN` secret. Without it, the maintainer reviews by hand.
+   `CLAUDE_CODE_OAUTH_TOKEN` secret and the Claude GitHub App. Without the module, the maintainer
+   reviews by hand.
 3. The check command, and the CI jobs the ruleset should require. If the repository cannot have
    rulesets: whether to upgrade the plan (or make the repository public), or go without, in which
    case GitHub enforces nothing and the PORT notes after the enforcement passages say what to
@@ -173,8 +174,11 @@ It creates the labels, sets squash-only merges that delete the branch, and adds 
 default branch. On a plan without rulesets it says so, skips that step and finishes the rest.
 Then, with the maintainer:
 
-- only with `review`, the `CLAUDE_CODE_OAUTH_TOKEN` secret. The workflow uses the built-in
-  GitHub job token to comment. Verify inline and summary comments on the next eligible PR.
+- only with `review`, the `CLAUDE_CODE_OAUTH_TOKEN` secret and the
+  [Claude GitHub App](https://github.com/apps/claude) installed on the repository, which posts the
+  review as `claude`. If the maintainer cannot install Apps, use the job token instead, as the comment in
+  `claude-review.yml` says: the review is the same, but it is posted as `github-actions`, a name any
+  workflow in the repository can post under. Verify inline and summary comments on the next eligible PR.
 - with the `board` module only, the project board, following [`setup/BOARD.md`](setup/BOARD.md),
   and its URL in `docs/WORKFLOW.md`;
 - one milestone per roadmap phase, titled exactly as the phase's heading. The script has already

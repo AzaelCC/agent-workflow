@@ -46,13 +46,14 @@ for selection in core 'core claude' 'core review' 'core claude review'; do
   if [[ $selection == *review* ]]; then
     grep -qF 'gh pr checks' "$port/AGENTS.md"
     workflow="$port/.github/workflows/claude-review.yml"
-    grep -qF 'github_token: ${{ github.token }}' "$workflow"
+    grep -qE '^ +id-token: write$' "$workflow"
+    if grep -qE '^ +github_token:' "$workflow"; then exit 1; fi
     grep -qF 'claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}' "$workflow"
     grep -qF 'pull-requests: write' "$workflow"
     grep -qF 'contents: read' "$workflow"
     grep -qF 'checks: read' "$workflow"
     grep -qF 'Fail when this PR changes this workflow file' "$workflow"
-    if grep -Eq 'id-token:|contents: write|checks: write' "$workflow"; then exit 1; fi
+    if grep -Eq 'contents: write|checks: write' "$workflow"; then exit 1; fi
   elif [ -f "$port/.github/workflows/claude-review.yml" ] ||
        grep -E 'claude-review.yml|gh pr checks|Wait for (the review|re-review)' "$port/AGENTS.md" "$port/docs/WORKFLOW.md"; then
     exit 1

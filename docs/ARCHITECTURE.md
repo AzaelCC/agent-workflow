@@ -19,8 +19,8 @@ describes.
 - **GitHub**: issues, sub-issues, blocked-by links, milestones, Projects, rulesets.
 - **The GitHub CLI**, whose built-in jq formats the planning reports in a port.
 - **A coding agent that reads `AGENTS.md`**, such as Claude Code, Codex or OpenCode. Claude Code also
-  gets slash shortcuts. The optional review uses the GitHub job
-  token, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
+  gets slash shortcuts. The optional review uses the Claude
+  GitHub App, `claude-code-action` and a `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - **bash and jq**, only for the scripts in `setup/` and `tools/`, which run from a clone of the
   kit and are never installed.
 

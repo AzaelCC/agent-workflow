@@ -17,7 +17,8 @@ maintainer.
   [Claude GitHub App](https://github.com/apps/claude) is installed on the repository: without it the
   `review` job fails. A port that cannot install it keeps the job token, as the comment in
   `claude-review.yml` says. Check any filter on the author `github-actions[bot]`, now `claude[bot]`.
-  The review cannot run on the update PR, which changes that file.
+  The review cannot run on the update PR, which changes that file. The file is now `adapted`, so later
+  updates keep the token and the review model a port chose.
 - **Authors say where to look hardest** (#100). The PR template asks for it, and `docs/REVIEW.md` §1
   has the reviewer start there without skipping the rest.
 

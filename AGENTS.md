@@ -196,6 +196,10 @@ yes, and leave out private details of this project. If a coordinator started you
 report to them instead; if nobody is in your session, in a comment on your PR. What
 only this project needs is an ordinary issue here.
 
+In this repository both are the same tracker. Friction with how the work is run is suggested first,
+as above. Anything else you notice outside your task, a bug in a file under `kit/` included, goes
+straight into a new issue.
+
 ## Building and testing
 
 bash, jq 1.7 or later, and the GitHub CLI (`gh`). A port needs only `gh`, whose built-in jq runs

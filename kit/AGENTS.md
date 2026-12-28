@@ -180,6 +180,20 @@ this note if nothing applies. -->
 - Any Proposed ADR in the PR is accepted or removed before merge.
 - Nothing outside the task's scope.
 
+## Improving the workflow
+
+The process itself (this file, the skills, the templates, the docs behind them) comes from a kit,
+the `kit.source` repository in `.github/agent-workflow.json`, and improves through use. While you
+work, notice where it got in the way: a bug, a gap, an unclear instruction, a step that could be
+easier next time, or something the maintainer says about how the work is run. Do not stop the task
+for it.
+
+At the end of the session, suggest each one worth an issue in that repository in a few lines: what
+happened, what it cost, and a possible improvement. Suggest only what you ran into, and if there is
+nothing, say nothing. The maintainer decides whether to open it: never open one there without their
+yes, and leave out private details of this project. If a coordinator started you, put it in your
+report to them instead. What only this project needs is an ordinary issue here.
+
 ## Building and testing
 
 <!-- PORT: The toolchain versions, then a table of every command an agent needs, run from the repo

@@ -259,4 +259,5 @@ To turn it off, reverse both.
 A port that finds a gap (a rule that is wrong for every project, a script bug, a missing case)
 fixes it in the target only when the fix is project-specific. A generic fix goes to the kit as an
 issue or a PR on [AzaelCC/agent-workflow](https://github.com/AzaelCC/agent-workflow), so every
-project gets it on its next update.
+project gets it on its next update. Suggest it to the maintainer first, open it only on their yes,
+and leave out private details of the project.

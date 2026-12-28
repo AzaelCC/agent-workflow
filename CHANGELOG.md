@@ -7,6 +7,8 @@ maintainer.
 
 ## Unreleased
 
+## 0.9.0 (2026-12-28)
+
 - **Agents suggest improvements to the kit.** `AGENTS.md` has a new section, "Improving the
   workflow": agents notice friction as they work and, at the end of a session, suggest issues for the
   kit's repository. The maintainer decides whether to open them. `progress`, `planner` and

@@ -11,8 +11,8 @@ maintainer.
   workflow": agents notice friction as they work and, at the end of a session, suggest issues for the
   kit's repository. The maintainer decides whether to open them. `progress`, `planner` and
   `dispatch` point to it, and the `dispatch` coordinator keeps its notes in a temporary
-  `DISPATCH.md`, which it deletes at the end of the batch and never commits. Nothing to do beyond applying the diff, unless the project already
-  has a `DISPATCH.md` at its root: rename that one first.
+  `DISPATCH.md`, which it deletes at the end of the batch and never commits. Nothing to do
+  beyond applying the diff.
 - **Turn rough notes into a prompt for another agent** (#106). Install the new
   `ramble` skill and keep its link when merging `AGENTS.md`. With the `claude` module,
   install the `/ramble` shortcut too. No configuration changes.

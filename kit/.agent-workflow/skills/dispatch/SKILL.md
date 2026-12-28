@@ -35,7 +35,8 @@ opportunity, a remark from the maintainer), add a line saying what happened and 
 carry on: the notes outlast a context compaction, and you judge them at the end (§4). Create it with
 the first note, and add to one left by an interrupted batch. It is not a status list. Never
 commit it: when you create it, add `/DISPATCH.md` to the file that
-`git rev-parse --git-path info/exclude` names, unless it is there already.
+`git rev-parse --git-path info/exclude` names, unless it is there already. If the project
+tracks a file of that name, use another name throughout.
 
 ## 2. Start the workers
 

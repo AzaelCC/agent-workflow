@@ -40,8 +40,9 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
   driven by the changelog and `git diff` between two release tags.
 - **The planning reports**: `tracker.graphql` reads the tracker in one request; `plan.jq` and
   `progress.jq` format it. They run through `gh api graphql --jq`, so a port needs nothing else.
-- **The skills**: `progress` reports, `planner` plans and slices, `dispatch` runs a batch. Each is one
-  shared file any coding agent can follow; the `claude` module adds slash shortcuts to them.
+- **The skills**: `progress` reports, `planner` plans and slices, `dispatch` runs a batch, and
+  `ramble` turns rough notes into a prompt for another agent. Each skill has one shared
+  file any coding agent can follow. The `claude` module adds slash shortcuts to them.
 - **The GitHub setup** (`setup/`): labels, merge settings and the ruleset (`github.sh`), and the
   board for ports with the `board` module (`BOARD.md`).
 - **This repository's own port**: the root `AGENTS.md`, `docs/`, `.claude/` and `.github/` are an
@@ -54,9 +55,11 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
 A maintainer names a batch of issues in a live session. That session starts one worker per issue, in
 separate worktrees, and each worker follows the port's `AGENTS.md` from branch to reviewed PR with the
 `gh` login the session has. The coordinator checks the PRs, passes questions on and starts blocked
-issues once their blockers are merged. There is no state beyond the
+issues once their blockers are merged. The work has no state beyond the
 issues, branches and PRs on GitHub, so an interrupted batch is picked up from there
-([ADR 0007](adr/0007-dispatch-with-the-sessions-own-access.md)).
+([ADR 0007](adr/0007-dispatch-with-the-sessions-own-access.md)). The coordinator also keeps notes on
+workflow friction in `DISPATCH.md`, a temporary file that is never committed, to suggest kit issues
+when the batch ends.
 
 The maintainer merges, unless the port sets `agent_merges` in `.github/agent-workflow.json`. Then the
 rating at the end of the independent review decides between the author, the coordinator and the

@@ -3,14 +3,15 @@
 Read this before changing anything. It applies to people and coding agents alike. The full process
 behind it is in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
-Three skills run the process, in any coding agent: read the file and follow it from the repository
-root.
+Any coding agent can use these skills. Read the file and follow it from the repository root.
 
 - [progress](.agent-workflow/skills/progress/SKILL.md): where the project stands.
 - [planner](.agent-workflow/skills/planner/SKILL.md): decide what comes next, write and slice the
   work.
 - [dispatch](.agent-workflow/skills/dispatch/SKILL.md): run a batch of ready issues with several
   workers at once.
+- [ramble](.agent-workflow/skills/ramble/SKILL.md): turn rough notes into a
+  short prompt for another agent using this repository's terms.
 
 <!-- PORT: One short paragraph: what the project is, what it is built with, and the ADR that chose
 the stack if there is one. Add any naming rule agents keep getting wrong (two things with the same

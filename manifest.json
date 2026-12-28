@@ -115,6 +115,11 @@
       "module": "core"
     },
     {
+      "path": ".agent-workflow/skills/ramble/SKILL.md",
+      "class": "kit",
+      "module": "core"
+    },
+    {
       "path": ".agent-workflow/skills/planner/tracker.graphql",
       "class": "kit",
       "module": "core"
@@ -188,6 +193,12 @@
       "class": "kit",
       "module": "claude",
       "target": ".claude/skills/progress/SKILL.md"
+    },
+    {
+      "path": ".agent-workflow/shortcuts/claude/ramble/SKILL.md",
+      "class": "kit",
+      "module": "claude",
+      "target": ".claude/skills/ramble/SKILL.md"
     }
   ],
   "requires": "GitHub, git and the GitHub CLI (gh), which runs the planning queries and formats them with its built-in jq. Nothing about the project's own stack."

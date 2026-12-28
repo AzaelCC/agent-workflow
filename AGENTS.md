@@ -3,14 +3,15 @@
 Read this before changing anything. It applies to people and coding agents alike. The full process
 behind it is in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
-Three skills run the process, in any coding agent: read the file and follow it from the repository
-root.
+Any coding agent can use these skills. Read the file and follow it from the repository root.
 
 - [progress](.agent-workflow/skills/progress/SKILL.md): where the project stands.
 - [planner](.agent-workflow/skills/planner/SKILL.md): decide what comes next, write and slice the
   work.
 - [dispatch](.agent-workflow/skills/dispatch/SKILL.md): run a batch of ready issues with several
   workers at once.
+- [ramble](.agent-workflow/skills/ramble/SKILL.md): turn rough notes into a
+  short prompt for another agent using this repository's terms.
 
 agent-workflow is a kit: a way of building software with one maintainer, a planner and
 several coding agents, packaged so an agent can install it into another repository. It is
@@ -179,6 +180,25 @@ A fresh worktree needs nothing installed. Nothing in it is shared between workin
 - `docs/ARCHITECTURE.md` is updated in the same PR if the change alters how the system works.
 - Any Proposed ADR in the PR is accepted or removed before merge.
 - Nothing outside the task's scope.
+
+## Improving the workflow
+
+The process itself (this file, the skills, the templates, the docs behind them) comes from a kit,
+the `kit.source` repository in `.github/agent-workflow.json`, and improves through use. While you
+work, notice where it got in the way: a bug, a gap, an unclear instruction, a step that could be
+easier next time, or something the maintainer says about how the work is run. Do not stop the task
+for it.
+
+At the end of the session, suggest each one worth an issue in that repository in a few lines: what
+happened, what it cost, and a possible improvement. Suggest only what you ran into, and if there is
+nothing, say nothing. The maintainer decides whether to open it: never open one there without their
+yes, and leave out private details of this project. If a coordinator started you, put it in your
+report to them instead; if nobody is in your session, in a comment on your PR. What
+only this project needs is an ordinary issue here.
+
+In this repository both are the same tracker. Friction with how the work is run is suggested first,
+as above. Anything else you notice outside your task, a bug in a file under `kit/` included, goes
+straight into a new issue.
 
 ## Building and testing
 

@@ -40,6 +40,17 @@ for selection in core 'core claude' 'core review' 'core claude review'; do
     grep -q 'local' "$port/.claude/settings.json"
   fi
   ../tools/check-kit.sh --target "$port"
+  # Every port links the prompt skill. Claude ports have a second entry point.
+  prompt=.agent-workflow/skills/ramble-to-prompt/SKILL.md
+  cmp "../kit/$prompt" "$port/$prompt"
+  entry="$port/AGENTS.md"
+  if [[ $selection == *claude* ]]; then
+    entry="$port/.claude/skills/ramble-to-prompt/SKILL.md"
+  fi
+  cp "$entry" "$port/original"
+  sed 's|skills/ramble-to-prompt/|skills/missing/|g' "$port/original" > "$entry"
+  if ../tools/check-kit.sh --target "$port" 2>/dev/null; then echo "accepted broken prompt link" >&2; exit 1; fi
+  mv "$port/original" "$entry"
   # Agent merges are off as installed. Turned on, the merge deny has to go.
   config="$port/.github/agent-workflow.json"
   grep -qF '"agent_merges": false' "$config"

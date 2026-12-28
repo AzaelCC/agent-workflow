@@ -7,6 +7,10 @@ maintainer.
 
 ## Unreleased
 
+- **Turn rough notes into a prompt for another agent** (#106). Install the new
+  `ramble-to-prompt` skill and keep its link when merging `AGENTS.md`. With the `claude` module,
+  install the `/ramble-to-prompt` shortcut too. No configuration changes.
+
 ## 0.8.0 (2026-12-22)
 
 - **Agents can merge what does not need the maintainer** (#98, ADR 0008). `docs/REVIEW.md` §6 says who

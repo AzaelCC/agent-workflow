@@ -40,8 +40,9 @@ Listed in [AGENTS.md](../AGENTS.md#layout).
   driven by the changelog and `git diff` between two release tags.
 - **The planning reports**: `tracker.graphql` reads the tracker in one request; `plan.jq` and
   `progress.jq` format it. They run through `gh api graphql --jq`, so a port needs nothing else.
-- **The skills**: `progress` reports, `planner` plans and slices, `dispatch` runs a batch. Each is one
-  shared file any coding agent can follow; the `claude` module adds slash shortcuts to them.
+- **The skills**: `progress` reports, `planner` plans and slices, `dispatch` runs a batch, and
+  `ramble-to-prompt` turns rough notes into a prompt for another agent. Each skill has one shared
+  file any coding agent can follow. The `claude` module adds slash shortcuts to them.
 - **The GitHub setup** (`setup/`): labels, merge settings and the ruleset (`github.sh`), and the
   board for ports with the `board` module (`BOARD.md`).
 - **This repository's own port**: the root `AGENTS.md`, `docs/`, `.claude/` and `.github/` are an

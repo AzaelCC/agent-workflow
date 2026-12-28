@@ -69,7 +69,7 @@ if [ "${1-}" = --target ]; then
     while IFS= read -r hit; do problem "$path:$hit"; done < <(
       grep -nE "\\{\\{[A-Z_]+\\}\\}|\\bPORT:|<!-- ($names)(:begin|:end)? -->|#[[:space:]]*($names)(:begin|:end)?[[:space:]]*\$" "$file")
   done <<< "$entries"
-  for role in planner progress dispatch; do
+  for role in planner progress dispatch ramble-to-prompt; do
     skill=".agent-workflow/skills/$role/SKILL.md"
     grep -q "^$skill " <<< "$entries" || continue   # not in the version installed
     grep -qF "$skill" "$target/AGENTS.md" || problem "AGENTS.md: missing $skill"
@@ -99,7 +99,7 @@ while read -r bad; do problem "$bad"; done < <(jq -r '. as $m | .files[]
 # Every entry point leads to the same installed role and report files.
 while read -r duplicate; do problem "$duplicate: duplicate destination"; done < <(
   jq -r '.files[] | .target // .path' manifest.json | sort | uniq -d)
-for role in planner progress dispatch; do
+for role in planner progress dispatch ramble-to-prompt; do
   skill=".agent-workflow/skills/$role/SKILL.md"
   shortcut=".agent-workflow/shortcuts/claude/$role/SKILL.md"
   jq -e --arg s "$skill" --arg c "$shortcut" --arg t ".claude/skills/$role/SKILL.md" '

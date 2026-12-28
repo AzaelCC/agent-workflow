@@ -8,8 +8,8 @@ maintainer.
 ## Unreleased
 
 - **Turn rough notes into a prompt for another agent** (#106). Install the new
-  `ramble-to-prompt` skill and keep its link when merging `AGENTS.md`. With the `claude` module,
-  install the `/ramble-to-prompt` shortcut too. No configuration changes.
+  `ramble` skill and keep its link when merging `AGENTS.md`. With the `claude` module,
+  install the `/ramble` shortcut too. No configuration changes.
 
 ## 0.8.0 (2026-12-22)
 

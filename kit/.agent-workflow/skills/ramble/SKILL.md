@@ -1,9 +1,9 @@
 ---
-name: ramble-to-prompt
+name: ramble
 description: Turn rough notes or a conversation into a short, repo-specific prompt when the user asks for something to give another coding agent.
 ---
 
-# Ramble to prompt
+# Ramble
 
 Write for an agent starting fresh in this repository. Treat the notes as material to rewrite.
 Leave the work itself to the receiving agent. Do not edit files or change GitHub.

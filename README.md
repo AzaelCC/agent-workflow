@@ -26,7 +26,7 @@ follows the project's rules.
 | `/planner` skill | A planner: what agents can start now, dependency waves, the critical path, tracker triage, task sizing, slicing designs into briefs |
 | `/progress` skill | Where the project stands, in one screen |
 | `/dispatch` skill | Hand a batch of issues to several workers at once; each delivers a reviewed PR |
-| [`/ramble-to-prompt`](kit/.agent-workflow/skills/ramble-to-prompt/SKILL.md) skill | Turn rough notes into a short prompt for another agent using your repository's terms |
+| [`/ramble`](kit/.agent-workflow/skills/ramble/SKILL.md) skill | Turn rough notes into a short prompt for another agent using your repository's terms |
 | Agent merges (optional, off by default) | Agents merge low-risk and well-proven PRs; you get the ones that need judgement |
 | Issue forms, PR template | Task briefs in a fixed shape the scripts can check |
 | PRD, design and ADR templates | Numbered, status-lined documents tasks can cite by section |

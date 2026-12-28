@@ -10,7 +10,7 @@ Any coding agent can use these skills. Read the file and follow it from the repo
   work.
 - [dispatch](.agent-workflow/skills/dispatch/SKILL.md): run a batch of ready issues with several
   workers at once.
-- [ramble-to-prompt](.agent-workflow/skills/ramble-to-prompt/SKILL.md): turn rough notes into a
+- [ramble](.agent-workflow/skills/ramble/SKILL.md): turn rough notes into a
   short prompt for another agent using this repository's terms.
 
 <!-- PORT: One short paragraph: what the project is, what it is built with, and the ADR that chose
